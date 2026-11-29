@@ -1,0 +1,13 @@
+# 许可
+
+- **YuNet 人脸权重：** MIT（OpenCV Zoo），SHA-256
+  `8f2383e4…52fa4`，许可文本在 wheel 内。
+- **YOLOX-S 人体权重：** Apache-2.0（OpenCV Zoo），SHA-256
+  `c5c2d13e…98063`，全文在 wheel 内。仅使用人体类别。
+- **包代码：** 本包原创；按包许可商用。
+- **按设计不打包：** OpenCV 二进制与 FFmpeg——标准构建带 LGPL/GPL 组件，因此由你提供，它们的许可条款归你。声明的 pip 依赖是
+  cryptography（Apache-2.0/BSD）与 NumPy（BSD-3-Clause）。
+- **完全不包含：** 车牌权重（无再分发授权）、Ultralytics 的任何东西（AGPL-3.0）、NVIDIA PeopleNet/TrafficCamNet
+  权重（条款另行规定，对应关系未确立）。
+
+完整的来源表随包以 `LICENSES.md` 提供。

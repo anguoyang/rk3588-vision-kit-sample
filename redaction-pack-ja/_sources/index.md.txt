@@ -1,0 +1,35 @@
+# オフライン動画マスキング・パイプライン パック
+
+外部に一切送信しないマスキング。本パックには、実際に動作するオフライン・パイプライン（顔＋人物の検出、トラッキング、不可逆マスキング、ファイルごとの監査ログ、オフライン試用ライセンス）を組み込み可能な Python wheel として収録し、できること・できないことの実測記録を添えています。
+
+## 内容
+
+| コンポーネント | 内容 |
+|---|---|
+| `dist/` | `redact_offline-0.1.0-py3-none-any.whl`（パイプライン＋YuNet MIT＋YOLOX-S Apache-2.0 を同梱） |
+| `README.md` | インストール（OpenCV/FFmpeg は利用者側で用意）、オプション、監査ログ形式 |
+| `LICENSES.md` | 成果物ごとの出所、SHA-256、ライセンス本文の対応表 |
+| `KNOWN_LIMITS.md` | 測定していないこと、約束しないこと |
+| ドキュメント（本サイト、パックにも同梱） | クイックスタート、実測、既知の問題、ライセンス |
+
+## SaaS ではなくパックにする理由
+
+アップロード型のマスキング・サービスは、あなたの映像を他人のコンピュータに置きます。本パックは映像がすでにある場所で動き、モデル選定、トラッキングの接着処理、タイムスタンプ処理、ライセンス配線といった、本来なら自作に2週間かかる部分を売り、その失敗を数字と並べて記録します。
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+measurements
+known-issues
+licensing
+```
+
+```{raw} html
+<p><strong>言語：</strong> <a href="../redaction-pack/">English</a> &middot; <a href="../redaction-pack-zh/">简体中文</a> &middot; 日本語</p>
+```
+
+```{raw} html
+<p><strong>パックの入手：</strong> <a href="https://edgemodellab.gumroad.com/l/gwjaqk?utm_source=docsite&utm_medium=referral&utm_campaign=redaction-pack">オフライン動画マスキング・パイプライン パック — Gumroad で $99</a> — 本サイトのドキュメントは無料です。実行可能なパックはそちらで販売しています。</p>
+```

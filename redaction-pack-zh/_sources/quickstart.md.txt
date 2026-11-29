@@ -1,0 +1,20 @@
+# 快速上手
+
+## 1. 备好运行时
+
+Python ≥ 3.10、OpenCV 4.11 绑定（DNN + FaceDetectorYN），以及 PATH 上的 FFmpeg/ffprobe ≥ 6.1。本包两者都不再分发——原因见[许可](licensing.md)，已验证的组合见 README。
+
+## 2. 安装 wheel
+
+```bash
+python3 -m venv --system-site-packages .venv
+.venv/bin/pip install dist/redact_offline-0.1.0-py3-none-any.whl
+```
+
+## 3. 运行
+
+```bash
+.venv/bin/redact --input footage --output results --license trial.license
+```
+
+默认对人脸和人体做模糊处理，检测框边距 0.075，每 4 帧检测一次、中间帧靠跟踪。每个输入都会产出遮蔽后的文件以及一份 `audit.json`（输入 SHA-256、模型、参数、计数、耗时）。处理失败的文件会记入 `.error.json`，批次继续执行。

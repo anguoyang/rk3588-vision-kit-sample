@@ -1,0 +1,13 @@
+# ライセンス
+
+- **YuNet 顔重み：** MIT（OpenCV Zoo）、SHA-256
+  `8f2383e4…52fa4`、ライセンス本文は wheel 内にあります。
+- **YOLOX-S 人物重み：** Apache-2.0（OpenCV Zoo）、SHA-256
+  `c5c2d13e…98063`、全文は wheel 内にあります。使用するのは人物クラスのみです。
+- **パックのコード：** 本パックのオリジナル。パックのライセンスの下で商用利用できます。
+- **設計上同梱しないもの：** OpenCV バイナリと FFmpeg — 標準ビルドには LGPL/GPL コンポーネントが含まれるため、利用者側で用意し、そのライセンス条件は利用者のものとなります。宣言されている pip 依存は
+  cryptography（Apache-2.0/BSD）と NumPy（BSD-3-Clause）です。
+- **一切含まないもの：** プレート重み（再配布の許諾なし）、Ultralytics の一切（AGPL-3.0）、NVIDIA PeopleNet/TrafficCamNet
+  の重み（別条件、対応付けは未確立）。
+
+出所の完全な表は、パッケージ内に `LICENSES.md` として同梱されています。

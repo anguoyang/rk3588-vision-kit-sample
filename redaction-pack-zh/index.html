@@ -1,0 +1,157 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>离线视频脱敏管线包 &mdash; Offline Video Redaction Pipeline Pack</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/redaction-pack-zh/index.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=d786bb5c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="快速上手" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Offline Video Redaction Pipeline Pack
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速上手</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">1. 备好运行时</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#wheel">2. 安装 wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">3. 运行</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">实测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#id2">夹具精度（合成数据，已如实标注）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#id3">连续性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#id4">功能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#x86-64-2026-11-28">x86_64 功能验证（2026-11-28）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#id5">未实测</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Offline Video Redaction Pipeline Pack</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">离线视频脱敏管线包</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>离线视频脱敏管线包<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<p>从不联网回传的脱敏。这个包包含一条可实际运行的离线管线——人脸＋人体检测、跟踪、不可逆遮蔽、逐文件审计日志、离线试用授权——打包为可嵌入的 Python wheel，并附上它能做与不能做的实测记录。</p>
+<section id="id2">
+<h2>内容<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>组件</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dist/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">redact_offline-0.1.0-py3-none-any.whl</span></code>（管线＋YuNet MIT＋YOLOX-S Apache-2.0，均在包内）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">README.md</span></code></p></td>
+<td><p>安装（OpenCV/FFmpeg 自备）、选项、审计日志格式</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LICENSES.md</span></code></p></td>
+<td><p>逐个产物的来源、SHA-256、许可文本对照</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">KNOWN_LIMITS.md</span></code></p></td>
+<td><p>未实测、不承诺的事项</p></td>
+</tr>
+<tr class="row-even"><td><p>文档（本站，包内亦附）</p></td>
+<td><p>快速上手、实测、已知问题、许可</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="saas">
+<h2>为什么做成包，而不是 SaaS<a class="headerlink" href="#saas" title="链接到此标题。"></a></h2>
+<p>基于上传的脱敏服务会把你的影像放到别人的电脑上。这个包就运行在影像本来所在的地方，卖的是模型选型、跟踪拼接、时间戳处理和授权管线这原本要你自己搭两周的工作，并把它的失败与数字写在一起。</p>
+<div class="toctree-wrapper compound">
+</div>
+<p><strong>语言：</strong> <a href="../redaction-pack/">English</a> &middot; 简体中文 &middot; <a href="../redaction-pack-ja/">日本語</a></p><p><strong>获取本包：</strong> <a href="https://edgemodellab.gumroad.com/l/gwjaqk?utm_source=docsite&utm_medium=referral&utm_campaign=redaction-pack">离线视频脱敏管线包 — Gumroad $99</a> — 本站文档免费；可运行的包在那里出售。</p></section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="快速上手" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

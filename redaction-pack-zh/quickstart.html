@@ -1,0 +1,143 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>快速上手 &mdash; Offline Video Redaction Pipeline Pack</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/redaction-pack-zh/quickstart.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=d786bb5c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="实测" href="measurements.html" />
+    <link rel="prev" title="离线视频脱敏管线包" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Offline Video Redaction Pipeline Pack
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">快速上手</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">1. 备好运行时</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#wheel">2. 安装 wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">3. 运行</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">实测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#id2">夹具精度（合成数据，已如实标注）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#id3">连续性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#id4">功能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#x86-64-2026-11-28">x86_64 功能验证（2026-11-28）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#id5">未实测</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Offline Video Redaction Pipeline Pack</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">快速上手</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/quickstart.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>快速上手<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<section id="id2">
+<h2>1. 备好运行时<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<p>Python ≥ 3.10、OpenCV 4.11 绑定（DNN + FaceDetectorYN），以及 PATH 上的 FFmpeg/ffprobe ≥ 6.1。本包两者都不再分发——原因见<a class="reference internal" href="licensing.html"><span class="std std-doc">许可</span></a>，已验证的组合见 README。</p>
+</section>
+<section id="wheel">
+<h2>2. 安装 wheel<a class="headerlink" href="#wheel" title="链接到此标题。"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>--system-site-packages<span class="w"> </span>.venv
+.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>dist/redact_offline-0.1.0-py3-none-any.whl
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>3. 运行<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>.venv/bin/redact<span class="w"> </span>--input<span class="w"> </span>footage<span class="w"> </span>--output<span class="w"> </span>results<span class="w"> </span>--license<span class="w"> </span>trial.license
+</pre></div>
+</div>
+<p>默认对人脸和人体做模糊处理，检测框边距 0.075，每 4 帧检测一次、中间帧靠跟踪。每个输入都会产出遮蔽后的文件以及一份 <code class="docutils literal notranslate"><span class="pre">audit.json</span></code>（输入 SHA-256、模型、参数、计数、耗时）。处理失败的文件会记入 <code class="docutils literal notranslate"><span class="pre">.error.json</span></code>，批次继续执行。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="index.html" class="btn btn-neutral float-left" title="离线视频脱敏管线包" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="measurements.html" class="btn btn-neutral float-right" title="实测" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+# クイックスタート
+
+## 1. ランタイムを用意する
+
+Python ≥ 3.10、OpenCV 4.11 バインディング（DNN + FaceDetectorYN）、PATH 上の FFmpeg/ffprobe ≥ 6.1。本パックはどちらも再配布しません。理由は[ライセンス](licensing.md)を、検証済みの組み合わせは README を参照してください。
+
+## 2. wheel をインストールする
+
+```bash
+python3 -m venv --system-site-packages .venv
+.venv/bin/pip install dist/redact_offline-0.1.0-py3-none-any.whl
+```
+
+## 3. 実行する
+
+```bash
+.venv/bin/redact --input footage --output results --license trial.license
+```
+
+デフォルトでは顔と人物をぼかしでマスキングし、ボックスのマージンは 0.075、4フレームごとに検出して間をトラッキングで補います。入力ごとに、マスキング済みファイルと `audit.json`（入力の SHA-256、モデル、パラメータ、件数、処理時間）が出力されます。失敗したファイルは `.error.json` に報告され、バッチは続行します。

@@ -1,0 +1,35 @@
+# 离线视频脱敏管线包
+
+从不联网回传的脱敏。这个包包含一条可实际运行的离线管线——人脸＋人体检测、跟踪、不可逆遮蔽、逐文件审计日志、离线试用授权——打包为可嵌入的 Python wheel，并附上它能做与不能做的实测记录。
+
+## 内容
+
+| 组件 | 内容 |
+|---|---|
+| `dist/` | `redact_offline-0.1.0-py3-none-any.whl`（管线＋YuNet MIT＋YOLOX-S Apache-2.0，均在包内） |
+| `README.md` | 安装（OpenCV/FFmpeg 自备）、选项、审计日志格式 |
+| `LICENSES.md` | 逐个产物的来源、SHA-256、许可文本对照 |
+| `KNOWN_LIMITS.md` | 未实测、不承诺的事项 |
+| 文档（本站，包内亦附） | 快速上手、实测、已知问题、许可 |
+
+## 为什么做成包，而不是 SaaS
+
+基于上传的脱敏服务会把你的影像放到别人的电脑上。这个包就运行在影像本来所在的地方，卖的是模型选型、跟踪拼接、时间戳处理和授权管线这原本要你自己搭两周的工作，并把它的失败与数字写在一起。
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+measurements
+known-issues
+licensing
+```
+
+```{raw} html
+<p><strong>语言：</strong> <a href="../redaction-pack/">English</a> &middot; 简体中文 &middot; <a href="../redaction-pack-ja/">日本語</a></p>
+```
+
+```{raw} html
+<p><strong>获取本包：</strong> <a href="https://edgemodellab.gumroad.com/l/gwjaqk?utm_source=docsite&utm_medium=referral&utm_campaign=redaction-pack">离线视频脱敏管线包 — Gumroad $99</a> — 本站文档免费；可运行的包在那里出售。</p>
+```
