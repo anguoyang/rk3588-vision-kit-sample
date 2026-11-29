@@ -1,0 +1,14 @@
+# 快速开始
+
+基本流程不需要网络，也不需要 API 密钥。
+
+```sh
+PYTHONPATH=src python3 -m meeting_minutes \
+  --transcript examples/sample_meeting/transcript.txt \
+  --title "新機能リリース会議" --date "2026-11-28" \
+  --out out/minutes
+```
+
+会生成 `out/minutes.md`（正式纪要）和 `out/minutes.json`（你的软件可以直接用的结构化数据）。
+
+输入格式：每行 `发言者: 内容` 的文本、语音识别风格 JSON（segments）、SRT、VTT。

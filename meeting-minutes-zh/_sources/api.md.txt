@@ -1,0 +1,14 @@
+# API
+
+```python
+from meeting_minutes.parsers import load_transcript
+from meeting_minutes.extract import extract
+from meeting_minutes.render import render_markdown, render_json
+
+utts = load_transcript("transcript.txt")
+minutes = extract(utts, title="定例会議", date="2026-11-28")
+print(render_markdown(minutes))
+print(render_json(minutes))
+```
+
+CLI：`python3 -m meeting_minutes --transcript FILE --title TITLE --date DATE --out OUT [--format md|json|both]`

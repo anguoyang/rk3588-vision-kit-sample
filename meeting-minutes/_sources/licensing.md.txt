@@ -1,0 +1,6 @@
+# Licensing
+
+- Pack code and templates: original work, commercial use under the pack license (see `TERMS.md` in the pack).
+- Speech models and engines are **not bundled**. In local mode you supply your own engine and model and follow their licenses; in BYOK mode you use your provider account under its terms.
+- The sample meeting transcript is fictional, written for this pack.
+- Full per-component notes are in `LICENSES.md` in the pack.

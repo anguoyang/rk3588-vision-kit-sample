@@ -1,0 +1,8 @@
+# Pipeline
+
+1. **Transcribe** — local mode runs a speech engine you supply on your own machine; BYOK mode sends audio to the provider with *your* key. Both return the same segment format.
+2. **Parse** — segments are normalised to utterances with speaker, text and timestamps.
+3. **Extract** — the Japanese rule engine finds decision language （決定・合意・承認…), assignment language （担当・お願い…), owners and due dates （12月5日, 来週, 2026/01/15…).
+4. **Render** — Markdown minutes in the bundled formal template, plus JSON.
+
+The optional BYOK refinement pass (`byok_llm.refine_with_openai`) re-extracts with a language model using the bundled Japanese prompt. It never invents facts — the prompt requires TBD for anything unclear — and it is off by default.

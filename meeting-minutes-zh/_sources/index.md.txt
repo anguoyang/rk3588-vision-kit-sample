@@ -1,0 +1,32 @@
+# 日文会议纪要包
+
+**问题。** 你的产品需要日文会议纪要功能——决定事项、带负责人和期限的待办、按日本客户习惯的格式。但自己搭管线意味着转写、发言者处理、抽取全要自己接，日本语的坑也要自己踩一遍。
+
+**包里有什么。**
+
+| 层 | 内容 |
+|---|---|
+| 转写适配 | 本地模式（你自己机器上的语音引擎）+ BYOK 模式（用你自己的 API 密钥）。音频不需要经过我们 |
+| 日文抽取 | 基于规则抽取决定、待办、负责人、期限和发言者——离线可跑，不需要密钥 |
+| 纪要模板 | 正式日文议事录模板（决定事项 / TODO / 发言者）的 Markdown 版，外加结构化 JSON |
+| 可跑示例 | 一场完整示例会议：转写稿进、纪要出，端到端验证过 |
+
+**示例实测。** 9 条发言、3 位出席者、2 条决定、2 条待办（负责人和期限都对）正确抽出；测试 2/2 通过。
+
+**诚实限制。** 规则抽取只能抓明说的决定和分派语言。暗示性的决定、转写环节的发言者分离错误会漏——为此有可选的 BYOK 优化环节，何时用它写在已知问题页里。
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+pipeline
+templates
+api
+known-issues
+licensing
+```
+
+```{raw} html
+<p><strong>购买：</strong> <a href="https://edgemodellab.gumroad.com/l/meeting-minutes-jp?utm_source=docsite&utm_medium=referral&utm_campaign=meeting-minutes">日文会议纪要包 — Gumroad $79</a> — 文档免费看，可运行的包在那边卖。</p>
+```

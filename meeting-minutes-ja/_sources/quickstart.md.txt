@@ -1,0 +1,14 @@
+# クイックスタート
+
+基本フローにネットワークもAPIキーも要りません。
+
+```sh
+PYTHONPATH=src python3 -m meeting_minutes \
+  --transcript examples/sample_meeting/transcript.txt \
+  --title "新機能リリース会議" --date "2026-11-28" \
+  --out out/minutes
+```
+
+`out/minutes.md`（正式な議事録）と `out/minutes.json`（ソフトが使える構造化データ）が出力されます。
+
+入力形式：`話者: 発言` 形式のテキスト、音声認識系JSON（segments）、SRT、VTT。

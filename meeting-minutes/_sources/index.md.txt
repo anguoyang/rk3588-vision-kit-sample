@@ -1,0 +1,32 @@
+# Japanese Meeting Minutes Pack
+
+**The problem.** Your product needs Japanese meeting minutes — decisions, action items with owners and due dates, in the format Japanese customers expect — but building the pipeline yourself means wiring transcription, speaker handling, and extraction, then debugging all the Japanese edge cases.
+
+**What you get.**
+
+| Layer | Contents |
+|---|---|
+| Transcription adapters | Local mode (your own speech engine on your machine) + BYOK mode (your own API key). Audio never has to go to us. |
+| Japanese extraction | Rule-based extraction of decisions, TODOs, owners, due dates and speakers — works offline, no key needed |
+| Minutes templates | Formal Japanese minutes template (決定事項 / TODO / 発言者) in Markdown, plus structured JSON |
+| Worked example | A complete sample meeting: transcript in, minutes out, verified end to end |
+
+**Verified on the sample.** 9 utterances, 3 participants, 2 decisions and 2 action items extracted correctly (owners and due dates included) — see the example in the pack and the test suite (2/2 passing).
+
+**Honest limits.** The rule-based extractor catches explicit decision / assignment language. Implicit decisions, heavy paraphrasing and diarisation errors from the transcription step will be missed — the optional BYOK refinement pass exists for that, and Known Issues explains when to use it.
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+pipeline
+templates
+api
+known-issues
+licensing
+```
+
+```{raw} html
+<p><strong>Get the pack:</strong> <a href="https://edgemodellab.gumroad.com/l/meeting-minutes-jp?utm_source=docsite&utm_medium=referral&utm_campaign=meeting-minutes">Japanese Meeting Minutes Pack — $79 on Gumroad</a> — documentation is free; the runnable pack is sold there.</p>
+```

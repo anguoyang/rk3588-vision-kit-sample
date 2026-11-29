@@ -1,0 +1,5 @@
+# Templates
+
+`templates/minutes_ja.md` is the formal Japanese minutes layout: title, date, participants, summary, agenda, numbered decisions, an action-item table (content / owner / due date), and the full utterance record.
+
+`templates/prompts/extract_ja.md` and `extract_en.md` are the extraction prompts for the BYOK pass. Adapt the wording to your customer's house style — that customisation is exactly the work this pack saves you from starting at zero.

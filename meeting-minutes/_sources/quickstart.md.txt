@@ -1,0 +1,14 @@
+# Quickstart
+
+No network and no API key are needed for the basic flow.
+
+```sh
+PYTHONPATH=src python3 -m meeting_minutes \
+  --transcript examples/sample_meeting/transcript.txt \
+  --title "新機能リリース会議" --date "2026-11-28" \
+  --out out/minutes
+```
+
+This writes `out/minutes.md` (formal Japanese minutes) and `out/minutes.json` (structured data your software can consume).
+
+Input formats: plain text with `Speaker: text` per line, whisper-style JSON (`segments`), SRT and VTT.

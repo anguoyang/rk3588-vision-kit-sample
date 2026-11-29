@@ -1,0 +1,5 @@
+# 模板
+
+`templates/minutes_ja.md` 是正式日文纪要版式：标题、日期、出席者、概要、议题、编号决定事项、待办表（内容／负责人／期限）、完整发言记录。
+
+`templates/prompts/extract_ja.md` 和 `extract_en.md` 是 BYOK 环节的抽取提示词。按你客户的内部格式调整即可——不用从零开始，正是这个包省下的工作。

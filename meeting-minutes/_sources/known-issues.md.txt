@@ -1,0 +1,7 @@
+# Known issues
+
+- Rule-based extraction only catches *explicit* decision and assignment language. "Let's think about it" is not a decision and is correctly not extracted; a decision phrased very indirectly may also be missed. Use the BYOK refinement pass for messy real meetings.
+- Speaker names come from the transcript. If your transcription step does not diarize, all utterances are `Unknown` and owner extraction falls back to in-text mentions.
+- Due-date patterns cover common Japanese forms （月日, 来週, 今週中, 月末, YYYY/MM/DD). Unusual relative expressions may not resolve to a date — the raw text is preserved in the action item either way.
+- Transcription accuracy is your engine's, not this pack's. Garbled transcript in, garbled minutes out.
+- The BYOK pass sends the transcript to the provider you choose, with your key. Do not use it for meetings your customer has not cleared for that provider.
