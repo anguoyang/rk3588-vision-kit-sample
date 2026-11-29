@@ -16,3 +16,14 @@ html_theme_options = {
 }
 html_baseurl = "https://anguoyang.github.io/rk3588-vision-kit-sample/zh/"
 language = "zh_CN"
+
+
+# --- SEO: meta description for the landing page (added by sag line 2026-11-30) ---
+DESCRIPTION = 'RK3588 RKNN 部署入门套件：真机实测的模型基准、版本矩阵与可运行样例，帮你把边缘 AI 视觉应用更快跑上 RK3588 板卡。'
+
+def _seo_meta(app, pagename, templatename, context, doctree):
+    if pagename == "index":
+        context["metatags"] = context.get("metatags", "") + '<meta name="description" content="' + DESCRIPTION + '" />'
+
+def setup(app):
+    app.connect("html-page-context", _seo_meta)
