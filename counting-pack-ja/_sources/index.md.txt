@@ -26,5 +26,5 @@ licensing
 ```
 
 ```{raw} html
-<p><strong>パックの入手：</strong> <a href="https://edgemodellab.gumroad.com/l/PLACEHOLDER?utm_source=docsite&utm_medium=referral&utm_campaign=counting-pack">RK3588 人・車両カウントパック — Gumroad $79</a> — このサイトのドキュメントは無料、実行パックはそちらで販売しています。</p>
+<p><strong>パックの入手：</strong> <a href="https://edgemodellab.gumroad.com/l/wvghhl?utm_source=docsite&utm_medium=referral&utm_campaign=counting-pack">RK3588 人・車両カウントパック — Gumroad $79</a> — このサイトのドキュメントは無料、実行パックはそちらで販売しています。</p>
 ```

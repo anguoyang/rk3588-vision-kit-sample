@@ -26,5 +26,5 @@ licensing
 ```
 
 ```{raw} html
-<p><strong>获取本包：</strong> <a href="https://edgemodellab.gumroad.com/l/PLACEHOLDER?utm_source=docsite&utm_medium=referral&utm_campaign=counting-pack">RK3588 人车计数包 — Gumroad $79</a> — 本站文档免费，运行包在该处出售。</p>
+<p><strong>获取本包：</strong> <a href="https://edgemodellab.gumroad.com/l/wvghhl?utm_source=docsite&utm_medium=referral&utm_campaign=counting-pack">RK3588 人车计数包 — Gumroad $79</a> — 本站文档免费，运行包在该处出售。</p>
 ```
