@@ -1,0 +1,174 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RK3588 エッジ計測データパック — ビジョン版 &mdash; RK3588 Edge Measurement Data Pack</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/data-pack-ja/index.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=6bbe880f"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="方法" href="methodology.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            RK3588 Edge Measurement Data Pack
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="methodology.html">方法</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id2">プロトコル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id3">集計ゲート</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id4">キャリブレーション開示</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="environment.html">環境フィンガープリント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="catalog.html">データカタログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の問題と失敗記録</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id2">初回コンテキスト効果（約15%）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#retinaface-int8-21">RetinaFace INT8：2つの欠陥、1つのビルドを撤回</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id3">セッション間のばらつきは実在します</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#pp-ocrv4-rec">PP-OCRv4-Rec のフォールバック</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス（要約）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">変更履歴</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id2">1.0 — 2026-11-27</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">RK3588 Edge Measurement Data Pack</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">RK3588 エッジ計測データパック — ビジョン版</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="rk3588">
+<h1>RK3588 エッジ計測データパック — ビジョン版<a class="headerlink" href="#rk3588" title="Link to this heading"></a></h1>
+<p>推定ではなく実測です。本パックには RK3588 ビジョンリーダーボードの背後にある完全な生計測記録が入っています：<strong>14モデル・25構成</strong>、すべて公開プロトコルに従い実機 RK3588 で計測し、演算子ごとの CPU フォールバックデータ付き、失敗記録も残してあります。</p>
+<p>本ドキュメントは無料です。有料の納品物はパック本体——生レポートファイル、集計リーダーボード JSON、再現ハーネスのノートです。</p>
+<section id="id1">
+<h2>内容<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>コンポーネント</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data/leaderboard.json</span></code></p></td>
+<td><p>集計済み23構成（各3セッションの中央値）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data/reports/</span></code></p></td>
+<td><p>構成ごとの生レポート25件（JSON）</p></td>
+</tr>
+<tr class="row-even"><td><p>ドキュメント（本サイト、パックにも同梱）</p></td>
+<td><p>方法、環境フィンガープリント、カタログ、失敗記録</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LICENSE-DATA.md</span></code></p></td>
+<td><p>データの単一組織向け利用ライセンス</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id2">
+<h2>このデータの用途<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>モデル選定</strong>：ボードを買って2週間測ることなく RK3588 製品のモデルを選べます——レイテンシ分布、メモリ増分、モデル・精度ごとの CPU フォールバック率が揃っています。</p></li>
+<li><p><strong>調達・審査の証拠</strong>：すべての数値にボードのフィンガープリントとプロトコルブロックが付き、第三者が数値の価値を判断し、再現できます。</p></li>
+<li><p><strong>回帰ベースライン</strong>：数値を固定し、ツールキットやドライバの更新後に再計測すれば、何が動いたか一目で分かります。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>このデータではないもの<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>精度ベンチマークではありません。計測したのはレイテンシとフォールバックです。モデルごとの精度の主張は明示的に範囲外とし、キャリブレーションに触れるレポートではその旨を記しています。</p></li>
+<li><p>他の SoC へは転用できません。RK3588 の数値は RK3576 や他のチップについてはほとんど何も言いません。各数値が属する正確な構成は環境ページに記載しています。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>エディション<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>これは<strong>ビジョン版</strong>（RK3588 上のビジョンモデル）です。同じプロトコル規律で計測する LLM/VLM 版を準備中です。</p>
+<div class="toctree-wrapper compound">
+</div>
+<p><strong>言語：</strong> <a href="../data-pack/">English</a> &middot; <a href="../data-pack-zh/">简体中文</a> &middot; 日本語</p></section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="methodology.html" class="btn btn-neutral float-right" title="方法" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

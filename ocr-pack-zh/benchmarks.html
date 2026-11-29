@@ -1,0 +1,173 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>基准 &mdash; Edge OCR Deployment Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/ocr-pack-zh/benchmarks.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f115507d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="已知问题" href="known-issues.html" />
+    <link rel="prev" title="快速开始" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Edge OCR Deployment Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速开始</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">1. 运行时</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">2. 跑示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id4">3. 对照记录核验</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">基准</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#int8">识别 INT8 不是官方配方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#reshape">识别中的 Reshape 回退</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#int8-p95">检测 INT8 的 p95 离散</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id2">观察到的字符混淆</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Edge OCR Deployment Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">基准</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/benchmarks.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>基准<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<p>协议（与 RK3588 测量数据包相同）：10 次预热、每会话 50 次计时、3 个独立会话各在单独进程中、报告会话中位数的中位数、测量前做一次牺牲性引动周期、<code class="docutils literal notranslate"><span class="pre">PERF_RUN</span></code> 分析器计时、回退占比来自逐算子计时。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>产物</p></th>
+<th class="head"><p>输入</p></th>
+<th class="head"><p>p50 (ms)</p></th>
+<th class="head"><p>p95 (ms)</p></th>
+<th class="head"><p>FPS</p></th>
+<th class="head"><p>判定</p></th>
+<th class="head"><p>CPU 回退</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PP-OCRv4-Det FP</p></td>
+<td><p>1×480×480×3</p></td>
+<td><p>47.86</p></td>
+<td><p>49.99</p></td>
+<td><p>20.9</p></td>
+<td><p>NPU_ONLY</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-odd"><td><p>PP-OCRv4-Det INT8</p></td>
+<td><p>1×480×480×3</p></td>
+<td><p>31.39</p></td>
+<td><p>39.99</p></td>
+<td><p>31.9</p></td>
+<td><p>NPU_ONLY</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-even"><td><p>PP-OCRv4-Rec FP</p></td>
+<td><p>1×48×320×3</p></td>
+<td><p>22.68</p></td>
+<td><p>26.45</p></td>
+<td><p>44.1</p></td>
+<td><p>MIXED</p></td>
+<td><p>2.58%</p></td>
+</tr>
+<tr class="row-odd"><td><p>PP-OCRv4-Rec INT8</p></td>
+<td><p>1×48×320×3</p></td>
+<td><p>14.16</p></td>
+<td><p>16.96</p></td>
+<td><p>70.6</p></td>
+<td><p>MIXED</p></td>
+<td><p>2.61%</p></td>
+</tr>
+</tbody>
+</table>
+<p>完整原始报告（逐会话数值、逐算子清单、内存增量）在包内 <code class="docutils literal notranslate"><span class="pre">data/reports/</span></code>。</p>
+<p><strong>延迟不等于精度。</strong> 这些数字只说管线跑多快，不说它把你的文档读得多准。本版唯一的端到端阅读验证是<a class="reference internal" href="index.html#scope-read-before-buying"><span class="std std-ref">概览页</span></a>所述的合成测试。</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="quickstart.html" class="btn btn-neutral float-left" title="快速开始" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="known-issues.html" class="btn btn-neutral float-right" title="已知问题" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

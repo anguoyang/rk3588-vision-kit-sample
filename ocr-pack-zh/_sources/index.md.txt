@@ -1,0 +1,46 @@
+# RK3588 边缘 OCR 部署包
+
+完全在板端离线运行的 OCR。本包含有为 RK3588 转换好的 PP-OCRv4 检测 + 识别管线（FP 与 INT8）、一个可跑通的端到端示例，以及实机测量数据——面向文档绝不能离开现场的产品。
+
+## 内容
+
+| 组件 | 内容 |
+|---|---|
+| `models/` | PP-OCRv4-Det 与 PP-OCRv4-Rec，FP + INT8（4 件产物，SHA-256 见 `LICENSES.md`） |
+| `example_ocr_ppocrv4/` | 端到端示例：检测 → 识别 → 输出文本 |
+| `data/reports/` | 4 件产物的原始测量报告 |
+| 文档（本站，随包附带） | 快速开始、基准、已知问题、许可 |
+
+## 参考板实测
+
+| 产物 | p50 | p95 | 判定 |
+|---|---|---|---|
+| PP-OCRv4-Det FP | 47.86 ms | 49.99 ms | NPU_ONLY |
+| PP-OCRv4-Det INT8 | 31.39 ms | 39.99 ms | NPU_ONLY |
+| PP-OCRv4-Rec FP | 22.68 ms | 26.45 ms | MIXED（2.58% CPU） |
+| PP-OCRv4-Rec INT8 | 14.16 ms | 16.96 ms | MIXED（2.61% CPU） |
+
+环境：RK3588、Ubuntu 22.04.5、内核 6.1.118、驱动 0.9.8、librknnrt 2.3.2、toolkit2 2.3.2。协议与注意事项见[基准](benchmarks.md)与[已知问题](known-issues.md)。
+
+## 范围——购买前请读
+
+- 识别模型是原装 PP-OCRv4 字典（中文、英文、数字）。本包的端到端验证：一张合成的 38 字符测试图读回 **36/38 字符**（两处混淆，O→0 与 I→l，记于示例输出）。
+- **日文票据精度尚未测量。** 日文文档评估在路线图上；本包不作任何日文精度宣称，定价已反映这一点。若你的场景是日文票据，请先用自己的文档核对样本数字，或等评估版。
+
+## 为什么买包，而不是下模型库
+
+模型库给你模型。本包给你：已按钉死的工具链/运行时组合转换好的一对产物、开箱即跑的示例、用于容量规划的实测延迟/回退记录，以及把人人都会踩的两个坑（识别 INT8 配方与官方不同、Reshape 回退）写在一处的文档。
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+benchmarks
+known-issues
+licensing
+```
+
+```{raw} html
+<p><strong>语言：</strong> <a href="../ocr-pack/">English</a> &middot; 简体中文 &middot; <a href="../ocr-pack-ja/">日本語</a></p>
+```

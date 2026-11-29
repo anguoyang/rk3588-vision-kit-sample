@@ -1,0 +1,195 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RK3588 向けエッジ OCR 導入パック &mdash; Edge OCR Deployment Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/ocr-pack-ja/index.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=6bbe880f"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="クイックスタート" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Edge OCR Deployment Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">1. ランタイム</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">2. サンプルを実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id4">3. 記録と照合</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマーク</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の問題</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#int8">認識 INT8 は公式レシピではありません</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#reshape">認識における Reshape フォールバック</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#int8-p95">検出 INT8 の p95 の広がり</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id2">観測された文字の混同</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンス</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Edge OCR Deployment Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">RK3588 向けエッジ OCR 導入パック</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="rk3588-ocr">
+<h1>RK3588 向けエッジ OCR 導入パック<a class="headerlink" href="#rk3588-ocr" title="Link to this heading"></a></h1>
+<p>完全にボード上でオフライン動作する OCR。本パックには RK3588 向けに変換した PP-OCRv4 検出＋認識パイプライン（FP と INT8）、動作するエンドツーエンドのサンプル、実機計測データが入っています——文書を決して構外に出せない製品のために。</p>
+<section id="id1">
+<h2>内容<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>コンポーネント</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">models/</span></code></p></td>
+<td><p>PP-OCRv4-Det と PP-OCRv4-Rec、FP + INT8（成果物4件、SHA-256 は <code class="docutils literal notranslate"><span class="pre">LICENSES.md</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">example_ocr_ppocrv4/</span></code></p></td>
+<td><p>エンドツーエンドのサンプル：検出 → 認識 → テキスト出力</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data/reports/</span></code></p></td>
+<td><p>成果物4件すべての生計測レポート</p></td>
+</tr>
+<tr class="row-odd"><td><p>ドキュメント（本サイト、パックにも同梱）</p></td>
+<td><p>クイックスタート、ベンチマーク、既知の問題、ライセンス</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id2">
+<h2>参照ボードでの実測<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>成果物</p></th>
+<th class="head"><p>p50</p></th>
+<th class="head"><p>p95</p></th>
+<th class="head"><p>判定</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PP-OCRv4-Det FP</p></td>
+<td><p>47.86 ms</p></td>
+<td><p>49.99 ms</p></td>
+<td><p>NPU_ONLY</p></td>
+</tr>
+<tr class="row-odd"><td><p>PP-OCRv4-Det INT8</p></td>
+<td><p>31.39 ms</p></td>
+<td><p>39.99 ms</p></td>
+<td><p>NPU_ONLY</p></td>
+</tr>
+<tr class="row-even"><td><p>PP-OCRv4-Rec FP</p></td>
+<td><p>22.68 ms</p></td>
+<td><p>26.45 ms</p></td>
+<td><p>MIXED（2.58% CPU）</p></td>
+</tr>
+<tr class="row-odd"><td><p>PP-OCRv4-Rec INT8</p></td>
+<td><p>14.16 ms</p></td>
+<td><p>16.96 ms</p></td>
+<td><p>MIXED（2.61% CPU）</p></td>
+</tr>
+</tbody>
+</table>
+<p>環境：RK3588、Ubuntu 22.04.5、カーネル 6.1.118、ドライバ 0.9.8、librknnrt 2.3.2、toolkit2 2.3.2。プロトコルと注意点は<a class="reference internal" href="benchmarks.html"><span class="std std-doc">ベンチマーク</span></a>と<a class="reference internal" href="known-issues.html"><span class="std std-doc">既知の問題</span></a>にあります。</p>
+</section>
+<section id="id3">
+<h2>適用範囲——購入前にお読みください<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>認識モデルは標準の PP-OCRv4 辞書（中国語、英語、数字）です。本パックのエンドツーエンド検証：合成した38文字のテスト画像を読み戻し <strong>36/38 文字</strong>（混同2件、O→0 と I→l、サンプル出力に記録）。</p></li>
+<li><p><strong>日本語レシートの精度はまだ計測していません。</strong> 日本語文書の評価はロードマップ上にあります。本パックは日本語の精度について一切主張せず、価格にもそれが反映されています。用途が日本語レシートの場合は、まずご自身の文書でサンプル数値を確認するか、評価版をお待ちください。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>モデルズーをダウンロードせず、パックを買う理由<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>ズーはモデルをくれます。本パックが渡すのは、固定したツールキット／ランタイムの組み合わせ向けに変換済みのペア、そのまま動くサンプル、容量計画のための実測レイテンシ／フォールバック記録、そして誰もが踏む2つの落とし穴（認識 INT8 レシピの相違と Reshape フォールバック）を1か所にまとめた文書です。</p>
+<div class="toctree-wrapper compound">
+</div>
+<p><strong>言語：</strong> <a href="../ocr-pack/">English</a> &middot; <a href="../ocr-pack-zh/">简体中文</a> &middot; 日本語</p></section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="クイックスタート" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

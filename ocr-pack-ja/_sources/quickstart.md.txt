@@ -1,0 +1,27 @@
+# クイックスタート
+
+## 1. ランタイム
+
+`librknnrt` 2.3.2（ボードベンダーのパッケージ）をインストールし、確認します：
+
+```bash
+strings /usr/lib/librknnrt.so | grep -i "librknnrt version"
+# 期待値：librknnrt version: 2.3.2
+```
+
+ランタイムは Rockchip のプロプライエタリであり、本パックでは再配布しません。
+
+## 2. サンプルを実行
+
+```bash
+cd example_ocr_ppocrv4
+python3 run_ocr.py --det ../models/ppocrv4_det_rk3588_fp.rknn \
+                   --rec ../models/ppocrv4_rec_rk3588_fp.rknn \
+                   --image test_text.png
+```
+
+サンプルは認識したテキスト行を枠座標付きで表示します。`*_int8.rknn` の成果物に差し替えると INT8 ペアになります。期待されるレイテンシの差は[ベンチマーク](benchmarks.md)にあります。
+
+## 3. 記録と照合
+
+あなたのボード、同じバージョンで：検出 FP は **47.9 ms p50** 付近に収まるはずです。初回実行が一様に約15%遅いのは既知のプラットフォーム効果です（アイドル後の最初の RKNN プロセス）——結論を出す前に2回実行してください。

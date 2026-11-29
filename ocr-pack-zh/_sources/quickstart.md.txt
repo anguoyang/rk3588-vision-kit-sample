@@ -1,0 +1,27 @@
+# 快速开始
+
+## 1. 运行时
+
+安装 `librknnrt` 2.3.2（板卡厂商包）并验证：
+
+```bash
+strings /usr/lib/librknnrt.so | grep -i "librknnrt version"
+# 期望：librknnrt version: 2.3.2
+```
+
+运行时是 Rockchip 专有软件，本包不予再分发。
+
+## 2. 跑示例
+
+```bash
+cd example_ocr_ppocrv4
+python3 run_ocr.py --det ../models/ppocrv4_det_rk3588_fp.rknn \
+                   --rec ../models/ppocrv4_rec_rk3588_fp.rknn \
+                   --image test_text.png
+```
+
+示例打印识别出的文本行及框坐标。换成 `*_int8.rknn` 产物即为 INT8 一对；期望的延迟差异见[基准](benchmarks.md)。
+
+## 3. 对照记录核验
+
+你的板、同样版本：检测 FP 应落在 **47.9 ms p50** 附近。第一次运行整体慢约 15% 是已知平台效应（闲置后第一个 RKNN 进程）——先跑两遍再下结论。

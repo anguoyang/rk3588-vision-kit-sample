@@ -1,0 +1,149 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>既知の問題と失敗記録 &mdash; RK3588 Edge Measurement Data Pack</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/data-pack-ja/known-issues.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=6bbe880f"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="ライセンス（要約）" href="license.html" />
+    <link rel="prev" title="データカタログ" href="catalog.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RK3588 Edge Measurement Data Pack
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="methodology.html">方法</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id2">プロトコル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id3">集計ゲート</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id4">キャリブレーション開示</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="environment.html">環境フィンガープリント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="catalog.html">データカタログ</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">既知の問題と失敗記録</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">初回コンテキスト効果（約15%）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#retinaface-int8-21">RetinaFace INT8：2つの欠陥、1つのビルドを撤回</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">セッション間のばらつきは実在します</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pp-ocrv4-rec">PP-OCRv4-Rec のフォールバック</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス（要約）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">変更履歴</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id2">1.0 — 2026-11-27</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RK3588 Edge Measurement Data Pack</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">既知の問題と失敗記録</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/known-issues.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>既知の問題と失敗記録<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>失敗は製品の一部です。成功だけを公開する計測パックはマーケティングであって、データではありません。</p>
+<section id="id2">
+<h2>初回コンテキスト効果（約15%）<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>ボードがアイドルだった後の最初の RKNN プロセスは、ウォームアップ後でも、<code class="docutils literal notranslate"><span class="pre">rknpu_ondemand</span></code> ガバナの下では約15%遅く測れます。このプラットフォームの単発のコールドベンチマークはすべて偏っています。プロトコルにプライミング工程があるのはこのためです。</p>
+</section>
+<section id="retinaface-int8-21">
+<h2>RetinaFace INT8：2つの欠陥、1つのビルドを撤回<a class="headerlink" href="#retinaface-int8-21" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>成果物の肥大化：</strong> ツールキット 2.3.2 は約150万パラメータのネットワークに対して 18.9 MB の成果物を生成しました。レイヤー分離により、末尾の <code class="docutils literal notranslate"><span class="pre">Concat</span></code> 演算子周辺のメモリ計画に起因する約17.5 MB のゼロ埋めイメージが特定されました。設定ミスではなくコンパイラの挙動です。</p></li>
+<li><p><strong>信頼度の崩壊：</strong> <code class="docutils literal notranslate"><span class="pre">normal</span></code> キャリブレーションの INT8 ビルドは、0.5 の閾値で参照顔3件中 <strong>0件</strong> しか検出しませんでした。信頼度スコアが体系的に圧縮されています。このビルドは<strong>撤回</strong>しました。KL ダイバージェンス版（3件中2件検出、p50 7.99 ms）が出荷記録であり、FP 版の方がむしろ高速です（p50 6.43 ms）——INT8 が自動的に優れるわけではなく、本パックはモデルごとにその旨を記しています。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>セッション間のばらつきは実在します<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>同一成果物でもセッション中央値は目に見えて異なります（YOLO11n INT8：3セッションで 23.8 / 31.4 / 31.2 ms）。レポートにはすべてのセッション値を保持しています。ばらつきのない単一数値の表は、未計測として扱うべきです。</p>
+</section>
+<section id="pp-ocrv4-rec">
+<h2>PP-OCRv4-Rec のフォールバック<a class="headerlink" href="#pp-ocrv4-rec" title="Link to this heading"></a></h2>
+<p>末尾の softmax の後にある1つの <code class="docutils literal notranslate"><span class="pre">Reshape</span></code> が、両精度とも CPU で実行されます（フレーム時間の FP 2.58% / INT8 2.61%）。記録し、隠しません。予算に織り込んでください。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="catalog.html" class="btn btn-neutral float-left" title="データカタログ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="license.html" class="btn btn-neutral float-right" title="ライセンス（要約）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

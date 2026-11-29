@@ -1,0 +1,195 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RK3588 边缘 OCR 部署包 &mdash; Edge OCR Deployment Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/ocr-pack-zh/index.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f115507d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="快速开始" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Edge OCR Deployment Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速开始</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">1. 运行时</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">2. 跑示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id4">3. 对照记录核验</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">基准</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#int8">识别 INT8 不是官方配方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#reshape">识别中的 Reshape 回退</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#int8-p95">检测 INT8 的 p95 离散</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id2">观察到的字符混淆</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Edge OCR Deployment Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">RK3588 边缘 OCR 部署包</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="rk3588-ocr">
+<h1>RK3588 边缘 OCR 部署包<a class="headerlink" href="#rk3588-ocr" title="链接到此标题。"></a></h1>
+<p>完全在板端离线运行的 OCR。本包含有为 RK3588 转换好的 PP-OCRv4 检测 + 识别管线（FP 与 INT8）、一个可跑通的端到端示例，以及实机测量数据——面向文档绝不能离开现场的产品。</p>
+<section id="id1">
+<h2>内容<a class="headerlink" href="#id1" title="链接到此标题。"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>组件</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">models/</span></code></p></td>
+<td><p>PP-OCRv4-Det 与 PP-OCRv4-Rec，FP + INT8（4 件产物，SHA-256 见 <code class="docutils literal notranslate"><span class="pre">LICENSES.md</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">example_ocr_ppocrv4/</span></code></p></td>
+<td><p>端到端示例：检测 → 识别 → 输出文本</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data/reports/</span></code></p></td>
+<td><p>4 件产物的原始测量报告</p></td>
+</tr>
+<tr class="row-odd"><td><p>文档（本站，随包附带）</p></td>
+<td><p>快速开始、基准、已知问题、许可</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id2">
+<h2>参考板实测<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>产物</p></th>
+<th class="head"><p>p50</p></th>
+<th class="head"><p>p95</p></th>
+<th class="head"><p>判定</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PP-OCRv4-Det FP</p></td>
+<td><p>47.86 ms</p></td>
+<td><p>49.99 ms</p></td>
+<td><p>NPU_ONLY</p></td>
+</tr>
+<tr class="row-odd"><td><p>PP-OCRv4-Det INT8</p></td>
+<td><p>31.39 ms</p></td>
+<td><p>39.99 ms</p></td>
+<td><p>NPU_ONLY</p></td>
+</tr>
+<tr class="row-even"><td><p>PP-OCRv4-Rec FP</p></td>
+<td><p>22.68 ms</p></td>
+<td><p>26.45 ms</p></td>
+<td><p>MIXED（2.58% CPU）</p></td>
+</tr>
+<tr class="row-odd"><td><p>PP-OCRv4-Rec INT8</p></td>
+<td><p>14.16 ms</p></td>
+<td><p>16.96 ms</p></td>
+<td><p>MIXED（2.61% CPU）</p></td>
+</tr>
+</tbody>
+</table>
+<p>环境：RK3588、Ubuntu 22.04.5、内核 6.1.118、驱动 0.9.8、librknnrt 2.3.2、toolkit2 2.3.2。协议与注意事项见<a class="reference internal" href="benchmarks.html"><span class="std std-doc">基准</span></a>与<a class="reference internal" href="known-issues.html"><span class="std std-doc">已知问题</span></a>。</p>
+</section>
+<section id="id3">
+<h2>范围——购买前请读<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<ul class="simple">
+<li><p>识别模型是原装 PP-OCRv4 字典（中文、英文、数字）。本包的端到端验证：一张合成的 38 字符测试图读回 <strong>36/38 字符</strong>（两处混淆，O→0 与 I→l，记于示例输出）。</p></li>
+<li><p><strong>日文票据精度尚未测量。</strong> 日文文档评估在路线图上；本包不作任何日文精度宣称，定价已反映这一点。若你的场景是日文票据，请先用自己的文档核对样本数字，或等评估版。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>为什么买包，而不是下模型库<a class="headerlink" href="#id4" title="链接到此标题。"></a></h2>
+<p>模型库给你模型。本包给你：已按钉死的工具链/运行时组合转换好的一对产物、开箱即跑的示例、用于容量规划的实测延迟/回退记录，以及把人人都会踩的两个坑（识别 INT8 配方与官方不同、Reshape 回退）写在一处的文档。</p>
+<div class="toctree-wrapper compound">
+</div>
+<p><strong>语言：</strong> <a href="../ocr-pack/">English</a> &middot; 简体中文 &middot; <a href="../ocr-pack-ja/">日本語</a></p></section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="快速开始" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

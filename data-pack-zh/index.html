@@ -1,0 +1,174 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RK3588 边缘测量数据包 — 视觉版 &mdash; RK3588 Edge Measurement Data Pack</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/data-pack-zh/index.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f115507d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="方法" href="methodology.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            RK3588 Edge Measurement Data Pack
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="methodology.html">方法</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id2">协议</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id3">汇总门</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id4">标定披露</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="environment.html">环境指纹</a></li>
+<li class="toctree-l1"><a class="reference internal" href="catalog.html">数据目录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题与失败记录</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id2">首上下文效应（约 15%）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#retinaface-int8">RetinaFace INT8：两个缺陷，一件产物下架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id3">会话间方差是真的</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#pp-ocrv4-rec">PP-OCRv4-Rec 回退</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">许可（摘要）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">更新日志</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id2">1.0 — 2026-11-27</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">RK3588 Edge Measurement Data Pack</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">RK3588 边缘测量数据包 — 视觉版</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="rk3588">
+<h1>RK3588 边缘测量数据包 — 视觉版<a class="headerlink" href="#rk3588" title="链接到此标题。"></a></h1>
+<p>是实测，不是估算。本包含有 RK3588 视觉榜单背后的完整原始测量记录：<strong>14 个模型、25 种配置</strong>，每一种都在真实 RK3588 硬件上按公开协议测得，带逐算子 CPU 回退数据，失败记录也不删。</p>
+<p>本站文档免费。付费交付的是包本身——原始报告文件、汇总榜单 JSON 与复现工具说明。</p>
+<section id="id1">
+<h2>内容<a class="headerlink" href="#id1" title="链接到此标题。"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>组件</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data/leaderboard.json</span></code></p></td>
+<td><p>23 种汇总配置（每种为 3 个会话的中位数）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data/reports/</span></code></p></td>
+<td><p>25 份逐配置原始报告（JSON）</p></td>
+</tr>
+<tr class="row-even"><td><p>文档（本站，随包附带）</p></td>
+<td><p>方法、环境指纹、目录、失败记录</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LICENSE-DATA.md</span></code></p></td>
+<td><p>数据的单组织使用许可</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id2">
+<h2>这份数据能做什么<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<ul class="simple">
+<li><p><strong>选型</strong>：为 RK3588 产品选模型，不必先买板、花两周测量——延迟分布、内存增量、每模型每精度的 CPU 回退占比都在。</p></li>
+<li><p><strong>采购与评审证据</strong>：每个数字都带板卡指纹与协议块，第三方能判断这个数字值多少、也能复现。</p></li>
+<li><p><strong>回归基线</strong>：把这些数字钉住，工具链或驱动升级后重测，一眼看出什么变了。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>这份数据不是什么<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<ul class="simple">
+<li><p>不是精度榜。测的是延迟与回退；逐模型精度宣称明确不在范围内，凡涉及标定的报告都如此标注。</p></li>
+<li><p>不能迁移到其他 SoC。RK3588 的数字说明不了 RK3576 或任何其他芯片；每个数字属于哪个确切配置，环境页写得清清楚楚。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>版本<a class="headerlink" href="#id4" title="链接到此标题。"></a></h2>
+<p>这是<strong>视觉版</strong>（RK3588 上的视觉模型）。按同一协议纪律测量的 LLM/VLM 版正在准备中。</p>
+<div class="toctree-wrapper compound">
+</div>
+<p><strong>语言：</strong> <a href="../data-pack/">English</a> &middot; 简体中文 &middot; <a href="../data-pack-ja/">日本語</a></p></section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="methodology.html" class="btn btn-neutral float-right" title="方法" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

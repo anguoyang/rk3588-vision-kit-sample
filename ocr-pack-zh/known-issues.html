@@ -1,0 +1,140 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>已知问题 &mdash; Edge OCR Deployment Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/ocr-pack-zh/known-issues.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f115507d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="许可" href="licensing.html" />
+    <link rel="prev" title="基准" href="benchmarks.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Edge OCR Deployment Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速开始</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">1. 运行时</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">2. 跑示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id4">3. 对照记录核验</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">基准</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">已知问题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#int8">识别 INT8 不是官方配方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reshape">识别中的 Reshape 回退</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#int8-p95">检测 INT8 的 p95 离散</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">观察到的字符混淆</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Edge OCR Deployment Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">已知问题</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/known-issues.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>已知问题<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<section id="int8">
+<h2>识别 INT8 不是官方配方<a class="headerlink" href="#int8" title="链接到此标题。"></a></h2>
+<p>RKNN Model Zoo 的识别模型只有 FP 版（无归一化）。本包的 INT8 识别构建沿用同样的无归一化配置、用模型库的 COCO 子集标定来量化。它经过实测、能跑，但它是<strong>我们</strong>的配方，不是官方的——在你用自己的文档跑过样本之前，把它在你的文档上的精度视为未验证。此差异在此明示，而不是等你自己发现。</p>
+</section>
+<section id="reshape">
+<h2>识别中的 Reshape 回退<a class="headerlink" href="#reshape" title="链接到此标题。"></a></h2>
+<p>两种识别构建都在 CPU 上执行一个 <code class="docutils literal notranslate"><span class="pre">Reshape</span></code>（在末端 softmax 之后）：占帧时 FP 2.58% / INT8 2.61%。不阻碍部署；做预算时请算进去。</p>
+</section>
+<section id="int8-p95">
+<h2>检测 INT8 的 p95 离散<a class="headerlink" href="#int8-p95" title="链接到此标题。"></a></h2>
+<p>检测 INT8 的 p95（39.99 ms，对 p50 31.39 ms）比其 FP 兄弟更宽。若是硬实时预算，优先用 FP 检测，或留余量。</p>
+</section>
+<section id="id2">
+<h2>观察到的字符混淆<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<p>合成端到端测试在 38 个字符中出现两处混淆（O→0、I→l）——这是该类模型在合成字体上的典型表现，也是本包不给真实文档报字符精度数字的原因。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="benchmarks.html" class="btn btn-neutral float-left" title="基准" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="licensing.html" class="btn btn-neutral float-right" title="许可" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
