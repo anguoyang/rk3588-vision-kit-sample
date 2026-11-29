@@ -1,15 +1,32 @@
-# RTMPose-s Pose Estimation Pack for RK3588
+# Pose Assessment & Movement Analysis Pack for RK3588
 
-An Apache-2.0 pose model that actually runs on RK3588 — converted,
-graph-fixed, and measured on a real board, with the failures documented
-next to the numbers.
+**The problem.** Counting repetitions, checking movement range, and
+comparing left-right symmetry from a camera sounds simple — until you
+price the engineering: pose estimation that actually runs at speed on
+an edge board, a decoder you can trust, and an analytics layer that
+turns raw keypoints into angles, counts, and reports your application
+can ship. This pack is that whole chain, finished and measured.
 
-| Component | Contents |
+**What you get.**
+
+| Layer | Contents |
 |---|---|
-| `models/` | RTMPose-s FP16 RKNN (board-verified) |
-| `data/reports/` | Kit-protocol reports: FP / W8A8 / W8A16 |
-| `example/` | SimCC decoder, verified against ground truth |
-| `LICENSES.md` | Provenance, SHA chain, graph changes, failure record |
+| Pose engine | Board-verified FP inference for RK3588, 17 keypoints, p50 11.0 ms (~90 FPS), zero CPU fallback |
+| Decoder | SimCC decoder verified against ground truth |
+| **Analytics layer** | Joint angles (8 joints), repetition counter with hysteresis, left/right symmetry, keypoint-visibility data quality, assessment JSON |
+| Report template | A fill-in assessment report (method, thresholds, data quality, limits) |
+| Measurement record | Full board reports, including the quantisation routes that failed and why |
+
+**Who it is for.** Fitness and rehabilitation devices, ergonomics and
+workplace-safety monitoring, sports-technique products — any RK3588
+product that needs movement analysis on-device, offline, with no cloud
+in the loop.
+
+**Honest limits.** Input is a cropped person image (256x192), not
+whole-frame detection — pair it with your detector or a fixed camera
+framing. This release is FP only; no usable INT8 exists for this
+pipeline and the pack says so, with the failed attempts documented
+instead of hidden.
 
 ```{toctree}
 :hidden:
@@ -22,5 +39,5 @@ licensing
 ```
 
 ```{raw} html
-<p><strong>Get the pack:</strong> <a href="https://edgemodellab.gumroad.com/l/kzvsce?utm_source=docsite&utm_medium=referral&utm_campaign=pose-pack">RTMPose-s Pose Estimation Pack for RK3588 — $79 on Gumroad</a> — the documentation on this site is free; the runnable pack is sold there.</p>
+<p><strong>Get the pack:</strong> <a href="https://edgemodellab.gumroad.com/l/kzvsce?utm_source=docsite&utm_medium=referral&utm_campaign=pose-pack">Pose Assessment &amp; Movement Analysis Pack for RK3588 — $79 on Gumroad</a> — the documentation on this site is free; the runnable pack is sold there.</p>
 ```

@@ -1,9 +1,6 @@
-# RTMPose-s Pose Estimation Pack for RK3588
+# RK3588 姿勢評価・動作分析パック
 
-RK3588 で実際に動く Apache-2.0 の姿勢推定モデル——変換し、
-グラフを修正し、実ボードで計測済み。失敗の記録も数値の隣に
-そのまま載せています。
-
+回数を数え、可動域を測り、左右の対称性を比べる——デバイス上でオフラインに、90 FPS で。本パックは RK3588 製品のための動作分析チェーン一式です：実機検証済みの姿勢エンジン、真値で検証したデコーダ、そしてキーポイントをアプリケーションが本当に必要とする数値に変える分析レイヤー（関節角度、反復カウント、対称性、記入式の評価レポート）。
 | コンポーネント | 内容 |
 |---|---|
 | `models/` | RTMPose-s FP16 RKNN（ボード検証済み） |
@@ -26,5 +23,5 @@ licensing
 ```
 
 ```{raw} html
-<p><strong>パックの入手：</strong> <a href="https://edgemodellab.gumroad.com/l/kzvsce?utm_source=docsite&utm_medium=referral&utm_campaign=pose-pack">RTMPose-s Pose Estimation Pack for RK3588 — $79 on Gumroad</a> — このサイトのドキュメントは無料です。実行可能なパックはそちらで販売しています。</p>
+<p><strong>パックの入手：</strong> <a href="https://edgemodellab.gumroad.com/l/kzvsce?utm_source=docsite&utm_medium=referral&utm_campaign=pose-pack">Pose Assessment & Movement Analysis Pack for RK3588 — $79 on Gumroad</a> — このサイトのドキュメントは無料です。実行可能なパックはそちらで販売しています。</p>
 ```

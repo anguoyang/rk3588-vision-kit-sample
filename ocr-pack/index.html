@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Edge OCR Deployment Pack for RK3588 &mdash; Edge OCR Deployment Pack for RK3588</title>
+  <title>Document &amp; Label Text Digitisation Pack for RK3588 &mdash; Document and Label Text Digitisation Pack for RK3588</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
@@ -32,7 +32,7 @@
           
           
           <a href="#" class="icon icon-home">
-            Edge OCR Deployment Pack for RK3588
+            Document and Label Text Digitisation Pack for RK3588
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -66,7 +66,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">Edge OCR Deployment Pack for RK3588</a>
+          <a href="#">Document and Label Text Digitisation Pack for RK3588</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -74,7 +74,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Edge OCR Deployment Pack for RK3588</li>
+      <li class="breadcrumb-item active">Document &amp; Label Text Digitisation Pack for RK3588</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
       </li>
@@ -84,98 +84,79 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="edge-ocr-deployment-pack-for-rk3588">
-<h1>Edge OCR Deployment Pack for RK3588<a class="headerlink" href="#edge-ocr-deployment-pack-for-rk3588" title="Link to this heading"></a></h1>
-<p>Offline OCR that runs entirely on the board. This pack contains the
-PP-OCRv4 detection + recognition pipeline converted for RK3588 (FP and
-INT8), a worked end-to-end example, and the on-device measurements —
-for products whose documents must never leave the premises.</p>
-<section id="contents">
-<h2>Contents<a class="headerlink" href="#contents" title="Link to this heading"></a></h2>
+  <section id="document-label-text-digitisation-pack-for-rk3588">
+<h1>Document &amp; Label Text Digitisation Pack for RK3588<a class="headerlink" href="#document-label-text-digitisation-pack-for-rk3588" title="Link to this heading"></a></h1>
+<p><strong>The problem.</strong> Warehouses, factories, and back offices still key in
+labels, nameplates, and documents by hand — or send images to a cloud
+OCR service and accept the latency, the per-call fees, and the data
+leaving the building. This pack turns a camera pointed at paper into
+structured data, entirely on an RK3588 board: text detected, read,
+grouped into lines, confidence-filtered, and emitted as JSON your
+system can store, search, and act on.</p>
+<p><strong>What you get.</strong></p>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
 <th class="head"><p>Contents</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">models/</span></code></p></td>
-<td><p>PP-OCRv4-Det and PP-OCRv4-Rec, FP + INT8 (4 artifacts, SHA-256 in <code class="docutils literal notranslate"><span class="pre">LICENSES.md</span></code>)</p></td>
+<tr class="row-even"><td><p>Digitisation pipeline</p></td>
+<td><p>Detection + recognition stages, board-tuned, FP and in-house INT8 editions (4 artifacts)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">example_ocr_ppocrv4/</span></code></p></td>
-<td><p>End-to-end example: detect → recognize → text out</p></td>
+<tr class="row-odd"><td><p><strong>Structuring layer</strong></p></td>
+<td><p>Line grouping, reading order, confidence filtering → structured JSON + full text</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data/reports/</span></code></p></td>
-<td><p>Raw measurement reports for all 4 artifacts</p></td>
+<tr class="row-even"><td><p>Worked example</p></td>
+<td><p>End-to-end: image in, structured text out</p></td>
 </tr>
-<tr class="row-odd"><td><p>Documentation (this site, also bundled)</p></td>
-<td><p>Quickstart, benchmarks, known issues, licensing</p></td>
+<tr class="row-odd"><td><p>Measurement record</p></td>
+<td><p>Raw board reports for all 4 artifacts</p></td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="measured-on-the-reference-board">
-<h2>Measured on the reference board<a class="headerlink" href="#measured-on-the-reference-board" title="Link to this heading"></a></h2>
+<p><strong>Measured on the reference board</strong> (RK3588, Ubuntu 22.04.5, driver
+0.9.8, librknnrt 2.3.2):</p>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Artifact</p></th>
+<tr class="row-odd"><th class="head"><p>Stage</p></th>
 <th class="head"><p>p50</p></th>
 <th class="head"><p>p95</p></th>
 <th class="head"><p>Verdict</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>PP-OCRv4-Det FP</p></td>
+<tr class="row-even"><td><p>Detection FP</p></td>
 <td><p>47.86 ms</p></td>
 <td><p>49.99 ms</p></td>
 <td><p>NPU_ONLY</p></td>
 </tr>
-<tr class="row-odd"><td><p>PP-OCRv4-Det INT8</p></td>
+<tr class="row-odd"><td><p>Detection INT8</p></td>
 <td><p>31.39 ms</p></td>
 <td><p>39.99 ms</p></td>
 <td><p>NPU_ONLY</p></td>
 </tr>
-<tr class="row-even"><td><p>PP-OCRv4-Rec FP</p></td>
+<tr class="row-even"><td><p>Recognition FP</p></td>
 <td><p>22.68 ms</p></td>
 <td><p>26.45 ms</p></td>
 <td><p>MIXED (2.58% CPU)</p></td>
 </tr>
-<tr class="row-odd"><td><p>PP-OCRv4-Rec INT8</p></td>
+<tr class="row-odd"><td><p>Recognition INT8</p></td>
 <td><p>14.16 ms</p></td>
 <td><p>16.96 ms</p></td>
 <td><p>MIXED (2.61% CPU)</p></td>
 </tr>
 </tbody>
 </table>
-<p>Environment: RK3588, Ubuntu 22.04.5, kernel 6.1.118, driver 0.9.8,
-librknnrt 2.3.2, toolkit2 2.3.2. Protocol and caveats in
-<a class="reference internal" href="benchmarks.html"><span class="std std-doc">Benchmarks</span></a> and <a class="reference internal" href="known-issues.html"><span class="std std-doc">Known Issues</span></a>.</p>
-</section>
-<section id="scope-read-before-buying">
-<h2>Scope — read before buying<a class="headerlink" href="#scope-read-before-buying" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>The recognition model is the stock PP-OCRv4 dictionary (Chinese,
-English, digits). End-to-end verification in this pack: a synthetic
+<p><strong>Honest limits.</strong> The recognition dictionary covers Chinese, English,
+and digits. End-to-end verification in this pack: a synthetic
 38-character test image read back <strong>36/38 characters</strong> (two confusions,
-O→0 and I→l, recorded in the example output).</p></li>
-<li><p><strong>Japanese receipt accuracy has not been measured yet.</strong> A
-Japanese-document evaluation is on the roadmap; this pack makes no
-Japanese accuracy claim, and the price reflects that. If your use case
-is Japanese receipts, evaluate the sample numbers against your own
-documents first, or wait for the evaluation edition.</p></li>
-</ul>
-</section>
-<section id="why-a-pack-not-the-model-zoo-download">
-<h2>Why a pack, not the model zoo download<a class="headerlink" href="#why-a-pack-not-the-model-zoo-download" title="Link to this heading"></a></h2>
-<p>The zoo gives you the models. This pack gives you the pair already
-converted for the pinned toolkit/runtime combination, an example that
-runs as shipped, the measured latency/fallback record for capacity
-planning, and one documented place for the two traps that bite everyone
-(the recognition INT8 recipe divergence and the Reshape fallback).</p>
+O→0 and I→l, recorded in the example output). <strong>Japanese receipt
+accuracy has not been measured yet</strong> — this pack makes no Japanese
+accuracy claim, and the price reflects that.</p>
 <div class="toctree-wrapper compound">
 </div>
-<p><strong>Languages:</strong> English &middot; <a href="../ocr-pack-zh/">简体中文</a> &middot; <a href="../ocr-pack-ja/">日本語</a></p><p><strong>Get the pack:</strong> <a href="https://edgemodellab.gumroad.com/l/jgavl?utm_source=docsite&utm_medium=referral&utm_campaign=ocr-pack">Edge OCR Deployment Pack for RK3588 — $79 on Gumroad</a> — the documentation on this site is free; the runnable pack is sold there.</p></section>
-</section>
+<p><strong>Get the pack:</strong> <a href="https://edgemodellab.gumroad.com/l/jgavl?utm_source=docsite&utm_medium=referral&utm_campaign=ocr-pack">Document &amp; Label Text Digitisation Pack for RK3588 — $79 on Gumroad</a> — the documentation on this site is free; the runnable pack is sold there.</p></section>
 
 
            </div>

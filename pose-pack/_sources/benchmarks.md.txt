@@ -6,9 +6,9 @@ rknn-toolkit2 / librknnrt 2.3.2, driver 0.9.8, Ubuntu 22.04.5.
 
 | Model | p50 | CPU fallback | Verdict |
 |---|---|---|---|
-| RTMPose-s FP16 | 11.039 ms | 0% | NPU_ONLY, cosine 0.9985/0.9984 vs ONNX, keypoint median error 0.0/0.5 px |
-| RTMPose-s W8A8 | 7.077 ms | 6.252% | Numerics unusable (cosine 0.222/0.202) — failure record |
-| RTMPose-s W8A16 | — | — | Runtime-incompatible on the reference board (inputs_set −5); simulator cosine 0.9989 |
+| Pose engine FP16 | 11.039 ms | 0% | NPU_ONLY, cosine 0.9985/0.9984 vs ONNX, keypoint median error 0.0/0.5 px |
+| Pose engine W8A8 | 7.077 ms | 6.252% | Numerics unusable (cosine 0.222/0.202) — failure record |
+| Pose engine W8A16 | — | — | Runtime-incompatible on the reference board (inputs_set −5); simulator cosine 0.9989 |
 | YOLOv8n-pose FP (AGPL reference) | 49.735 ms | 0% | Baseline only, not in pack |
 | YOLOv8n-pose INT8 (AGPL reference) | 31.643 ms | 0% | Baseline only, not in pack |
 

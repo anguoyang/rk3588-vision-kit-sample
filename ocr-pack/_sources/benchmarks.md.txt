@@ -8,10 +8,10 @@ per-operator timings.
 
 | Artifact | Input | p50 (ms) | p95 (ms) | FPS | Verdict | CPU fallback |
 |---|---|---|---|---|---|---|
-| PP-OCRv4-Det FP | 1×480×480×3 | 47.86 | 49.99 | 20.9 | NPU_ONLY | 0% |
-| PP-OCRv4-Det INT8 | 1×480×480×3 | 31.39 | 39.99 | 31.9 | NPU_ONLY | 0% |
-| PP-OCRv4-Rec FP | 1×48×320×3 | 22.68 | 26.45 | 44.1 | MIXED | 2.58% |
-| PP-OCRv4-Rec INT8 | 1×48×320×3 | 14.16 | 16.96 | 70.6 | MIXED | 2.61% |
+| Detection stage FP | 1×480×480×3 | 47.86 | 49.99 | 20.9 | NPU_ONLY | 0% |
+| Detection stage INT8 | 1×480×480×3 | 31.39 | 39.99 | 31.9 | NPU_ONLY | 0% |
+| Recognition stage FP | 1×48×320×3 | 22.68 | 26.45 | 44.1 | MIXED | 2.58% |
+| Recognition stage INT8 | 1×48×320×3 | 14.16 | 16.96 | 70.6 | MIXED | 2.61% |
 
 Full raw reports (session values, per-operator lists, memory deltas)
 are in `data/reports/` inside the package.
@@ -19,4 +19,4 @@ are in `data/reports/` inside the package.
 **Latency is not accuracy.** These figures say how fast the pipeline
 runs, not how well it reads your documents. The only end-to-end reading
 verification in this edition is the synthetic test described on the
-[overview page](index.md#scope-read-before-buying).
+[overview page](index.md).

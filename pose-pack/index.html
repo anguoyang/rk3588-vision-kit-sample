@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RTMPose-s Pose Estimation Pack for RK3588 &mdash; RTMPose-s Pose Estimation Pack for RK3588</title>
+  <title>Pose Assessment &amp; Movement Analysis Pack for RK3588 &mdash; Pose Assessment and Movement Analysis Pack for RK3588</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
@@ -31,7 +31,7 @@
           
           
           <a href="#" class="icon icon-home">
-            RTMPose-s Pose Estimation Pack for RK3588
+            Pose Assessment and Movement Analysis Pack for RK3588
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -54,7 +54,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">RTMPose-s Pose Estimation Pack for RK3588</a>
+          <a href="#">Pose Assessment and Movement Analysis Pack for RK3588</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -62,7 +62,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">RTMPose-s Pose Estimation Pack for RK3588</li>
+      <li class="breadcrumb-item active">Pose Assessment &amp; Movement Analysis Pack for RK3588</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
       </li>
@@ -72,35 +72,51 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="rtmpose-s-pose-estimation-pack-for-rk3588">
-<h1>RTMPose-s Pose Estimation Pack for RK3588<a class="headerlink" href="#rtmpose-s-pose-estimation-pack-for-rk3588" title="Link to this heading"></a></h1>
-<p>An Apache-2.0 pose model that actually runs on RK3588 — converted,
-graph-fixed, and measured on a real board, with the failures documented
-next to the numbers.</p>
+  <section id="pose-assessment-movement-analysis-pack-for-rk3588">
+<h1>Pose Assessment &amp; Movement Analysis Pack for RK3588<a class="headerlink" href="#pose-assessment-movement-analysis-pack-for-rk3588" title="Link to this heading"></a></h1>
+<p><strong>The problem.</strong> Counting repetitions, checking movement range, and
+comparing left-right symmetry from a camera sounds simple — until you
+price the engineering: pose estimation that actually runs at speed on
+an edge board, a decoder you can trust, and an analytics layer that
+turns raw keypoints into angles, counts, and reports your application
+can ship. This pack is that whole chain, finished and measured.</p>
+<p><strong>What you get.</strong></p>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
 <th class="head"><p>Contents</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">models/</span></code></p></td>
-<td><p>RTMPose-s FP16 RKNN (board-verified)</p></td>
+<tr class="row-even"><td><p>Pose engine</p></td>
+<td><p>Board-verified FP inference for RK3588, 17 keypoints, p50 11.0 ms (~90 FPS), zero CPU fallback</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data/reports/</span></code></p></td>
-<td><p>Kit-protocol reports: FP / W8A8 / W8A16</p></td>
+<tr class="row-odd"><td><p>Decoder</p></td>
+<td><p>SimCC decoder verified against ground truth</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">example/</span></code></p></td>
-<td><p>SimCC decoder, verified against ground truth</p></td>
+<tr class="row-even"><td><p><strong>Analytics layer</strong></p></td>
+<td><p>Joint angles (8 joints), repetition counter with hysteresis, left/right symmetry, keypoint-visibility data quality, assessment JSON</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LICENSES.md</span></code></p></td>
-<td><p>Provenance, SHA chain, graph changes, failure record</p></td>
+<tr class="row-odd"><td><p>Report template</p></td>
+<td><p>A fill-in assessment report (method, thresholds, data quality, limits)</p></td>
+</tr>
+<tr class="row-even"><td><p>Measurement record</p></td>
+<td><p>Full board reports, including the quantisation routes that failed and why</p></td>
 </tr>
 </tbody>
 </table>
+<p><strong>Who it is for.</strong> Fitness and rehabilitation devices, ergonomics and
+workplace-safety monitoring, sports-technique products — any RK3588
+product that needs movement analysis on-device, offline, with no cloud
+in the loop.</p>
+<p><strong>Honest limits.</strong> Input is a cropped person image (256x192), not
+whole-frame detection — pair it with your detector or a fixed camera
+framing. This release is FP only; no usable INT8 exists for this
+pipeline and the pack says so, with the failed attempts documented
+instead of hidden.</p>
 <div class="toctree-wrapper compound">
 </div>
-<p><strong>Get the pack:</strong> <a href="https://edgemodellab.gumroad.com/l/kzvsce?utm_source=docsite&utm_medium=referral&utm_campaign=pose-pack">RTMPose-s Pose Estimation Pack for RK3588 — $79 on Gumroad</a> — the documentation on this site is free; the runnable pack is sold there.</p></section>
+<p><strong>Get the pack:</strong> <a href="https://edgemodellab.gumroad.com/l/kzvsce?utm_source=docsite&utm_medium=referral&utm_campaign=pose-pack">Pose Assessment &amp; Movement Analysis Pack for RK3588 — $79 on Gumroad</a> — the documentation on this site is free; the runnable pack is sold there.</p></section>
 
 
            </div>
