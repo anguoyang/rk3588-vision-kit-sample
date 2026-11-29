@@ -11,7 +11,7 @@ artifacts, the full raw measurement data, and the tuned conversion scripts.
 
 ## What you get
 
-| | Free (this site + sample repo) | Starter ($79) | Complete ($119) |
+| | Free (this site + sample repo) | Starter ($79) | Complete ($115) |
 |---|---|---|---|
 | Full documentation (methods, matrix, results, failure records) | ✅ | ✅ | ✅ |
 | MobileNetV2 end-to-end sample (FP + INT8 artifacts) | ✅ | ✅ | ✅ |
@@ -52,7 +52,7 @@ That is what the package sells: the two weeks, already spent.
 
 ## Get the kit
 
-- [Starter — $79](https://edgemodellab.gumroad.com/l/mygom?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit) · [Complete — $119](https://edgemodellab.gumroad.com/l/arxffz?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit), via Gumroad (EdgeModelLab store)
+- [Starter — $79](https://edgemodellab.gumroad.com/l/mygom?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit) · [Complete — $115](https://edgemodellab.gumroad.com/l/arxffz?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit), via Gumroad (EdgeModelLab store)
 - Free sample: the GitHub repository linked above (MobileNetV2, full pipeline)
 - Support: see [FAQ](faq.md). 14-day refund if the pipeline does not run as
   documented on a version-matrix configuration.
