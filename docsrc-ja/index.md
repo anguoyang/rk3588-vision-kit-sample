@@ -12,7 +12,7 @@
 
 ## 内容比較
 
-| | 無料（本サイト＋サンプル） | Starter（$79） | Complete（$149） |
+| | 無料（本サイト＋サンプル） | Starter（$79） | Complete（$119） |
 |---|---|---|---|
 | 完全なドキュメント（手法・対応表・結果・失敗記録） | ✅ | ✅ | ✅ |
 | MobileNetV2 一式サンプル（FP＋INT8 成果物） | ✅ | ✅ | ✅ |
@@ -55,7 +55,7 @@
 
 ## 購入
 
-- [Starter $79](https://edgemodellab.gumroad.com/l/mygom?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit) ・ [Complete $149](https://edgemodellab.gumroad.com/l/arxffz?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit)、Gumroad（EdgeModelLab ストア）
+- [Starter $79](https://edgemodellab.gumroad.com/l/mygom?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit) ・ [Complete $119](https://edgemodellab.gumroad.com/l/arxffz?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit)、Gumroad（EdgeModelLab ストア）
 - 無料サンプル：上記 GitHub リポジトリ（MobileNetV2 フルパイプライン）
 - サポートと14日返金（対応表内の構成でドキュメント通りに動かない
   場合）は[FAQ](faq.md)参照。
