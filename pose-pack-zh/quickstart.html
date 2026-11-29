@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>快速上手 &mdash; Pose Assessment and Movement Analysis Pack for RK3588</title>
+  <title>快速开始 &mdash; Pose Assessment and Movement Analysis Pack for RK3588</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
@@ -21,7 +21,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="索引" href="genindex.html" />
     <link rel="search" title="搜索" href="search.html" />
-    <link rel="next" title="基准测试" href="benchmarks.html" />
+    <link rel="next" title="API 参考 — 分析层" href="api.html" />
     <link rel="prev" title="RK3588 姿态评估与动作分析包" href="index.html" /> 
 </head>
 
@@ -45,7 +45,14 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
               <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">快速上手</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API 参考 — 分析层</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#input-format">Input format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#functions">Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#cli">CLI</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="benchmarks.html">基准测试</a></li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
@@ -65,7 +72,7 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">快速上手</li>
+      <li class="breadcrumb-item active">快速开始</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/quickstart.md.txt" rel="nofollow"> 查看页面源码</a>
       </li>
@@ -76,17 +83,19 @@
            <div itemprop="articleBody">
              
   <section id="id1">
-<h1>快速上手<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
-<ol class="arabic simple">
-<li><p>把 <code class="docutils literal notranslate"><span class="pre">models/rtmpose-s_rk3588_fp_v2.rknn</span></code> 拷到你的 RK3588 板卡上
-（参考组合：runtime 2.3.2 / driver 0.9.8）。</p></li>
-<li><p>准备人物裁剪图：RTMPose 是 top-down（自顶向下）方式——输入是一张
-裁剪出的人物图，缩放到 256×192，并附上它来源的检测框。检测框可以
-来自任何检测器（例如 RK3588 Vision Kit 里的 PP-YOLOE-s）；裁剪约定
-采用 MMPose 标准（先把框扩展到 192:256 的宽高比，再缩放）。</p></li>
-<li><p>运行推理，然后用 <code class="docutils literal notranslate"><span class="pre">example/decode_simcc.py</span></code> 解码：
-SimCC x/y 向量 → argmax → 通过裁剪框把坐标映射回去。该示例已做
-端到端验证：在测试图上，鼻尖预测为 (366.3, 80.4)，真值为 (367, 81)。</p></li>
+<h1>快速开始<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<p><strong>前置条件：</strong> RK3588 板、Python 3.10+、<code class="docutils literal notranslate"><span class="pre">rknn-toolkit-lite2</span></code> 2.3.2（驱动 0.9.8 参考组合）、numpy、OpenCV。</p>
+<ol class="arabic">
+<li><p>把包拷到板上解压。</p></li>
+<li><p>用一张人物图和它的框（x, y, 宽, 高——来自任何检测器，省略则整图）跑端到端示例：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>example
+python3<span class="w"> </span>run_pose.py<span class="w"> </span>person.jpg<span class="w"> </span><span class="m">280</span><span class="w"> </span><span class="m">45</span><span class="w"> </span><span class="m">219</span><span class="w"> </span><span class="m">347</span><span class="w"> </span>--analytics
+</pre></div>
+</div>
+<p>输出 17 个关键点的 JSON（原图坐标），带 <code class="docutils literal notranslate"><span class="pre">--analytics</span></code> 时还输出该帧的关节角。输入准备（框按中心扩展 1.25 倍、零填充、缩放到 192x256）与解码器的映射约定严格一致。</p>
+</li>
+<li><p>已在参考板端到端验证：测试用例鼻尖预测 (367.4, 80.1) vs 真值 (367, 81)。</p></li>
+<li><p>离线场景可用 <code class="docutils literal notranslate"><span class="pre">decode_simcc.py</span></code> 解码保存的 SimCC 输出（<code class="docutils literal notranslate"><span class="pre">.npy</span></code>）；<code class="docutils literal notranslate"><span class="pre">pose_analytics.py</span></code> 消费关键点流——见 API 参考。</p></li>
 </ol>
 </section>
 
@@ -95,7 +104,7 @@ SimCC x/y 向量 → argmax → 通过裁剪框把坐标映射回去。该示例
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
         <a href="index.html" class="btn btn-neutral float-left" title="RK3588 姿态评估与动作分析包" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="benchmarks.html" class="btn btn-neutral float-right" title="基准测试" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="api.html" class="btn btn-neutral float-right" title="API 参考 — 分析层" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

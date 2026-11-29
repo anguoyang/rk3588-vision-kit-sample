@@ -39,6 +39,7 @@ accuracy claim, and the price reflects that.
 :maxdepth: 2
 
 quickstart
+api
 benchmarks
 known-issues
 licensing

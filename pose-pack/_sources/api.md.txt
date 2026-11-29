@@ -1,0 +1,45 @@
+# API Reference — Analytics Layer
+
+`example/pose_analytics.py` (Python 3, numpy only). Consumes keypoints
+from any source emitting the decoder's format.
+
+## Input format
+
+Per frame: `keypoints` — (17, 2) xy in image coordinates, invalid
+points marked (-1, -1); `scores` — (17,) confidence values. Keypoint
+order is the COCO 17 layout listed in the module (`KP` dict).
+
+## Functions
+
+`joint_angle(keypoints, scores, joint, min_score=0.3)` → float | None
+: Angle in degrees at the joint's vertex. Joints: `left_elbow`,
+  `right_elbow`, `left_knee`, `right_knee`, `left_shoulder`,
+  `right_shoulder`, `left_hip`, `right_hip`. Returns None when any of
+  the three points is missing or below `min_score`.
+
+`all_angles(keypoints, scores, min_score=0.3)` → dict
+: All eight joint angles (values may be None).
+
+## Classes
+
+`RepCounter(low=90.0, high=150.0)`
+: Hysteresis repetition counter. `update(angle)` → current count.
+  One rep = angle goes below `low`, then above `high`.
+
+`PoseAnalytics(rep_joint="left_knee", rep_low=90.0, rep_high=150.0, min_score=0.3)`
+: Streaming aggregator.
+  - `update(keypoints, scores)` → `{"angles": {...}, "reps": int}`
+  - `report()` → assessment dict: `frames`, `reps`, per-joint
+    `{n, min, max, mean, rom}` under `joint_angles_deg`,
+    `symmetry_mean_abs_diff_deg` per joint pair, and
+    `keypoint_visibility` (fraction of frames ≥ min_score, per
+    keypoint) — the data-quality section of the report template.
+
+## CLI
+
+```bash
+python3 pose_analytics.py frames.jsonl --joint left_knee --low 90 --high 150
+```
+
+Input JSONL: one `{"keypoints": [[x, y], ...], "scores": [...]}` per
+line. Output: the assessment dict as JSON.

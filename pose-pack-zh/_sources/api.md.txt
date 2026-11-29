@@ -1,0 +1,42 @@
+# API 参考 — 分析层
+
+`example/pose_analytics.py` (Python 3, numpy only). 消费任何按解码器格式输出的关键点。
+
+## Input format
+
+每帧： `keypoints` — (17, 2) xy in image coordinates, invalid
+points marked (-1, -1); `scores` — (17,) confidence values. Keypoint
+order is the COCO 17 layout listed in the module (`KP` dict).
+
+## Functions
+
+`joint_angle(keypoints, scores, joint, min_score=0.3)` → float | None
+: 关节顶点处的角度（度）。关节： `left_elbow`,
+  `right_elbow`, `left_knee`, `right_knee`, `left_shoulder`,
+  `right_shoulder`, `left_hip`, `right_hip`. 三点中任一点缺失或低于 `min_score` 时返回 None。
+
+`all_angles(keypoints, scores, min_score=0.3)` → dict
+: 全部八个关节角（值可为 None）。
+
+## Classes
+
+`RepCounter(low=90.0, high=150.0)`
+: 带迟滞的动作计数器。 `update(angle)` → current count.
+  一次计数 = 角度先低于 `low`、再高于 `high`。
+
+`PoseAnalytics(rep_joint="left_knee", rep_low=90.0, rep_high=150.0, min_score=0.3)`
+: 流式聚合器。
+  - `update(keypoints, scores)` → `{"angles": {...}, "reps": int}`
+  - `report()` → assessment dict: `frames`, `reps`, per-joint
+    `{n, min, max, mean, rom}` under `joint_angles_deg`,
+    `symmetry_mean_abs_diff_deg` per joint pair, and
+    `keypoint_visibility` (fraction of frames ≥ min_score, per
+    keypoint) — the data-quality section of the report template.
+
+## CLI
+
+```bash
+python3 pose_analytics.py frames.jsonl --joint left_knee --low 90 --high 150
+```
+
+输入 JSONL：每行一个 `{"keypoints": [[x, y], ...], "scores": [...]}` 。输出：评估 dict 的 JSON。

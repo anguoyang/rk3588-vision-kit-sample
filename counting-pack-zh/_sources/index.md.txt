@@ -20,6 +20,7 @@
 :maxdepth: 2
 
 quickstart
+api
 benchmarks
 known-issues
 licensing

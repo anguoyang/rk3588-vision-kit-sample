@@ -1,0 +1,41 @@
+# API Reference — Workflow Layer
+
+`example/detection_workflow.py` (Python 3, standard library only).
+Consumes detections from any detector emitting the pack format.
+
+## Input format
+
+Per frame, a list of detections:
+`{"box": [x0, y0, x1, y1], "class": str, "score": float}` in image
+coordinates (axis-aligned boxes).
+
+## Classes
+
+`IoUTracker(iou_thresh=0.3, max_age=10)`
+: Greedy per-class IoU matching. `update(detections)` → list of
+  tracks, each with `id` (persistent), `cls`, `box`, `history`
+  (centroid list). A track survives `max_age` unmatched frames.
+
+`LineCounter(a, b, classes=None)`
+: Directed counting line from point `a` to point `b`. `update(tracks,
+  frame_idx)` → crossing events. Direction: negative→positive side
+  of the directed line is `"forward"`, the reverse is `"backward"`.
+  `counts` maps `(class, direction)` → int.
+
+`ZoneMonitor(zones)`
+: `zones` maps a name to a polygon `[(x, y), ...]`. `update(tracks,
+  frame_idx)` → `zone_enter` / `zone_exit` events. `counts` maps
+  `(zone, class, kind)` → int.
+
+`CountingWorkflow(line=None, zones=None, iou_thresh=0.3, max_age=10)`
+: Facade combining all three. `update(detections)` → event list for
+  the frame. `summary()` → `{"frames": n, "crossings":
+  {"person/forward": n, ...}, "zone_events": {"door/person/enter":
+  n, ...}}`.
+
+## Event format
+
+```json
+{"type": "crossing", "frame": 12, "track_id": 3, "class": "person", "direction": "forward"}
+{"type": "zone_enter", "frame": 4, "track_id": 1, "class": "car", "zone": "gate"}
+```

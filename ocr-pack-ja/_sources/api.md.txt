@@ -1,0 +1,40 @@
+# API リファレンス — 構造化レイヤー
+
+`example_ocr_ppocrv4/ocr_structure.py` (Python 3, standard library
+only). 本パック形式で出力する任意の OCR ステージの検出を消費します。
+
+## Input format
+
+検出のリスト。各要素は dict
+`{"box": [[x, y], ...4 points], "text": str, "score": float}` or a
+tuple `(box, text, score)`. Boxes are quadrilaterals in image
+coordinates.
+
+## Function
+
+`structure(detections, min_confidence=0.5)` → dict
+
+検出を行にグループ化（垂直中心が中央値の枠高の半分以内）、行は上から下、枠は左から右に並べ、`min_confidence` 未満を除外します。戻り値：
+
+```json
+{
+  "lines": [
+    {"text": "ACME INDUSTRIES", "confidence": 0.98,
+     "box": [10, 10, 210, 40], "words": ["ACME", "INDUSTRIES"]}
+  ],
+  "full_text": "ACME INDUSTRIES",
+  "dropped_low_confidence": 0
+}
+```
+
+- `lines[].confidence` is the minimum score among the line's boxes —
+  the conservative choice for downstream acceptance rules.
+- `lines[].box` is the axis-aligned union of the line's boxes.
+- `dropped_low_confidence` counts what the filter removed, so a
+  pipeline can alert on it instead of silently losing text.
+
+## CLI
+
+```bash
+python3 ocr_structure.py detections.json   # prints the structured dict
+```

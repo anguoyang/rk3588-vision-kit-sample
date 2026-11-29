@@ -32,6 +32,7 @@ swapping one in easy.
 :maxdepth: 2
 
 quickstart
+api
 benchmarks
 known-issues
 licensing

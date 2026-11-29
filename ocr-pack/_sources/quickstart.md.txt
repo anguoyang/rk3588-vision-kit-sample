@@ -1,5 +1,7 @@
 # Quickstart
 
+**Prerequisites:** RK3588 board, Python 3.10+, `rknn-toolkit-lite2` 2.3.2 (driver 0.9.8 reference combination), numpy, OpenCV.
+
 ## 1. Runtime
 
 Install `librknnrt` 2.3.2 (vendor package for your board) and verify:

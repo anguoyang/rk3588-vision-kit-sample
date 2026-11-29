@@ -1,0 +1,42 @@
+# API リファレンス — 分析レイヤー
+
+`example/pose_analytics.py` (Python 3, numpy only). デコーダ形式で出力する任意のソースのキーポイントを消費します。
+
+## Input format
+
+フレーム毎： `keypoints` — (17, 2) xy in image coordinates, invalid
+points marked (-1, -1); `scores` — (17,) confidence values. Keypoint
+order is the COCO 17 layout listed in the module (`KP` dict).
+
+## Functions
+
+`joint_angle(keypoints, scores, joint, min_score=0.3)` → float | None
+: 関節頂点での角度（度）。関節： `left_elbow`,
+  `right_elbow`, `left_knee`, `right_knee`, `left_shoulder`,
+  `right_shoulder`, `left_hip`, `right_hip`. 3点のいずれかが欠落または `min_score` 未満なら None を返します。
+
+`all_angles(keypoints, scores, min_score=0.3)` → dict
+: 8関節すべての角度（None の場合あり）。
+
+## Classes
+
+`RepCounter(low=90.0, high=150.0)`
+: ヒステリシス付き反復カウンタ。 `update(angle)` → current count.
+  1回 = 角度が `low` を下回り、その後 `high` を上回る。
+
+`PoseAnalytics(rep_joint="left_knee", rep_low=90.0, rep_high=150.0, min_score=0.3)`
+: ストリーミング集計器。
+  - `update(keypoints, scores)` → `{"angles": {...}, "reps": int}`
+  - `report()` → assessment dict: `frames`, `reps`, per-joint
+    `{n, min, max, mean, rom}` under `joint_angles_deg`,
+    `symmetry_mean_abs_diff_deg` per joint pair, and
+    `keypoint_visibility` (fraction of frames ≥ min_score, per
+    keypoint) — the data-quality section of the report template.
+
+## CLI
+
+```bash
+python3 pose_analytics.py frames.jsonl --joint left_knee --low 90 --high 150
+```
+
+入力 JSONL：1行に1つ `{"keypoints": [[x, y], ...], "scores": [...]}` 。出力：評価 dict の JSON。

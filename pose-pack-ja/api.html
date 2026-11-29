@@ -1,0 +1,159 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API リファレンス — 分析レイヤー &mdash; Pose Assessment and Movement Analysis Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/pose-pack-ja/api.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=6bbe880f"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="ベンチマーク" href="benchmarks.html" />
+    <link rel="prev" title="クイックスタート" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Pose Assessment and Movement Analysis Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API リファレンス — 分析レイヤー</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#input-format">Input format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#functions">Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cli">CLI</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマーク</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンス</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Pose Assessment and Movement Analysis Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">API リファレンス — 分析レイヤー</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/api.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="api">
+<h1>API リファレンス — 分析レイヤー<a class="headerlink" href="#api" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">example/pose_analytics.py</span></code> (Python 3, numpy only). デコーダ形式で出力する任意のソースのキーポイントを消費します。</p>
+<section id="input-format">
+<h2>Input format<a class="headerlink" href="#input-format" title="Link to this heading"></a></h2>
+<p>フレーム毎： <code class="docutils literal notranslate"><span class="pre">keypoints</span></code> — (17, 2) xy in image coordinates, invalid
+points marked (-1, -1); <code class="docutils literal notranslate"><span class="pre">scores</span></code> — (17,) confidence values. Keypoint
+order is the COCO 17 layout listed in the module (<code class="docutils literal notranslate"><span class="pre">KP</span></code> dict).</p>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">joint_angle(keypoints,</span> <span class="pre">scores,</span> <span class="pre">joint,</span> <span class="pre">min_score=0.3)</span></code> → float | None
+: 関節頂点での角度（度）。関節： <code class="docutils literal notranslate"><span class="pre">left_elbow</span></code>,
+<code class="docutils literal notranslate"><span class="pre">right_elbow</span></code>, <code class="docutils literal notranslate"><span class="pre">left_knee</span></code>, <code class="docutils literal notranslate"><span class="pre">right_knee</span></code>, <code class="docutils literal notranslate"><span class="pre">left_shoulder</span></code>,
+<code class="docutils literal notranslate"><span class="pre">right_shoulder</span></code>, <code class="docutils literal notranslate"><span class="pre">left_hip</span></code>, <code class="docutils literal notranslate"><span class="pre">right_hip</span></code>. 3点のいずれかが欠落または <code class="docutils literal notranslate"><span class="pre">min_score</span></code> 未満なら None を返します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">all_angles(keypoints,</span> <span class="pre">scores,</span> <span class="pre">min_score=0.3)</span></code> → dict
+: 8関節すべての角度（None の場合あり）。</p>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">RepCounter(low=90.0,</span> <span class="pre">high=150.0)</span></code>
+: ヒステリシス付き反復カウンタ。 <code class="docutils literal notranslate"><span class="pre">update(angle)</span></code> → current count.
+1回 = 角度が <code class="docutils literal notranslate"><span class="pre">low</span></code> を下回り、その後 <code class="docutils literal notranslate"><span class="pre">high</span></code> を上回る。</p>
+<p><code class="docutils literal notranslate"><span class="pre">PoseAnalytics(rep_joint=&quot;left_knee&quot;,</span> <span class="pre">rep_low=90.0,</span> <span class="pre">rep_high=150.0,</span> <span class="pre">min_score=0.3)</span></code>
+: ストリーミング集計器。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">update(keypoints,</span> <span class="pre">scores)</span></code> → <code class="docutils literal notranslate"><span class="pre">{&quot;angles&quot;:</span> <span class="pre">{...},</span> <span class="pre">&quot;reps&quot;:</span> <span class="pre">int}</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">report()</span></code> → assessment dict: <code class="docutils literal notranslate"><span class="pre">frames</span></code>, <code class="docutils literal notranslate"><span class="pre">reps</span></code>, per-joint
+<code class="docutils literal notranslate"><span class="pre">{n,</span> <span class="pre">min,</span> <span class="pre">max,</span> <span class="pre">mean,</span> <span class="pre">rom}</span></code> under <code class="docutils literal notranslate"><span class="pre">joint_angles_deg</span></code>,
+<code class="docutils literal notranslate"><span class="pre">symmetry_mean_abs_diff_deg</span></code> per joint pair, and
+<code class="docutils literal notranslate"><span class="pre">keypoint_visibility</span></code> (fraction of frames ≥ min_score, per
+keypoint) — the data-quality section of the report template.</p></li>
+</ul>
+</section>
+<section id="cli">
+<h2>CLI<a class="headerlink" href="#cli" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>pose_analytics.py<span class="w"> </span>frames.jsonl<span class="w"> </span>--joint<span class="w"> </span>left_knee<span class="w"> </span>--low<span class="w"> </span><span class="m">90</span><span class="w"> </span>--high<span class="w"> </span><span class="m">150</span>
+</pre></div>
+</div>
+<p>入力 JSONL：1行に1つ <code class="docutils literal notranslate"><span class="pre">{&quot;keypoints&quot;:</span> <span class="pre">[[x,</span> <span class="pre">y],</span> <span class="pre">...],</span> <span class="pre">&quot;scores&quot;:</span> <span class="pre">[...]}</span></code> 。出力：評価 dict の JSON。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-left" title="クイックスタート" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="benchmarks.html" class="btn btn-neutral float-right" title="ベンチマーク" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API リファレンス — ワークフローレイヤー &mdash; People and Vehicle Counting Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="ベンチマーク" href="benchmarks.html" />
+    <link rel="prev" title="クイックスタート" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            People and Vehicle Counting Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">1. まず検出を1回実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">2. 検出結果をワークフローへ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id4">3. 現場に合わせて調整</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API リファレンス — ワークフローレイヤー</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#input-format">Input format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#event-format">Event format</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマーク</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンス</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">People and Vehicle Counting Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">API リファレンス — ワークフローレイヤー</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/api.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="api">
+<h1>API リファレンス — ワークフローレイヤー<a class="headerlink" href="#api" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">example/detection_workflow.py</span></code> (Python 3, standard library only).
+本パック形式で出力する任意の検出器の結果を消費します。</p>
+<section id="input-format">
+<h2>Input format<a class="headerlink" href="#input-format" title="Link to this heading"></a></h2>
+<p>フレーム毎の検出リスト：
+<code class="docutils literal notranslate"><span class="pre">{&quot;box&quot;:</span> <span class="pre">[x0,</span> <span class="pre">y0,</span> <span class="pre">x1,</span> <span class="pre">y1],</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">str,</span> <span class="pre">&quot;score&quot;:</span> <span class="pre">float}</span></code> in image
+coordinates (axis-aligned boxes).</p>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">IoUTracker(iou_thresh=0.3,</span> <span class="pre">max_age=10)</span></code>
+: クラス別の貪欲 IoU マッチング。 <code class="docutils literal notranslate"><span class="pre">update(detections)</span></code> → list of
+tracks, each with <code class="docutils literal notranslate"><span class="pre">id</span></code> (persistent), <code class="docutils literal notranslate"><span class="pre">cls</span></code>, <code class="docutils literal notranslate"><span class="pre">box</span></code>, <code class="docutils literal notranslate"><span class="pre">history</span></code>
+(centroid list). トラックは未マッチのまま <code class="docutils literal notranslate"><span class="pre">max_age</span></code> フレーム生存します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">LineCounter(a,</span> <span class="pre">b,</span> <span class="pre">classes=None)</span></code>
+: 点 <code class="docutils literal notranslate"><span class="pre">a</span></code> から点 <code class="docutils literal notranslate"><span class="pre">b</span></code> への有向カウントライン。 <code class="docutils literal notranslate"><span class="pre">update(tracks,</span>&#160;&#160; <span class="pre">frame_idx)</span></code> → crossing events. Direction: negative→positive side
+of the directed line is <code class="docutils literal notranslate"><span class="pre">&quot;forward&quot;</span></code>, the reverse is <code class="docutils literal notranslate"><span class="pre">&quot;backward&quot;</span></code>.
+<code class="docutils literal notranslate"><span class="pre">counts</span></code> maps <code class="docutils literal notranslate"><span class="pre">(class,</span> <span class="pre">direction)</span></code> → int.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ZoneMonitor(zones)</span></code>
+: <code class="docutils literal notranslate"><span class="pre">zones</span></code> maps a name to a polygon <code class="docutils literal notranslate"><span class="pre">[(x,</span> <span class="pre">y),</span> <span class="pre">...]</span></code>. <code class="docutils literal notranslate"><span class="pre">update(tracks,</span>&#160;&#160; <span class="pre">frame_idx)</span></code> → <code class="docutils literal notranslate"><span class="pre">zone_enter</span></code> / <code class="docutils literal notranslate"><span class="pre">zone_exit</span></code> events. <code class="docutils literal notranslate"><span class="pre">counts</span></code> maps
+<code class="docutils literal notranslate"><span class="pre">(zone,</span> <span class="pre">class,</span> <span class="pre">kind)</span></code> → int.</p>
+<p><code class="docutils literal notranslate"><span class="pre">CountingWorkflow(line=None,</span> <span class="pre">zones=None,</span> <span class="pre">iou_thresh=0.3,</span> <span class="pre">max_age=10)</span></code>
+: 3つを組み合わせたファサード。 <code class="docutils literal notranslate"><span class="pre">update(detections)</span></code> → event list for
+the frame. <code class="docutils literal notranslate"><span class="pre">summary()</span></code> → <code class="docutils literal notranslate"><span class="pre">{&quot;frames&quot;:</span> <span class="pre">n,</span> <span class="pre">&quot;crossings&quot;:</span>&#160;&#160; <span class="pre">{&quot;person/forward&quot;:</span> <span class="pre">n,</span> <span class="pre">...},</span> <span class="pre">&quot;zone_events&quot;:</span> <span class="pre">{&quot;door/person/enter&quot;:</span>&#160;&#160; <span class="pre">n,</span> <span class="pre">...}}</span></code>.</p>
+</section>
+<section id="event-format">
+<h2>Event format<a class="headerlink" href="#event-format" title="Link to this heading"></a></h2>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"crossing"</span><span class="p">,</span><span class="w"> </span><span class="nt">"frame"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="nt">"track_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"person"</span><span class="p">,</span><span class="w"> </span><span class="nt">"direction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"forward"</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zone_enter"</span><span class="p">,</span><span class="w"> </span><span class="nt">"frame"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"track_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"car"</span><span class="p">,</span><span class="w"> </span><span class="nt">"zone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gate"</span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-left" title="クイックスタート" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="benchmarks.html" class="btn btn-neutral float-right" title="ベンチマーク" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

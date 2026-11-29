@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Benchmarks" href="benchmarks.html" />
+    <link rel="next" title="API Reference — Analytics Layer" href="api.html" />
     <link rel="prev" title="Pose Assessment &amp; Movement Analysis Pack for RK3588" href="index.html" /> 
 </head>
 
@@ -44,6 +44,13 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference — Analytics Layer</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#input-format">Input format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#functions">Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#cli">CLI</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">Known Issues</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">Licensing</a></li>
@@ -75,18 +82,27 @@
              
   <section id="quickstart">
 <h1>Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading"></a></h1>
-<ol class="arabic simple">
-<li><p>Copy <code class="docutils literal notranslate"><span class="pre">models/rtmpose-s_rk3588_fp_v2.rknn</span></code> to your RK3588 board
-(runtime 2.3.2 / driver 0.9.8 reference combination).</p></li>
-<li><p>Prepare person crops: The pose engine is top-down — input is a single
-cropped person image resized to 256×192, plus the box it came
-from. Boxes can come from any detector (e.g. PP-YOLOE-s from the
-RK3588 Vision Kit); the crop convention is the MMPose standard
-(box expanded to the 192:256 aspect before resize).</p></li>
-<li><p>Run inference, then decode with <code class="docutils literal notranslate"><span class="pre">example/decode_simcc.py</span></code>:
-SimCC x/y vectors → argmax → coordinates mapped back through the
-crop box. The example is verified end to end: nose prediction
-(366.3, 80.4) vs ground truth (367, 81) on the test image.</p></li>
+<p><strong>Prerequisites:</strong> RK3588 board, Python 3.10+, <code class="docutils literal notranslate"><span class="pre">rknn-toolkit-lite2</span></code>
+2.3.2 (driver 0.9.8 reference combination), numpy, OpenCV.</p>
+<ol class="arabic">
+<li><p>Copy the pack to your board and unzip it.</p></li>
+<li><p>Run the end-to-end example with a person image and its box
+(x, y, width, height — from any detector, or omit for whole image):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>example
+python3<span class="w"> </span>run_pose.py<span class="w"> </span>person.jpg<span class="w"> </span><span class="m">280</span><span class="w"> </span><span class="m">45</span><span class="w"> </span><span class="m">219</span><span class="w"> </span><span class="m">347</span><span class="w"> </span>--analytics
+</pre></div>
+</div>
+<p>It prints the 17 keypoints as JSON (original-image coordinates),
+and with <code class="docutils literal notranslate"><span class="pre">--analytics</span></code> the joint angles for the frame. The input
+preparation (box expanded x1.25 around its centre, zero-padded,
+resized to 192x256) is exactly what the decoder’s mapping assumes.</p>
+</li>
+<li><p>Verified end to end on the reference board: nose prediction
+(367.4, 80.1) vs ground truth (367, 81) on the bundled test case.</p></li>
+<li><p>For offline use, <code class="docutils literal notranslate"><span class="pre">decode_simcc.py</span></code> decodes saved SimCC outputs
+(<code class="docutils literal notranslate"><span class="pre">.npy</span></code>) with the same mapping; <code class="docutils literal notranslate"><span class="pre">pose_analytics.py</span></code> consumes
+keypoint streams (files, video loops, live pipelines) — see the
+API reference.</p></li>
 </ol>
 </section>
 
@@ -95,7 +111,7 @@ crop box. The example is verified end to end: nose prediction
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="index.html" class="btn btn-neutral float-left" title="Pose Assessment &amp; Movement Analysis Pack for RK3588" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="benchmarks.html" class="btn btn-neutral float-right" title="Benchmarks" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="api.html" class="btn btn-neutral float-right" title="API Reference — Analytics Layer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

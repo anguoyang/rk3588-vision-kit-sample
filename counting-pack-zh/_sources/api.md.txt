@@ -1,0 +1,41 @@
+# API 参考 — 工作流层
+
+`example/detection_workflow.py` (Python 3, standard library only).
+消费任何按本包格式输出的检测结果。
+
+## Input format
+
+每帧一个检测列表：
+`{"box": [x0, y0, x1, y1], "class": str, "score": float}` in image
+coordinates (axis-aligned boxes).
+
+## Classes
+
+`IoUTracker(iou_thresh=0.3, max_age=10)`
+: 按类别的贪心 IoU 匹配。 `update(detections)` → list of
+  tracks, each with `id` (persistent), `cls`, `box`, `history`
+  (centroid list). 一条轨迹可存活 `max_age` 帧未匹配。
+
+`LineCounter(a, b, classes=None)`
+: 从点 `a` 到点 `b` 的有向计数线。 `update(tracks,
+  frame_idx)` → crossing events. Direction: negative→positive side
+  of the directed line is `"forward"`, the reverse is `"backward"`.
+  `counts` maps `(class, direction)` → int.
+
+`ZoneMonitor(zones)`
+: `zones` maps a name to a polygon `[(x, y), ...]`. `update(tracks,
+  frame_idx)` → `zone_enter` / `zone_exit` events. `counts` maps
+  `(zone, class, kind)` → int.
+
+`CountingWorkflow(line=None, zones=None, iou_thresh=0.3, max_age=10)`
+: 组合三者的门面类。 `update(detections)` → event list for
+  the frame. `summary()` → `{"frames": n, "crossings":
+  {"person/forward": n, ...}, "zone_events": {"door/person/enter":
+  n, ...}}`.
+
+## Event format
+
+```json
+{"type": "crossing", "frame": 12, "track_id": 3, "class": "person", "direction": "forward"}
+{"type": "zone_enter", "frame": 4, "track_id": 1, "class": "car", "zone": "gate"}
+```

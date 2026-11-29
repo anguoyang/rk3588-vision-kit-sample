@@ -1,11 +1,15 @@
-# 快速上手
+# 快速开始
 
-1. 把 `models/rtmpose-s_rk3588_fp_v2.rknn` 拷到你的 RK3588 板卡上
-   （参考组合：runtime 2.3.2 / driver 0.9.8）。
-2. 准备人物裁剪图：RTMPose 是 top-down（自顶向下）方式——输入是一张
-   裁剪出的人物图，缩放到 256×192，并附上它来源的检测框。检测框可以
-   来自任何检测器（例如 RK3588 Vision Kit 里的 PP-YOLOE-s）；裁剪约定
-   采用 MMPose 标准（先把框扩展到 192:256 的宽高比，再缩放）。
-3. 运行推理，然后用 `example/decode_simcc.py` 解码：
-   SimCC x/y 向量 → argmax → 通过裁剪框把坐标映射回去。该示例已做
-   端到端验证：在测试图上，鼻尖预测为 (366.3, 80.4)，真值为 (367, 81)。
+**前置条件：** RK3588 板、Python 3.10+、`rknn-toolkit-lite2` 2.3.2（驱动 0.9.8 参考组合）、numpy、OpenCV。
+
+1. 把包拷到板上解压。
+2. 用一张人物图和它的框（x, y, 宽, 高——来自任何检测器，省略则整图）跑端到端示例：
+
+   ```bash
+   cd example
+   python3 run_pose.py person.jpg 280 45 219 347 --analytics
+   ```
+
+   输出 17 个关键点的 JSON（原图坐标），带 `--analytics` 时还输出该帧的关节角。输入准备（框按中心扩展 1.25 倍、零填充、缩放到 192x256）与解码器的映射约定严格一致。
+3. 已在参考板端到端验证：测试用例鼻尖预测 (367.4, 80.1) vs 真值 (367, 81)。
+4. 离线场景可用 `decode_simcc.py` 解码保存的 SimCC 输出（`.npy`）；`pose_analytics.py` 消费关键点流——见 API 参考。

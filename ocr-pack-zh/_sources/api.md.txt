@@ -1,0 +1,40 @@
+# API 参考 — 结构化层
+
+`example_ocr_ppocrv4/ocr_structure.py` (Python 3, standard library
+only). 消费任何按本包格式输出的 OCR 检测结果。
+
+## Input format
+
+检测列表，每条或为 dict
+`{"box": [[x, y], ...4 points], "text": str, "score": float}` or a
+tuple `(box, text, score)`. Boxes are quadrilaterals in image
+coordinates.
+
+## Function
+
+`structure(detections, min_confidence=0.5)` → dict
+
+把检测按行分组（垂直中心在中位框高一半以内），行自上而下、框自左而右排序，并丢弃低于 `min_confidence` 的检测。返回：
+
+```json
+{
+  "lines": [
+    {"text": "ACME INDUSTRIES", "confidence": 0.98,
+     "box": [10, 10, 210, 40], "words": ["ACME", "INDUSTRIES"]}
+  ],
+  "full_text": "ACME INDUSTRIES",
+  "dropped_low_confidence": 0
+}
+```
+
+- `lines[].confidence` is the minimum score among the line's boxes —
+  the conservative choice for downstream acceptance rules.
+- `lines[].box` is the axis-aligned union of the line's boxes.
+- `dropped_low_confidence` counts what the filter removed, so a
+  pipeline can alert on it instead of silently losing text.
+
+## CLI
+
+```bash
+python3 ocr_structure.py detections.json   # prints the structured dict
+```

@@ -1,13 +1,24 @@
 # Quickstart
 
-1. Copy `models/rtmpose-s_rk3588_fp_v2.rknn` to your RK3588 board
-   (runtime 2.3.2 / driver 0.9.8 reference combination).
-2. Prepare person crops: The pose engine is top-down — input is a single
-   cropped person image resized to 256×192, plus the box it came
-   from. Boxes can come from any detector (e.g. PP-YOLOE-s from the
-   RK3588 Vision Kit); the crop convention is the MMPose standard
-   (box expanded to the 192:256 aspect before resize).
-3. Run inference, then decode with `example/decode_simcc.py`:
-   SimCC x/y vectors → argmax → coordinates mapped back through the
-   crop box. The example is verified end to end: nose prediction
-   (366.3, 80.4) vs ground truth (367, 81) on the test image.
+**Prerequisites:** RK3588 board, Python 3.10+, `rknn-toolkit-lite2`
+2.3.2 (driver 0.9.8 reference combination), numpy, OpenCV.
+
+1. Copy the pack to your board and unzip it.
+2. Run the end-to-end example with a person image and its box
+   (x, y, width, height — from any detector, or omit for whole image):
+
+   ```bash
+   cd example
+   python3 run_pose.py person.jpg 280 45 219 347 --analytics
+   ```
+
+   It prints the 17 keypoints as JSON (original-image coordinates),
+   and with `--analytics` the joint angles for the frame. The input
+   preparation (box expanded x1.25 around its centre, zero-padded,
+   resized to 192x256) is exactly what the decoder's mapping assumes.
+3. Verified end to end on the reference board: nose prediction
+   (367.4, 80.1) vs ground truth (367, 81) on the bundled test case.
+4. For offline use, `decode_simcc.py` decodes saved SimCC outputs
+   (`.npy`) with the same mapping; `pose_analytics.py` consumes
+   keypoint streams (files, video loops, live pipelines) — see the
+   API reference.
