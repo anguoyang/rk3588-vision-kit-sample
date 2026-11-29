@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="API Reference — Workflow Layer" href="api.html" />
+    <link rel="next" title="Worked example: counting a real street clip" href="demo.html" />
     <link rel="prev" title="People &amp; Vehicle Counting Pack for RK3588" href="index.html" /> 
 </head>
 
@@ -47,6 +47,16 @@
 <li class="toctree-l2"><a class="reference internal" href="#run-detection-once">1. Run detection once</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#feed-detections-into-the-workflow">2. Feed detections into the workflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#tune-for-your-site">3. Tune for your site</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">Worked example: counting a real street clip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calibration.html">Calibration guide: making the counts trustworthy</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#put-the-line-where-things-move">1. Put the line where things move</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#size-the-deadband-to-your-widest-vehicle">2. Size the deadband to your widest vehicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#match-the-tracker-to-your-frame-rate">3. Match the tracker to your frame rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#confidence-threshold-is-a-counting-knob">4. Confidence threshold is a counting knob</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#audit-before-you-trust-the-50-event-check">5. Audit before you trust: the 50-event check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#known-limits">Known limits</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API Reference — Workflow Layer</a><ul>
@@ -86,6 +96,7 @@
              
   <section id="quickstart">
 <h1>Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading"></a></h1>
+<p><strong>Prerequisites:</strong> RK3588 board, Python 3.10+, <code class="docutils literal notranslate"><span class="pre">rknn-toolkit-lite2</span></code> 2.3.2 (driver 0.9.8 reference combination), numpy, OpenCV.</p>
 <section id="run-detection-once">
 <h2>1. Run detection once<a class="headerlink" href="#run-detection-once" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>example
@@ -128,7 +139,7 @@ side to the positive side of the directed line count as forward.</p></li>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="index.html" class="btn btn-neutral float-left" title="People &amp; Vehicle Counting Pack for RK3588" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="api.html" class="btn btn-neutral float-right" title="API Reference — Workflow Layer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="demo.html" class="btn btn-neutral float-right" title="Worked example: counting a real street clip" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

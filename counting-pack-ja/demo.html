@@ -1,0 +1,172 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>実測ケース：実写の街頭映像でカウント &mdash; People and Vehicle Counting Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="キャリブレーションガイド：カウントを信頼できるものに" href="calibration.html" />
+    <link rel="prev" title="クイックスタート" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            People and Vehicle Counting Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">1. まず検出を1回実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">2. 検出結果をワークフローへ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id4">3. 現場に合わせて調整</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">実測ケース：実写の街頭映像でカウント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calibration.html">キャリブレーションガイド：カウントを信頼できるものに</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#id2">1. ラインは「流れる場所」に引く</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#id3">2. デッドバンドは最も幅の広い車両に合わせる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#id4">3. トラッカーはフレームレートに合わせる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#id5">4. 信頼度しきい値はカウントの調整ノブ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#id6">5. 信頼する前に監査する：50イベントチェック</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#id7">既知の制限</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API リファレンス — ワークフローレイヤー</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#input-format">Input format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#event-format">Event format</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマーク</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンス</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">People and Vehicle Counting Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">実測ケース：実写の街頭映像でカウント</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/demo.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>実測ケース：実写の街頭映像でカウント<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>本パックの全工程は実写映像でエンドツーエンドに実行済みです——合成テストではありません。このページは、数え間違えた箇所とその理由を含む全記録です。</p>
+<p><strong>素材。</strong> 67秒の固定カメラ街頭映像（信号交差点、1920x1080・24fps）。Pexels のフリー素材（撮影：Ricky Esquivel）。960x540 に縮小し、4フレームに1回処理（実効6fps）、パックの INT8 エンジンをリファレンスボードで実行。カウントラインは縦線 x=550、トラッカーは <code class="docutils literal notranslate"><span class="pre">iou_thresh=0.2,</span> <span class="pre">max_age=8</span></code>、ラインのデッドバンドは25ピクセル。スクリプトはパック内 <code class="docutils literal notranslate"><span class="pre">example/video_count_demo.py</span></code> で、各ライン通過イベントの注釈フレームを保存します——下記の監査はそれで可能になりました。</p>
+<p><strong>パイプラインの生出力</strong>（ライン通過イベント43件）：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>クラス</p></th>
+<th class="head"><p>正方向</p></th>
+<th class="head"><p>逆方向</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>車</p></td>
+<td><p>12</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>人</p></td>
+<td><p>2</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>バス</p></td>
+<td><p>2</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>トラック</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>自転車</p></td>
+<td><p>0</p></td>
+<td><p>2</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>監査。</strong> 全イベントフレームを目視確認しました。43件中41件はライン上の実在物です。例外は正直に書きます：</p>
+<ul class="simple">
+<li><p><strong>バス1台が3回数えられました。</strong> 赤信号で停止中、重心がちょうどライン付近にあり、他車が前を横切るたびにボックスの縁が揺れて重心がデッドバンドを2回飛び越えました。停止線で蠕動する大型車は既知の難ケースです——回避するライン配置はキャリブレーションガイドにあります。</p></li>
+<li><p><strong>歩行者1名が±1。</strong> 歩行者青信号後の混雑で、1つのトラックが1秒間に正逆両方向を通過しました。実際に引き返したのか、遮蔽によるトラック取り違えかは判別できません。</p></li>
+</ul>
+<p><strong>デッドバンドが効く理由。</strong> 初回実行ではデッドバンドなしのカウンタを使い、同じ映像で <strong>73件</strong> を数えました——バス1台だけで5回、合成ジッタテスト（ライン両側±8ピクセルの揺れ）では11件の幻影カウントが出ました。現在のカウンタは重心が <code class="docutils literal notranslate"><span class="pre">line_deadband</span></code> ピクセルを越えてから側を確定します。ジッタテストはゼロになり、本映像の幻影は約40%減りました。デッドバンドは v1.1 からパックのワークフロー層の一部です。</p>
+<p><strong>数字の読み方。</strong> 監査後の結論：車両（車22、バス実通過2、トラック1）は正確。人14±1（密集した遮蔽の多い群衆）。自転車2。これが低い位置の単独カメラと繁忙な交差点で期待すべき精度プロファイルです——自社映像で同じプロファイルを先に測る方法はキャリブレーションガイドにあります。</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-left" title="クイックスタート" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="calibration.html" class="btn btn-neutral float-right" title="キャリブレーションガイド：カウントを信頼できるものに" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

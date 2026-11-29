@@ -1,0 +1,52 @@
+# Worked example: counting a real street clip
+
+Everything in this pack was also run, end to end, on real footage —
+not a synthetic test. This page is the full record, including where
+the count was wrong and why.
+
+**Footage.** 67 seconds of fixed-camera street video (a signalised
+intersection, 1920x1080 at 24 fps), stock footage by Ricky Esquivel
+via Pexels (free licence). We downscaled to 960x540 and processed
+every 4th frame (6 fps effective) with the pack's INT8 engine on the
+reference board, a vertical counting line at x=550, tracker
+`iou_thresh=0.2, max_age=8`, line deadband 25 px. The script is
+`example/video_count_demo.py` in the pack; it saves every crossing
+event's annotated frame, which is what made the audit below possible.
+
+**Raw pipeline output** (43 crossing events):
+
+| class | forward | backward |
+|---|---|---|
+| car | 12 | 10 |
+| person | 2 | 12 |
+| bus | 2 | 2 |
+| truck | 1 | 0 |
+| bicycle | 0 | 2 |
+
+**Audit.** We visually checked every event frame. 41 of 43 events
+are a real object at the line. The exceptions, honestly:
+
+- **One bus counted 3 times.** A bus stopped at the red light with
+  its centroid near the line; as other vehicles passed in front, its
+  box edges flickered and the centroid jumped the deadband twice.
+  Wide vehicles creeping at a stop line are the known hard case —
+  see the calibration guide for placement rules that avoid it.
+- **One person is ±1.** In the crowd surge after the pedestrian
+  green, one track crossed forward and back 1 second apart; it may
+  be a genuine about-turn or a track swap under occlusion.
+
+**Why the deadband matters.** The first run of this demo used a
+line counter without a deadband: the same clip produced **73**
+events — one bus alone counted 5 times, and a synthetic jitter test
+(a box wobbling ±8 px across the line) produced 11 phantom counts.
+The shipped counter commits a side only after the centroid moves
+`line_deadband` pixels past the line; the jitter test now produces
+zero, and this clip's phantom counts fell by ~40%. The deadband is
+part of the pack's workflow layer since v1.1.
+
+**Reading the numbers.** Treat the audited result as: vehicles
+(cars 22, buses 2 physical crossings, truck 1) counted exactly;
+people 14 ± 1 in a dense, occluding crowd; bicycles 2. That is the
+accuracy profile to expect from a single low camera at a busy
+intersection — and the calibration guide shows how to measure the
+same profile on your own footage before you rely on it.

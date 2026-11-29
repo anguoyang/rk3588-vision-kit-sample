@@ -1,0 +1,196 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calibration guide: making the counts trustworthy &mdash; People and Vehicle Counting Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="API Reference — Workflow Layer" href="api.html" />
+    <link rel="prev" title="Worked example: counting a real street clip" href="demo.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            People and Vehicle Counting Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#run-detection-once">1. Run detection once</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#feed-detections-into-the-workflow">2. Feed detections into the workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#tune-for-your-site">3. Tune for your site</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">Worked example: counting a real street clip</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Calibration guide: making the counts trustworthy</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#put-the-line-where-things-move">1. Put the line where things move</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#size-the-deadband-to-your-widest-vehicle">2. Size the deadband to your widest vehicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#match-the-tracker-to-your-frame-rate">3. Match the tracker to your frame rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#confidence-threshold-is-a-counting-knob">4. Confidence threshold is a counting knob</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#audit-before-you-trust-the-50-event-check">5. Audit before you trust: the 50-event check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#known-limits">Known limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference — Workflow Layer</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#input-format">Input format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#event-format">Event format</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">Known Issues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">Licensing</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">People and Vehicle Counting Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Calibration guide: making the counts trustworthy</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/calibration.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="calibration-guide-making-the-counts-trustworthy">
+<h1>Calibration guide: making the counts trustworthy<a class="headerlink" href="#calibration-guide-making-the-counts-trustworthy" title="Link to this heading"></a></h1>
+<p>The workflow counts what the detector sees. These are the settings
+and placement rules that decide whether the numbers are usable, in
+the order they usually bite.</p>
+<section id="put-the-line-where-things-move">
+<h2>1. Put the line where things move<a class="headerlink" href="#put-the-line-where-things-move" title="Link to this heading"></a></h2>
+<p>Count crossings where traffic <em>flows</em>, not where it stops. A line
+across a stop line or a queue puts stopped centroids on the line,
+where box jitter lives. If you must count at a junction, put the
+line on the exit side, past the stop line. Our street demo is the
+counter-example: the line crossed the queue, and one stopped bus
+was the only multi-count in 43 events.</p>
+</section>
+<section id="size-the-deadband-to-your-widest-vehicle">
+<h2>2. Size the deadband to your widest vehicle<a class="headerlink" href="#size-the-deadband-to-your-widest-vehicle" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">line_deadband</span></code> (default 20 px) is how far a centroid must move
+past the line before a crossing can count. Start at 2–3% of frame
+width. Wide vehicles (buses, trucks) whose boxes flicker as other
+traffic passes need more; narrow pedestrian lanes need less. If a
+stopped object can multi-count, raise the deadband before touching
+anything else.</p>
+</section>
+<section id="match-the-tracker-to-your-frame-rate">
+<h2>3. Match the tracker to your frame rate<a class="headerlink" href="#match-the-tracker-to-your-frame-rate" title="Link to this heading"></a></h2>
+<p>The IoU tracker assumes consecutive processed frames overlap.
+At 25–30 fps input, <code class="docutils literal notranslate"><span class="pre">iou_thresh=0.3,</span> <span class="pre">max_age=10</span></code> is a sane start.
+If you subsample (we processed 6 fps in the demo), objects move
+further between frames: lower <code class="docutils literal notranslate"><span class="pre">iou_thresh</span></code> to ~0.2 and expect fast,
+small objects to fragment first. Fragmented tracks under-count
+(they re-enter as new tracks), they do not double-count crossings.</p>
+</section>
+<section id="confidence-threshold-is-a-counting-knob">
+<h2>4. Confidence threshold is a counting knob<a class="headerlink" href="#confidence-threshold-is-a-counting-knob" title="Link to this heading"></a></h2>
+<p>The detector’s 0.25 default favours recall. In counting, a flickering
+low-confidence box near the line is worse than a missed distant one:
+raise the threshold (0.35–0.45) for objects near the line size you
+care about, and check the effect on your audit sample (below).</p>
+</section>
+<section id="audit-before-you-trust-the-50-event-check">
+<h2>5. Audit before you trust: the 50-event check<a class="headerlink" href="#audit-before-you-trust-the-50-event-check" title="Link to this heading"></a></h2>
+<p>Never deploy on the strength of a demo — ours included. Protocol:</p>
+<ol class="arabic simple">
+<li><p>Run your footage through <code class="docutils literal notranslate"><span class="pre">video_count_demo.py</span></code> (it saves an
+annotated frame per crossing event).</p></li>
+<li><p>Eyeball every event frame: is a real object at the line? Note
+false events and their cause (jitter, occlusion swap, misclass).</p></li>
+<li><p>Scan the raw footage at 1 fps for crossings the pipeline missed.</p></li>
+<li><p>Adjust in this order: line placement → deadband → threshold →
+tracker. Re-run and compare counts per class.</p></li>
+</ol>
+<p>Fifty audited events per camera angle is enough to know whether
+you are at ±2% or ±20% — and which side of it.</p>
+</section>
+<section id="known-limits">
+<h2>Known limits<a class="headerlink" href="#known-limits" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Dense crowds: occlusion swaps identities; expect ±5–10% on
+people at busy crossings, better on vehicles.</p></li>
+<li><p>Cropped objects at frame edges (a low camera cutting people at
+the waist) under-detect; raise the camera or narrow the count
+zone to where bodies are whole.</p></li>
+<li><p>Night and backlight shift detection confidence; re-audit per
+lighting condition, not once for the site.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="demo.html" class="btn btn-neutral float-left" title="Worked example: counting a real street clip" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="api.html" class="btn btn-neutral float-right" title="API Reference — Workflow Layer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

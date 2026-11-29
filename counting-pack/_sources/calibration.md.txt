@@ -1,0 +1,64 @@
+# Calibration guide: making the counts trustworthy
+
+The workflow counts what the detector sees. These are the settings
+and placement rules that decide whether the numbers are usable, in
+the order they usually bite.
+
+## 1. Put the line where things move
+
+Count crossings where traffic *flows*, not where it stops. A line
+across a stop line or a queue puts stopped centroids on the line,
+where box jitter lives. If you must count at a junction, put the
+line on the exit side, past the stop line. Our street demo is the
+counter-example: the line crossed the queue, and one stopped bus
+was the only multi-count in 43 events.
+
+## 2. Size the deadband to your widest vehicle
+
+`line_deadband` (default 20 px) is how far a centroid must move
+past the line before a crossing can count. Start at 2–3% of frame
+width. Wide vehicles (buses, trucks) whose boxes flicker as other
+traffic passes need more; narrow pedestrian lanes need less. If a
+stopped object can multi-count, raise the deadband before touching
+anything else.
+
+## 3. Match the tracker to your frame rate
+
+The IoU tracker assumes consecutive processed frames overlap.
+At 25–30 fps input, `iou_thresh=0.3, max_age=10` is a sane start.
+If you subsample (we processed 6 fps in the demo), objects move
+further between frames: lower `iou_thresh` to ~0.2 and expect fast,
+small objects to fragment first. Fragmented tracks under-count
+(they re-enter as new tracks), they do not double-count crossings.
+
+## 4. Confidence threshold is a counting knob
+
+The detector's 0.25 default favours recall. In counting, a flickering
+low-confidence box near the line is worse than a missed distant one:
+raise the threshold (0.35–0.45) for objects near the line size you
+care about, and check the effect on your audit sample (below).
+
+## 5. Audit before you trust: the 50-event check
+
+Never deploy on the strength of a demo — ours included. Protocol:
+
+1. Run your footage through `video_count_demo.py` (it saves an
+   annotated frame per crossing event).
+2. Eyeball every event frame: is a real object at the line? Note
+   false events and their cause (jitter, occlusion swap, misclass).
+3. Scan the raw footage at 1 fps for crossings the pipeline missed.
+4. Adjust in this order: line placement → deadband → threshold →
+   tracker. Re-run and compare counts per class.
+
+Fifty audited events per camera angle is enough to know whether
+you are at ±2% or ±20% — and which side of it.
+
+## Known limits
+
+- Dense crowds: occlusion swaps identities; expect ±5–10% on
+  people at busy crossings, better on vehicles.
+- Cropped objects at frame edges (a low camera cutting people at
+  the waist) under-detect; raise the camera or narrow the count
+  zone to where bodies are whole.
+- Night and backlight shift detection confidence; re-audit per
+  lighting condition, not once for the site.

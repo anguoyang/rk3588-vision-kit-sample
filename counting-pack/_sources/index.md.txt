@@ -32,6 +32,8 @@ swapping one in easy.
 :maxdepth: 2
 
 quickstart
+demo
+calibration
 api
 benchmarks
 known-issues

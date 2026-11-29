@@ -1,0 +1,168 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>标定指南：让计数可信 &mdash; People and Vehicle Counting Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="API 参考 — 工作流层" href="api.html" />
+    <link rel="prev" title="实测案例：在真实街道录像上计数" href="demo.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            People and Vehicle Counting Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速开始</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">1. 先跑一次检测</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">2. 把检测结果喂给工作流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id4">3. 按现场调参</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">实测案例：在真实街道录像上计数</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">标定指南：让计数可信</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">1. 计数线画在流动处</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2. 死区按最宽的车定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">3. 跟踪器要跟帧率匹配</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">4. 置信度阈值是计数旋钮</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">5. 先审计再信任：50 事件检查</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">已知限制</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API 参考 — 工作流层</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#input-format">Input format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#event-format">Event format</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">基准数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">People and Vehicle Counting Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">标定指南：让计数可信</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/calibration.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>标定指南：让计数可信<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>工作流数的是检测器看见的东西。下面这些设置与布线规则决定数字能不能用，按最常见的踩坑顺序排列。</p>
+<section id="id2">
+<h2>1. 计数线画在流动处<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>要在交通<em>流动</em>的地方计数，不要画在停住的地方。计数线压在停止线或排队区上，停住的质心正落在抖动区里。必须在路口数的话，把线画在出口一侧、过了停止线。我们的街道案例就是反面教材：线压在排队区上，43 个事件里唯一的重复计数就是那辆停住的公交。</p>
+</section>
+<section id="id3">
+<h2>2. 死区按最宽的车定<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">line_deadband</span></code>（默认 20 像素）是质心必须越过计数线多远才确认越线。先从画面宽度的 2–3% 起步。宽体车（公交、卡车）的框会被穿行车辆扰动，需要更大的死区；行人通道则可以小一些。发现停住的物体被重复计数，先调死区，别先动别的。</p>
+</section>
+<section id="id4">
+<h2>3. 跟踪器要跟帧率匹配<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>IoU 跟踪假设相邻处理帧之间框有重叠。25–30 fps 输入时 <code class="docutils literal notranslate"><span class="pre">iou_thresh=0.3,</span> <span class="pre">max_age=10</span></code> 是合理起点。抽帧处理（案例里是 6 fps）时物体帧间位移变大：<code class="docutils literal notranslate"><span class="pre">iou_thresh</span></code> 降到约 0.2，且又快又小的物体最先碎片化。轨迹碎片化造成的是漏数（以新轨迹重新进入），不会造成越线重复计数。</p>
+</section>
+<section id="id5">
+<h2>4. 置信度阈值是计数旋钮<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>检测器默认 0.25 偏重召回。计数场景里，计数线附近一个闪烁的低置信度框比漏掉远处一个更糟：对你关心的尺寸把阈值提到 0.35–0.45，并用下面的审计样本验证效果。</p>
+</section>
+<section id="id6">
+<h2>5. 先审计再信任：50 事件检查<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>任何演示（包括我们的）都不足以直接上线。流程：</p>
+<ol class="arabic simple">
+<li><p>用 <code class="docutils literal notranslate"><span class="pre">video_count_demo.py</span></code> 跑你的素材（它保存每个越线事件的标注帧）。</p></li>
+<li><p>逐张目检事件帧：线处是不是真有物体？记下误报事件及原因（抖动、遮挡串换、误分类）。</p></li>
+<li><p>以 1 fps 扫一遍原录像，找流水线漏掉的越线。</p></li>
+<li><p>按顺序调整：布线 → 死区 → 阈值 → 跟踪器。重跑并逐类对比计数。</p></li>
+</ol>
+<p>每个机位审计 50 个事件，就足以知道自己是 ±2% 还是 ±20%，以及偏在哪边。</p>
+</section>
+<section id="id7">
+<h2>已知限制<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>密集人群：遮挡会串换身份，繁忙路口的行人计数预期 ±5–10%，车辆更好。</p></li>
+<li><p>画面边缘被裁的物体（低机位把人切到腰部）会漏检；抬高机位，或把计数区域收窄到人体完整处。</p></li>
+<li><p>夜间与逆光会改变检测置信度；按光照条件分别审计，不要一个机位只审一次。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="demo.html" class="btn btn-neutral float-left" title="实测案例：在真实街道录像上计数" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="api.html" class="btn btn-neutral float-right" title="API 参考 — 工作流层" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
