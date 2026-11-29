@@ -1,0 +1,16 @@
+# Known Issues
+
+- **General classes.** The engine detects the 80 general object
+  categories. Site-specific objects (helmets, uniforms, licence
+  plates as text) are out of scope for this pack.
+- **Simple tracker by design.** Greedy per-class IoU matching keeps
+  identities through brief occlusions (`max_age` frames). Dense
+  crowds, crossing paths at similar depth, and long occlusions can
+  swap or drop identities; counts in such scenes are approximate.
+- **Counting geometry matters.** Line and zone placement, camera
+  angle, and mounting height change count quality more than model
+  choice does. Fix the camera, place the line where crossings are
+  perpendicular to travel, and validate against a hand count.
+- **INT8 numerics.** The INT8 edition is the upstream conversion
+  recipe; per-class score calibration on your footage is
+  recommended before trusting low-confidence detections.

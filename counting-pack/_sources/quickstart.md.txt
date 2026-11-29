@@ -1,0 +1,37 @@
+# Quickstart
+
+## 1. Run detection once
+
+```bash
+cd example
+python3 detect.py                 # FP model, bundled test image
+python3 detect.py ../models/ppyoloe_s_rk3588_int8.rknn your.jpg
+```
+
+Prints one line per detection and writes `result.jpg` with boxes.
+
+## 2. Feed detections into the workflow
+
+```python
+from detection_workflow import CountingWorkflow
+
+wf = CountingWorkflow(
+    line=((0, 240), (640, 240)),                    # counting line
+    zones={"door": [(0, 0), (200, 0), (200, 200), (0, 200)]},
+)
+for frame_detections in stream:                     # dicts from detect.py
+    events = wf.update(frame_detections)            # crossings, zone events
+print(wf.summary())                                 # per class/direction counts
+```
+
+Detections are dicts: `{"box": [x0, y0, x1, y1], "class": str,
+"score": float}` in image coordinates. Any detector emitting this
+shape can drive the workflow — the tracker, counter, and zone
+monitor are hardware-independent.
+
+## 3. Tune for your site
+
+- `iou_thresh` (0.3): raise it if identities swap in dense flow.
+- `max_age` (10 frames): how long a track survives occlusion.
+- Line direction defines "forward": crossings from the negative
+  side to the positive side of the directed line count as forward.

@@ -1,0 +1,8 @@
+# Licensing
+
+- **Detection weights:** converted from the RKNN Model Zoo example
+  weights; the underlying detector (PP-YOLOE-s, PaddleDetection) is
+  licensed under the **Apache License 2.0**. Full provenance and
+  SHA-256 hashes: `LICENSES.md` in the pack.
+- **Pack code, workflow layer, documentation, measurements:** the
+  seller's own work, delivered under the pack's `TERMS.md`.

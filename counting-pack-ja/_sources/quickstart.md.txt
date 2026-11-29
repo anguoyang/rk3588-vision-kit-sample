@@ -1,0 +1,33 @@
+# クイックスタート
+
+## 1. まず検出を1回実行
+
+```bash
+cd example
+python3 detect.py                 # FP モデル、同梱テスト画像
+python3 detect.py ../models/ppyoloe_s_rk3588_int8.rknn your.jpg
+```
+
+検出ごとに1行出力し、枠付きの `result.jpg` を書きます。
+
+## 2. 検出結果をワークフローへ
+
+```python
+from detection_workflow import CountingWorkflow
+
+wf = CountingWorkflow(
+    line=((0, 240), (640, 240)),                    # カウントライン
+    zones={"door": [(0, 0), (200, 0), (200, 200), (0, 200)]},
+)
+for frame_detections in stream:                     # detect.py の出力 dict
+    events = wf.update(frame_detections)            # 通過・ゾーンイベント
+print(wf.summary())                                 # クラス/方向別の集計
+```
+
+検出 dict の形式：`{"box": [x0, y0, x1, y1], "class": str, "score": float}`（画像座標）。この形式を出す検出器なら何でもワークフローを駆動できます——トラッキング、カウント、ゾーン監視はハードウェア非依存です。
+
+## 3. 現場に合わせて調整
+
+- `iou_thresh`（0.3）：密集でIDが入れ替わるなら上げる。
+- `max_age`（10フレーム）：トラックが遮蔽に耐える長さ。
+- ラインの方向が「forward」を定義します：有向ラインの負側から正側へ渡ると forward。

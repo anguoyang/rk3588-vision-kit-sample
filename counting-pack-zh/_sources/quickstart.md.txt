@@ -1,0 +1,33 @@
+# 快速开始
+
+## 1. 先跑一次检测
+
+```bash
+cd example
+python3 detect.py                 # FP 模型，自带测试图
+python3 detect.py ../models/ppyoloe_s_rk3588_int8.rknn your.jpg
+```
+
+每条检测打印一行，并写出带框的 `result.jpg`。
+
+## 2. 把检测结果喂给工作流
+
+```python
+from detection_workflow import CountingWorkflow
+
+wf = CountingWorkflow(
+    line=((0, 240), (640, 240)),                    # 计数线
+    zones={"door": [(0, 0), (200, 0), (200, 200), (0, 200)]},
+)
+for frame_detections in stream:                     # detect.py 的输出字典
+    events = wf.update(frame_detections)            # 越线、区域事件
+print(wf.summary())                                 # 按类别/方向的计数
+```
+
+检测字典格式：`{"box": [x0, y0, x1, y1], "class": str, "score": float}`，图像坐标。任何输出此格式的检测器都能驱动工作流——跟踪、计数、区域监控都与硬件无关。
+
+## 3. 按现场调参
+
+- `iou_thresh`（0.3）：密集人流里身份串了就调高。
+- `max_age`（10 帧）：一条轨迹能扛多久遮挡。
+- 线的方向定义「forward」：从有向线的负侧穿到正侧记为 forward。

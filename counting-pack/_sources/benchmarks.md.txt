@@ -1,0 +1,16 @@
+# Benchmarks
+
+Measured on the reference board (RK3588, Ubuntu 22.04.5, kernel
+6.1.118, driver 0.9.8, librknnrt 2.3.2) with the pack protocol:
+warmed-up NPU inference, per-frame latency percentiles, CPU-fallback
+share from the runtime's operator placement. Raw reports ship in
+`data/reports/`.
+
+| Edition | p50 | p95 | CPU fallback | Verdict |
+|---|---|---|---|---|
+| Detection FP | 67.706 ms | 70.435 ms | 0% | NPU_ONLY |
+| Detection INT8 | 35.803 ms | 36.416 ms | 0% | NPU_ONLY (27.9 FPS) |
+
+**Latency is not accuracy.** These numbers say how fast the engine
+runs, not how well it detects on your cameras. Validate detection
+quality on your own footage before deploying a counting product.

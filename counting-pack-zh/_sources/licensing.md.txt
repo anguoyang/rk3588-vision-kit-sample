@@ -1,0 +1,4 @@
+# 许可
+
+- **检测权重：** 由 RKNN Model Zoo 示例权重转换；底层检测器（PP-YOLOE-s，PaddleDetection）为 **Apache License 2.0**。完整出处与 SHA-256 见包内 `LICENSES.md`。
+- **本包代码、工作流层、文档与测量：** 卖方自有成果，按包内 `TERMS.md` 交付。

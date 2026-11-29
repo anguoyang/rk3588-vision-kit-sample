@@ -1,0 +1,4 @@
+# ライセンス
+
+- **検出ウェイト：** RKNN Model Zoo のサンプルウェイトから変換。基盤の検出器（PP-YOLOE-s、PaddleDetection）は **Apache License 2.0**。完全な出典と SHA-256 はパック内 `LICENSES.md` に記載。
+- **本パックのコード、ワークフローレイヤー、ドキュメント、計測：** 販売者自身の成果で、パック内 `TERMS.md` に基づき提供します。

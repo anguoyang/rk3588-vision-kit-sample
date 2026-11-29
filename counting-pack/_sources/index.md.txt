@@ -1,0 +1,42 @@
+# People & Vehicle Counting Pack for RK3588
+
+**The problem.** Entrances, gates, and work zones need numbers:
+how many people came in, how many vehicles passed, who entered the
+restricted area. A raw detector demo gives you boxes on one frame —
+a product needs identities that persist across frames, crossings
+counted once and in the right direction, and zone events with
+timestamps. This pack is that whole chain, measured on a real
+RK3588 board.
+
+**What you get.**
+
+| Layer | Contents |
+|---|---|
+| Detection engine | 80-class detection, FP + INT8 editions, board-measured (FP p50 67.7 ms; INT8 p50 35.8 ms, 0% CPU fallback) |
+| **Workflow layer** | IoU tracker with persistent track IDs; directed line-crossing counter (per class, per direction); polygon zone enter/exit monitor; event stream + summary |
+| Worked examples | Detection example (image in, boxes out) and the workflow module, self-tested on synthetic traffic |
+| Measurement record | Raw board reports (JSON) for both editions |
+
+**Who it is for.** Retail and venue people-flow, parking and gate
+vehicle counting, site-safety zone monitoring — any RK3588 product
+that must count and log on-device, offline.
+
+**Honest limits.** The 80 classes are general categories; site
+accuracy is yours to validate. The tracker is deliberately simple
+(greedy IoU): orderly flow is handled well, dense crowds with long
+occlusions need a stronger tracker — the module boundary makes
+swapping one in easy.
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+benchmarks
+known-issues
+licensing
+```
+
+```{raw} html
+<p><strong>Get the pack:</strong> <a href="https://edgemodellab.gumroad.com/l/PLACEHOLDER?utm_source=docsite&utm_medium=referral&utm_campaign=counting-pack">People &amp; Vehicle Counting Pack for RK3588 — $79 on Gumroad</a> — the documentation on this site is free; the runnable pack is sold there.</p>
+```
