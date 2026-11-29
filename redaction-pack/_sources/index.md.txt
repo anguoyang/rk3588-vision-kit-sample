@@ -1,4 +1,4 @@
-# Offline Video Redaction Pipeline Pack
+# Offline Video Redaction Pipeline Pack for RK3588
 
 Redaction that never phones home. This pack contains a working offline
 pipeline — face + person detection, tracking, irreversible masking,

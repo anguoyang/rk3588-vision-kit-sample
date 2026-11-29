@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anguoyang.github.io/rk3588-vision-kit-sample/sitemap.xml
