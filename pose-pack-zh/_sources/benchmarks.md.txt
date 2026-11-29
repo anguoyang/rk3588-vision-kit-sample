@@ -1,0 +1,15 @@
+# 基准测试
+
+Kit 协议（10 次预热，3 个会话 × 每次 50 次计时运行，取中位数的
+中位数，PERF_RUN 计时，逐算子 CPU 回退），RK3588，
+rknn-toolkit2 / librknnrt 2.3.2，driver 0.9.8，Ubuntu 22.04.5。
+
+| 模型 | p50 | CPU 回退 | 结论 |
+|---|---|---|---|
+| RTMPose-s FP16 | 11.039 ms | 0% | NPU_ONLY，与 ONNX 的 cosine 0.9985/0.9984，关键点中位误差 0.0/0.5 px |
+| RTMPose-s W8A8 | 7.077 ms | 6.252% | 数值不可用（cosine 0.222/0.202）——失败记录 |
+| RTMPose-s W8A16 | — | — | 在参考板卡上与运行时不兼容（inputs_set −5）；模拟器 cosine 0.9989 |
+| YOLOv8n-pose FP (AGPL reference) | 49.735 ms | 0% | 仅作基线，不在包内 |
+| YOLOv8n-pose INT8 (AGPL reference) | 31.643 ms | 0% | 仅作基线，不在包内 |
+
+原始报告随包放在 `data/reports/` 里。

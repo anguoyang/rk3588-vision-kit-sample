@@ -1,0 +1,11 @@
+# 许可
+
+- **RTMPose-s 权重：** Apache-2.0（OpenMMLab MMPose）。来源 URL、
+  ZIP/ONNX 的 SHA-256 链，以及卖方的计算图改动
+  （static reshape + 1/16 prescale，数学上等价）都记录在随包的
+  `LICENSES.md` 里。
+- **训练数据：** 这些权重是在公开数据集（COCO、AI Challenger 等）
+  上按各数据集自身的条款训练的；本包不对训练数据的权利作任何主张
+  ——此处覆盖再分发的是权重的 Apache-2.0 许可。
+- **包内代码与文档：** 为本包原创。
+- 完整条款、免责声明与支持政策随包以 `TERMS.md` 提供。

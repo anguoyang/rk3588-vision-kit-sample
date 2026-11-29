@@ -1,0 +1,15 @@
+# ベンチマーク
+
+Kit プロトコル（ウォームアップ 10 回、3 セッション × 50 回の計測実行、
+中央値の中央値、PERF_RUN 計測、演算子ごとの CPU フォールバック）、
+RK3588、rknn-toolkit2 / librknnrt 2.3.2、driver 0.9.8、Ubuntu 22.04.5。
+
+| モデル | p50 | CPU フォールバック | 判定 |
+|---|---|---|---|
+| RTMPose-s FP16 | 11.039 ms | 0% | NPU_ONLY、ONNX との cosine 0.9985/0.9984、キーポイント中央値誤差 0.0/0.5 px |
+| RTMPose-s W8A8 | 7.077 ms | 6.252% | 数値が使用不可（cosine 0.222/0.202）——失敗記録 |
+| RTMPose-s W8A16 | — | — | リファレンスボードのランタイムと互換性なし（inputs_set −5）。シミュレータ cosine 0.9989 |
+| YOLOv8n-pose FP (AGPL reference) | 49.735 ms | 0% | ベースラインのみ、パックには含まれません |
+| YOLOv8n-pose INT8 (AGPL reference) | 31.643 ms | 0% | ベースラインのみ、パックには含まれません |
+
+生のレポートは `data/reports/` に同梱されています。

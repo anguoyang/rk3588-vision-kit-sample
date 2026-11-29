@@ -1,0 +1,29 @@
+# RTMPose-s Pose Estimation Pack for RK3588
+
+一个真正能在 RK3588 上跑起来的 Apache-2.0 姿态模型——已完成转换、
+计算图修复，并在真实板卡上实测，失败记录就写在数字旁边。
+
+| 组件 | 内容 |
+|---|---|
+| `models/` | RTMPose-s FP16 RKNN（已在板卡上验证） |
+| `data/reports/` | Kit 协议报告：FP / W8A8 / W8A16 |
+| `example/` | SimCC 解码器，已与真值对照验证 |
+| `LICENSES.md` | 来源出处、SHA 链、计算图改动、失败记录 |
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+benchmarks
+known-issues
+licensing
+```
+
+```{raw} html
+<p><strong>语言：</strong> <a href="../pose-pack/">English</a> &middot; 简体中文 &middot; <a href="../pose-pack-ja/">日本語</a></p>
+```
+
+```{raw} html
+<p><strong>获取本包：</strong> <a href="https://edgemodellab.gumroad.com/l/kzvsce?utm_source=docsite&utm_medium=referral&utm_campaign=pose-pack">RTMPose-s Pose Estimation Pack for RK3588 — $79 on Gumroad</a> — 本站文档免费；可运行的包在那里出售。</p>
+```
