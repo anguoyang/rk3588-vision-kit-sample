@@ -20,3 +20,7 @@ benchmarks
 known-issues
 licensing
 ```
+
+```{raw} html
+<p><strong>Get the pack:</strong> <a href="https://edgemodellab.gumroad.com/l/kzvsce?utm_source=docsite&utm_medium=referral&utm_campaign=pose-pack">RTMPose-s Pose Estimation Pack for RK3588 — $79 on Gumroad</a> — the documentation on this site is free; the runnable pack is sold there.</p>
+```

@@ -54,3 +54,10 @@ known-issues
 license
 changelog
 ```
+```{raw} html
+<p><strong>Languages:</strong> English &middot; <a href="../data-pack-zh/">简体中文</a> &middot; <a href="../data-pack-ja/">日本語</a></p>
+```
+
+```{raw} html
+<p><strong>Get the pack:</strong> <a href="https://edgemodellab.gumroad.com/l/aepoat?utm_source=docsite&utm_medium=referral&utm_campaign=data-pack">RK3588 Edge Measurement Data Pack — Vision Edition — $39 on Gumroad</a> — the documentation on this site is free; the runnable pack is sold there.</p>
+```

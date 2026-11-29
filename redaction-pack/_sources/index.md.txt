@@ -32,3 +32,7 @@ measurements
 known-issues
 licensing
 ```
+
+```{raw} html
+<p><strong>Get the pack:</strong> <a href="https://edgemodellab.gumroad.com/l/gwjaqk?utm_source=docsite&utm_medium=referral&utm_campaign=redaction-pack">Offline Video Redaction Pipeline Pack — $99 on Gumroad</a> — the documentation on this site is free; the runnable pack is sold there.</p>
+```

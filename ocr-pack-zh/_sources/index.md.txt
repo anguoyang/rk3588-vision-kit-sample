@@ -44,3 +44,7 @@ licensing
 ```{raw} html
 <p><strong>语言：</strong> <a href="../ocr-pack/">English</a> &middot; 简体中文 &middot; <a href="../ocr-pack-ja/">日本語</a></p>
 ```
+
+```{raw} html
+<p><strong>Get the pack:</strong> <a href="https://edgemodellab.gumroad.com/l/jgavl?utm_source=docsite&utm_medium=referral&utm_campaign=ocr-pack">Edge OCR Deployment Pack for RK3588 — $79 on Gumroad</a> — the documentation on this site is free; the runnable pack is sold there.</p>
+```
