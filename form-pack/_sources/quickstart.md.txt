@@ -1,0 +1,17 @@
+# クイックスタート
+
+```bash
+pip install -r requirements.txt
+python example_form/run_example.py
+```
+
+サンプル申込書が生成され、`example_form/sample_output/` に
+`record.json`（構造化結果）、`records.csv`、`review_queue.json`
+（要確認リスト）が出力されます。
+
+自社様式で使う流れ:
+
+1. 空の様式をスキャンし、`tools/make_template.py grid` で目盛りを重ねる
+2. 欄の相対座標を CSV に書き、`from-csv` でテンプレート化する
+3. アダプタを選ぶ（[adapters](adapters.md)）
+4. `formkit.pipeline.process()` に画像・テンプレート・アダプタを渡す
