@@ -1,0 +1,27 @@
+# Quickstart
+
+## 1. Provide the runtime
+
+Python ≥ 3.10, OpenCV 4.11 bindings (DNN + FaceDetectorYN), and
+FFmpeg/ffprobe ≥ 6.1 on PATH. The pack redistributes neither — see
+[Licensing](licensing.md) for why, and the README for the verified
+combination.
+
+## 2. Install the wheel
+
+```bash
+python3 -m venv --system-site-packages .venv
+.venv/bin/pip install dist/redact_offline-0.1.0-py3-none-any.whl
+```
+
+## 3. Run it
+
+```bash
+.venv/bin/redact --input footage --output results --license trial.license
+```
+
+Defaults redact faces and people with blur, a 0.075 box margin, and
+detection every 4th frame with tracking in between. Each input yields
+the masked file plus an `audit.json` (input SHA-256, models, parameters,
+counts, timing). A file that fails is reported in a `.error.json` and
+the batch continues.

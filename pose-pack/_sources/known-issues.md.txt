@@ -1,0 +1,16 @@
+# Known Issues
+
+- **No usable INT8 artifact.** W8A8 quantisation error builds up from
+  backbone stage 3 (truncated-probe cosines: shallow 0.99998 → stage 3
+  0.42 → head input 0.68); mmse / KL / channel-wise variants did not
+  rescue it. W8A16 is numerically sound in the simulator but the
+  reference runtime (librknnrt 2.3.2 / driver 0.9.8) rejects it at
+  run time. The FP artifact is the product; both failures are
+  documented with evidence in `LICENSES.md` §5.
+- Top-down contract: accuracy depends on the detector boxes you feed
+  it; multi-person scenes and detector integration are outside this
+  pack's measurements.
+- Calibration set note: the INT8 attempts used 24 crops from 4 source
+  images, a different recipe from the Kit's 20-image pose precedent —
+  stated here and in `LICENSES.md`, not hidden.
+- Other boards (RK3566/3568) are unmeasured.

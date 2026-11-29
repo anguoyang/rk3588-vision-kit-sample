@@ -1,0 +1,16 @@
+# Known Issues
+
+The shipped `KNOWN_LIMITS.md` is the full text. Headlines:
+
+- Misses are possible: low light, small faces, motion blur, crowding,
+  scene cuts, subjects entering between sampled frames. Review output
+  before publishing sensitive footage.
+- Audio is preserved, including identifiable voices; this edition
+  masks picture only. No plate class: the available plate weights
+  have no verifiable commercial-redistribution grant, so the class
+  errors as not available instead of shipping on a hope.
+- Output is re-encoded (size/bitrate/encoder tags change); HDR, alpha,
+  rotated video, damaged files and very long VFR clips are not fully
+  verified; the CLI fails loudly rather than emitting a bad file.
+- amd64 native hardware is unverified (ARM64 is the reference).
+- Trial licensing trusts the local clock; anti-tamper is out of scope.

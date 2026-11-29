@@ -1,0 +1,18 @@
+# Licensing
+
+- **YuNet face weights:** MIT (OpenCV Zoo), SHA-256
+  `8f2383e4…52fa4`, license text inside the wheel.
+- **YOLOX-S person weights:** Apache-2.0 (OpenCV Zoo), SHA-256
+  `c5c2d13e…98063`, full text inside the wheel. Only the person class
+  is used.
+- **Pack code:** original to this pack; commercial use under the pack
+  license.
+- **Not bundled, by design:** OpenCV binaries and FFmpeg — standard
+  builds carry LGPL/GPL components, so you provide them and their
+  license terms stay yours. Declared pip dependencies are
+  cryptography (Apache-2.0/BSD) and NumPy (BSD-3-Clause).
+- **Not included at all:** plate weights (no redistribution grant),
+  Ultralytics anything (AGPL-3.0), NVIDIA PeopleNet/TrafficCamNet
+  weights (separate terms, mapping unestablished).
+
+Full provenance table ships as `LICENSES.md` in the package.

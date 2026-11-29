@@ -1,0 +1,13 @@
+# Quickstart
+
+1. Copy `models/rtmpose-s_rk3588_fp_v2.rknn` to your RK3588 board
+   (runtime 2.3.2 / driver 0.9.8 reference combination).
+2. Prepare person crops: RTMPose is top-down — input is a single
+   cropped person image resized to 256×192, plus the box it came
+   from. Boxes can come from any detector (e.g. PP-YOLOE-s from the
+   RK3588 Vision Kit); the crop convention is the MMPose standard
+   (box expanded to the 192:256 aspect before resize).
+3. Run inference, then decode with `example/decode_simcc.py`:
+   SimCC x/y vectors → argmax → coordinates mapped back through the
+   crop box. The example is verified end to end: nose prediction
+   (366.3, 80.4) vs ground truth (367, 81) on the test image.

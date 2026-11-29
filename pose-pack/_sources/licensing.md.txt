@@ -1,0 +1,12 @@
+# Licensing
+
+- **RTMPose-s weights:** Apache-2.0 (OpenMMLab MMPose). Source URLs,
+  the ZIP/ONNX SHA-256 chain, and the seller's graph changes
+  (static reshape + 1/16 prescale, mathematically equivalent) are in
+  the shipped `LICENSES.md`.
+- **Training data:** the weights were trained on public datasets
+  (COCO, AI Challenger, etc.) under those datasets' own terms; this
+  pack makes no claim about training-data rights — the license that
+  covers redistribution here is the weights' Apache-2.0.
+- **Pack code and docs:** original to this pack.
+- Full terms, disclaimer and support policy ship as `TERMS.md`.

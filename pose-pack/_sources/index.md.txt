@@ -1,0 +1,22 @@
+# RTMPose-s Pose Estimation Pack for RK3588
+
+An Apache-2.0 pose model that actually runs on RK3588 — converted,
+graph-fixed, and measured on a real board, with the failures documented
+next to the numbers.
+
+| Component | Contents |
+|---|---|
+| `models/` | RTMPose-s FP16 RKNN (board-verified) |
+| `data/reports/` | Kit-protocol reports: FP / W8A8 / W8A16 |
+| `example/` | SimCC decoder, verified against ground truth |
+| `LICENSES.md` | Provenance, SHA chain, graph changes, failure record |
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+benchmarks
+known-issues
+licensing
+```

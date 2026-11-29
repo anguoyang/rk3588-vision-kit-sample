@@ -1,0 +1,46 @@
+# Measurements
+
+All figures are the seller's own verification runs on the shipped
+v0.1.0 build (reference machine, aarch64, Ubuntu, Python 3.12, OpenCV 4.11.0,
+FFmpeg 6.1.1), re-run after packaging, not copied from the build logs.
+
+## Fixture accuracy (synthetic, labelled as such)
+
+Fixtures: three public-domain source photos composited into moving
+face/person subjects; 216 annotated frames, boxes every 10th frame.
+
+| Metric | Result | Gate |
+|---|---|---|
+| Face recall | 288/288 = 100% | ≥ 95% |
+| Person recall | 288/288 = 100% | ≥ 90% |
+| False-positive area share | 6.97% | ≤ 10% |
+
+## Continuity
+
+3 videos × 72 sampled frames: leaked (unmasked) frames 0, tracking
+breaks 0 (gate: ≤ 2% leaked).
+
+## Functional
+
+16/16 checks: four input containers (MP4/MOV/AVI/MKV), audio retention,
+duration/resolution preservation, container and EXIF/GPS metadata
+stripping, variable-frame-rate timestamp fidelity, expired and tampered
+trial licenses rejected.
+
+## x86_64 functional verification (2026-11-28)
+
+The shipped wheel was installed per the README on an x86_64 Ubuntu
+machine (Python 3.12.3, OpenCV 5.1.0, NumPy 2.5.5, FFmpeg 7.0.2) and
+run on the two public-domain fixture stills plus a 48-frame 720p clip:
+all completed, face and person detected on every sampled frame, the
+clip processed at ~10.4 fps. This verifies the package runs on amd64;
+the accuracy figures above remain from the ARM64 reference machine.
+
+## Not measured
+
+- Detection rates on real surveillance or street footage (no lawfully
+  usable corpus in hand). Fixture recall proves the pipeline, not the
+  field rate.
+- 1080p throughput: the accuracy suite processed 216 frames of
+  ~1.3 MP in 29.0 s wall clock on the reference machine; a rated 1080p
+  speed figure is not claimed.
