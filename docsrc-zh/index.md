@@ -49,7 +49,7 @@
 
 ## 购买
 
-- [Starter $79](https://edgemodellab.gumroad.com/l/mygom?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit) · [Complete $115](https://edgemodellab.gumroad.com/l/arxffz?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit)，Gumroad（EdgeModelLab 店）
+- [免费样本 $0](https://edgemodellab.gumroad.com/l/jxvowh?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit) · [Starter $79](https://edgemodellab.gumroad.com/l/mygom?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit) · [Complete $115](https://edgemodellab.gumroad.com/l/arxffz?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit)，Gumroad（EdgeModelLab 店）
 - 免费样本：上方链接的 GitHub 仓（MobileNetV2 全管线）
 - 支持与 14 天退款（在版本矩阵配置内按文档跑不通可全额退）：见
   [常见问题](faq.md)。

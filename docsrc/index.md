@@ -52,7 +52,7 @@ That is what the package sells: the two weeks, already spent.
 
 ## Get the kit
 
-- [Starter — $79](https://edgemodellab.gumroad.com/l/mygom?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit) · [Complete — $115](https://edgemodellab.gumroad.com/l/arxffz?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit), via Gumroad (EdgeModelLab store)
+- [Free Sample — $0](https://edgemodellab.gumroad.com/l/jxvowh?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit) · [Starter — $79](https://edgemodellab.gumroad.com/l/mygom?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit) · [Complete — $115](https://edgemodellab.gumroad.com/l/arxffz?utm_source=docsite&utm_medium=referral&utm_campaign=rk3588-kit), via Gumroad (EdgeModelLab store)
 - Free sample: the GitHub repository linked above (MobileNetV2, full pipeline)
 - Support: see [FAQ](faq.md). 14-day refund if the pipeline does not run as
   documented on a version-matrix configuration.

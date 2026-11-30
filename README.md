@@ -27,7 +27,7 @@ This sample is one model out of the **RK3588 Vision Deployment Starter Kit**:
 
 Full documentation: [RK3588 Vision Kit docs](https://anguoyang.github.io/rk3588-vision-kit-sample/?utm_source=github&utm_medium=readme&utm_campaign=rk3588-kit)
 
-[Starter $79](https://edgemodellab.gumroad.com/l/mygom?utm_source=github&utm_medium=readme&utm_campaign=rk3588-kit) / [Complete $149](https://edgemodellab.gumroad.com/l/arxffz?utm_source=github&utm_medium=readme&utm_campaign=rk3588-kit) on Gumroad (EdgeModelLab store). We don't sell models — the
+[Starter $79](https://edgemodellab.gumroad.com/l/mygom?utm_source=github&utm_medium=readme&utm_campaign=rk3588-kit) / [Complete $115](https://edgemodellab.gumroad.com/l/arxffz?utm_source=github&utm_medium=readme&utm_campaign=rk3588-kit) on Gumroad (EdgeModelLab store). We don't sell models — the
 models are free. The kit sells the two weeks of setup and dead ends you
 don't have to repeat.
 
