@@ -4,6 +4,7 @@ Detector engine family (PP-YOLOE-s, RK3588, from the counting
 pack's board reports): FP p50 67.7 ms; INT8 p50 35.8 ms (27.9 FPS);
 0% CPU fallback. These are engine numbers, not helmet accuracy.
 
-The helmet fine-tune's latency / accuracy report is produced on
-the reference board before the pack is listed, and will be added
-here verbatim. No helmet accuracy figure is claimed yet.
+No helmet fine-tune has been board-measured yet, and no helmet
+accuracy figure is claimed. If one is measured for a future
+version, its report will be added here verbatim at that time;
+no such version is promised or dated.

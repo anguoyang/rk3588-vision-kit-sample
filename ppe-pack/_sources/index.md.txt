@@ -13,7 +13,7 @@ This pack is that compliance chain for RK3588.
 | Alert layer | Head-helmet association, sustained-violation alerts, per-track cooldown, cleared events |
 | Detector route | PP-YOLOE fine-tune on licence-clean data (SHWD MIT / Hard Hat Workers public domain / SHEL5K CC BY 4.0), same engine family already board-measured in our counting pack |
 | Worked example | Alert layer, self-tested on synthetic tracks (5/5) |
-| Measurement record | Engine board reports; the fine-tune's own report ships with v1.0 |
+| Measurement record | Engine board reports. No fine-tuned helmet model ships in v1.0, and none is promised; a future version may add one, with no committed date |
 
 **Who it is for.** Teams building factory / construction camera
 products who need helmet-compliance alerts running on-device.
