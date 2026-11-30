@@ -1,0 +1,6 @@
+# API
+
+- `read_cell(cell, threshold=0.5) -> (char, confidence, pattern)` —— 一个二值化数字单元格，任意尺寸。
+- `read_strip(strip) -> (text, detail)` —— 投影切分。
+- `read_strip_pitch(strip, cell_width, offset=0) -> (text, detail)` —— 固定节距切分；真实仪表请用这个。
+- 小数点：窄单元格且墨迹只在底部三分之一时，投影模式读作 `.`。

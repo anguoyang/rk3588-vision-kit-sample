@@ -1,0 +1,10 @@
+# Quickstart
+
+```bash
+cd example && python3 test_sevenseg.py   # expect RESULT: PASS
+```
+
+Then: crop your display to a straight-on strip, binarise it
+(bright segments on dark), and call `read_strip` — or
+`read_strip_pitch` when your display has a fixed digit pitch
+(recommended; see Known issues).

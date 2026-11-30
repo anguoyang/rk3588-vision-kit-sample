@@ -1,0 +1,8 @@
+# Benchmarks
+
+Synthetic suite: 26/26 PASS (all digits x 2 slants, two strip
+modes). The reader is pure numpy on CPU — there is no NPU model
+to benchmark. Per-frame timing on the RK3588 reference board is
+measured before listing and added here; no board timing is
+claimed yet. Published comparisons of generic OCR on
+seven-segment displays are summarised in the pack's survey notes.

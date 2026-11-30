@@ -1,0 +1,6 @@
+# Demo
+
+The synthetic demo renders every digit (plus minus and blank) as
+segment rectangles, at two slants, and reads them back; then reads
+two strips (`82.5` by projection, `12.5` by pitch). It is the
+fastest way to see the confidence margins your geometry produces.

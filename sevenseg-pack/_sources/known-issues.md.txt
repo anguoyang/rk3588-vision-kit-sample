@@ -1,0 +1,11 @@
+# Known issues
+
+- **Projection splitting loses a `1`.** A `1` lights only the two
+  right segments, so its cell looks narrow and sampling misaligns.
+  Found by this pack's own self-test. Fix: fixed-pitch mode.
+- Slanted (italic-style) displays reduce confidence margins;
+  the self-test covers a small slant — calibrate threshold on
+  your own display before trusting margins.
+- Reflections that light an unlit segment flip that segment's
+  sample; a polariser or exposure lock at the camera is the
+  reliable fix, not a software threshold.

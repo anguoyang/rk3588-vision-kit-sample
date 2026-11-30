@@ -1,0 +1,10 @@
+# 快速开始
+
+1. 跑告警层自测（不需要板子，也不需要检测器）：
+
+```bash
+cd example && python3 test_ppe_rules.py   # 应显示 RESULT: PASS
+```
+
+2. 接你的检测器：任何逐帧输出 `{class, box, score}` 的检测器都可以，类名为 `person / head / helmet`（见 Licensing 的数据集标签体系）。
+3. 把帧喂给 `HelmetMonitor.update(frame_idx, detections)`，消费返回的事件（`no_helmet`、`cleared`）。

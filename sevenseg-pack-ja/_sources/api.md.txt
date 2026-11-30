@@ -1,0 +1,6 @@
+# API
+
+- `read_cell(cell, threshold=0.5) -> (char, confidence, pattern)` — 二値化済みの1桁セル、任意サイズ。
+- `read_strip(strip) -> (text, detail)` — 投影分割。
+- `read_strip_pitch(strip, cell_width, offset=0) -> (text, detail)` — 固定ピッチ分割。実メーターではこちらを。
+- 小数点：下部3分の1にだけインクがある細いセルは投影モードで `.` と読みます。

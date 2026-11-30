@@ -1,0 +1,29 @@
+# Seven-Segment Meter Reading Pack
+
+**The problem.** Generic OCR is trained on printed glyphs, not on
+segments: on seven-segment displays it fails often enough to be
+unusable for metering. A fixed display does not need OCR — it
+needs its seven segments sampled and the pattern looked up.
+
+**What you get.**
+
+| Layer | Contents |
+|---|---|
+| Reader core | Segment sampling + pattern table, confidence margin, projection and fixed-pitch splitting, decimal points (numpy only) |
+| Calibration workflow | Threshold, cell geometry, pitch-vs-projection guidance with the failure each choice prevents |
+| Worked example | Synthetic self-test, 26/26 PASS |
+
+**Who it is for.** Teams digitising existing meters, gauges and
+panel displays with a camera, on-device and offline.
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+demo
+api
+benchmarks
+known-issues
+licensing
+```

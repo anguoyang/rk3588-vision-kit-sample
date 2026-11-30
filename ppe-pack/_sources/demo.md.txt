@@ -1,0 +1,6 @@
+# Demo
+
+The worked demo is the self-test scenario set: a helmeted head
+(no events), a sustained bare head (one alert), flicker (no
+alert), recovery (alert then cleared), and a helmet that is in
+frame but not on the head (alert — coverage, not presence, counts).

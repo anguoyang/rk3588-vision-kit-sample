@@ -1,0 +1,6 @@
+# 许可
+
+- 引擎：PP-YOLOE / PaddleDetection，Apache-2.0。
+- 数据候选：SHWD（MIT）、Hard Hat Workers（公有领域）、SHEL5K（CC BY 4.0，使用须署名）。
+- 已排除：Ultralytics / YOLO 系权重（AGPL-3.0）。
+- 包条款、免责与付费支持见包内 `TERMS.md`。付费邮件支持：1 年 US$29 / 3 年 US$69，支持期内升级全含。

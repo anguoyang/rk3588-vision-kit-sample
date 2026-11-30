@@ -1,0 +1,8 @@
+# API
+
+`HelmetMonitor(sustain_frames=15, cooldown_frames=300, helmet_coverage=0.35, iou_thresh=0.3, max_age=10)`
+
+- `update(frame_idx, detections) -> list[event]`
+- Event: `{type: "no_helmet" | "cleared", frame, track, box?, sustained_frames?}`
+- Association: a head is helmeted when a helmet box covers at
+  least `helmet_coverage` of the head box.

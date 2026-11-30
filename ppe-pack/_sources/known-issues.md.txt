@@ -1,0 +1,8 @@
+# Known issues
+
+- One-frame bare-head detections are detector flicker, not
+  violations: that is why alerts require a sustained streak.
+- A helmet carried in the hand can cover a head box from some
+  angles; site validation should include carried-helmet negatives.
+- RT-DETR helmet checkpoints are licence-clean but their RKNN
+  conversion is unproven in our pipeline (see Licensing).

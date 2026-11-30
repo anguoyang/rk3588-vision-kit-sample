@@ -1,0 +1,7 @@
+# クイックスタート
+
+```bash
+cd example && python3 test_sevenseg.py   # RESULT: PASS を確認
+```
+
+次に：表示部を正面から切り出し、二値化し（明るいセグメント／暗い背景）、`read_strip` を呼んでください。固定ピッチの表示器なら `read_strip_pitch` が推奨です（既知の問題参照）。

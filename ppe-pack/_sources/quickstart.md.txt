@@ -1,0 +1,13 @@
+# Quickstart
+
+1. Run the alert-layer self-test (no board, no detector needed):
+
+```bash
+cd example && python3 test_ppe_rules.py   # expect RESULT: PASS
+```
+
+2. Wire your detector: any detector that outputs per-frame
+`{class, box, score}` with classes `person / head / helmet`
+(the label scheme of the datasets in Licensing).
+3. Feed frames to `HelmetMonitor.update(frame_idx, detections)`
+and consume the returned events (`no_helmet`, `cleared`).

@@ -1,0 +1,7 @@
+# API
+
+`HelmetMonitor(sustain_frames=15, cooldown_frames=300, helmet_coverage=0.35, iou_thresh=0.3, max_age=10)`
+
+- `update(frame_idx, detections) -> list[event]`
+- 事件：`{type: "no_helmet" | "cleared", frame, track, box?, sustained_frames?}`
+- 关联规则：帽框覆盖头框达到 `helmet_coverage` 以上才算戴帽。

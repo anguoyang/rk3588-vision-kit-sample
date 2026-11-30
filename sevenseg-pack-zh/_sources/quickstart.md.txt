@@ -1,0 +1,7 @@
+# 快速开始
+
+```bash
+cd example && python3 test_sevenseg.py   # 应显示 RESULT: PASS
+```
+
+然后：把显示区正对裁出、二值化（亮段暗底），调用 `read_strip`；若显示屏是固定字距，用 `read_strip_pitch`（推荐，见已知问题）。

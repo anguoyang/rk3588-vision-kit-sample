@@ -1,0 +1,9 @@
+# API
+
+- `read_cell(cell, threshold=0.5) -> (char, confidence, pattern)` —
+  one binarised digit cell, any size.
+- `read_strip(strip) -> (text, detail)` — projection splitting.
+- `read_strip_pitch(strip, cell_width, offset=0) -> (text, detail)`
+  — fixed-pitch splitting; use this on real meters.
+- Decimal point: a narrow cell whose ink sits in the bottom
+  third reads as `.` in projection mode.

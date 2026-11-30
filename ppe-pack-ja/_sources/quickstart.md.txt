@@ -1,0 +1,10 @@
+# クイックスタート
+
+1. アラート層の自己検証（ボードも検出器も不要）：
+
+```bash
+cd example && python3 test_ppe_rules.py   # RESULT: PASS を確認
+```
+
+2. 検出器を接続：フレームごとに `{class, box, score}` を出す検出器なら何でも可。クラスは `person / head / helmet`（Licensing のデータセットのラベル体系）。
+3. `HelmetMonitor.update(frame_idx, detections)` にフレームを流し、返ってくるイベント（`no_helmet`、`cleared`）を使ってください。
