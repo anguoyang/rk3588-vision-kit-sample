@@ -14,8 +14,8 @@ Sandbox — this page replays inference and JSON events really recorded on an RK
 
 <p style="margin-top:8px">
 <strong>What you are watching.</strong> The pack's INT8 engine (PP-YOLOE-s)
-running on the RK3588 reference board over real street footage
-(67 s, 1920×1080 stock clip by Ricky Esquivel via Pexels, downscaled to
+running on the RK3588 reference board over stock street footage
+(67 s, 1920×1080 clip by Ricky Esquivel via Pexels, free licence, downscaled to
 960×540, every 4th frame processed = 6 fps, counting line at x=550 —
 the same protocol as the <a href="demo.html">worked example</a>).
 Recorded 2026-12-01: 401 processed frames, <strong>43 crossing events</strong>.
