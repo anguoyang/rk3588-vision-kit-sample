@@ -1,0 +1,198 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live demo (sandbox replay) &mdash; People and Vehicle Counting Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Calibration guide: making the counts trustworthy" href="calibration.html" />
+    <link rel="prev" title="Worked example: counting a real street clip" href="demo.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            People and Vehicle Counting Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#run-detection-once">1. Run detection once</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#feed-detections-into-the-workflow">2. Feed detections into the workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#tune-for-your-site">3. Tune for your site</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">Worked example: counting a real street clip</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Live demo (sandbox replay)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calibration.html">Calibration guide: making the counts trustworthy</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#put-the-line-where-things-move">1. Put the line where things move</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#size-the-deadband-to-your-widest-vehicle">2. Size the deadband to your widest vehicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#match-the-tracker-to-your-frame-rate">3. Match the tracker to your frame rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#confidence-threshold-is-a-counting-knob">4. Confidence threshold is a counting knob</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#audit-before-you-trust-the-50-event-check">5. Audit before you trust: the 50-event check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#known-limits">Known limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference — Workflow Layer</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#input-format">Input format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#event-format">Event format</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">Specifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">Known Issues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">Licensing</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">People and Vehicle Counting Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Live demo (sandbox replay)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/demo-live.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="live-demo-sandbox-replay">
+<h1>Live demo (sandbox replay)<a class="headerlink" href="#live-demo-sandbox-replay" title="Link to this heading"></a></h1>
+<div style="border:2px solid #c0392b;background:#fdf3f2;padding:10px 14px;border-radius:6px;font-weight:600;margin-bottom:14px">
+Sandbox — this page replays inference and JSON events really recorded on an RK3588 board. No live board is connected to this page.
+</div>
+
+<div id="sbx-brandbar" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--sbx-accent,#1f77b4);border-radius:6px;margin-bottom:10px">
+  <div id="sbx-logo" style="font-weight:700;font-size:1.15em;color:var(--sbx-accent,#1f77b4)">YourBrand Counting</div>
+  <div style="opacity:.75">people &amp; vehicle counting — reskinned demo</div>
+</div>
+
+<video src="/rk3588-vision-kit-sample/counting-pack/demo-assets/boxed_web.mp4" autoplay muted loop playsinline controls style="width:100%;border-radius:6px;border:1px solid #ccc"></video>
+
+<p style="margin-top:8px">
+<strong>What you are watching.</strong> The pack's INT8 engine (PP-YOLOE-s)
+running on the RK3588 reference board over real street footage
+(67 s, 1920×1080 stock clip by Ricky Esquivel via Pexels, downscaled to
+960×540, every 4th frame processed = 6 fps, counting line at x=550 —
+the same protocol as the <a href="demo.html">worked example</a>).
+Recorded 2026-12-01: 401 processed frames, <strong>43 crossing events</strong>.
+The web video was re-encoded from the board's lossless recording
+(H.264, 1000 kbps, 960×540) so the page loads smoothly; boxes, labels
+and the counter are the board's own drawing, not an overlay added later.
+</p>
+
+<details style="margin:12px 0;border:1px solid #bbb;border-radius:6px;padding:10px 14px">
+<summary><strong>Reskin drawer</strong> — change the brand and accent colour, watch the demo follow</summary>
+<div style="margin-top:10px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+  <label>Brand name <input id="sbx-brand" type="text" value="YourBrand Counting" style="margin-left:6px;padding:4px 8px"></label>
+  <label>Accent colour <input id="sbx-color" type="color" value="#1f77b4" style="margin-left:6px"></label>
+</div>
+<p style="opacity:.8">This is the point of the pack's architecture: detection, tracking and counting are brand-free; the product surface a buyer ships is a logo, a colour and their own UI on top.</p>
+</details>
+
+<h3>Raw JSON event stream (as recorded)</h3>
+<div style="margin-bottom:8px">
+  <button onclick="sbxLoad('events')">events.json — 43 crossing events</button>
+  <button onclick="sbxLoad('detections')">detections.jsonl — per-frame detections (401 lines)</button>
+  <button onclick="sbxLoad('summary')">summary.json — counts</button>
+</div>
+<pre id="sbx-viewer" style="max-height:420px;overflow:auto;border:1px solid #bbb;border-radius:6px;padding:10px;font-size:.82em">Pick a file above — the viewer shows the recorded bytes, pretty-printed where the format allows.</pre>
+
+<script>
+var SBX = {
+  events: '/rk3588-vision-kit-sample/counting-pack/demo-assets/events.json',
+  detections: '/rk3588-vision-kit-sample/counting-pack/demo-assets/detections.jsonl',
+  summary: '/rk3588-vision-kit-sample/counting-pack/demo-assets/summary.json'
+};
+function sbxLoad(kind) {
+  var v = document.getElementById('sbx-viewer');
+  v.textContent = 'Loading…';
+  fetch(SBX[kind]).then(function(r){ return r.text(); }).then(function(t){
+    if (kind === 'detections') { v.textContent = t; }
+    else { try { v.textContent = JSON.stringify(JSON.parse(t), null, 1); } catch(e) { v.textContent = t; } }
+  }).catch(function(e){ v.textContent = 'Load failed: ' + e; });
+}
+document.getElementById('sbx-brand').addEventListener('input', function(e){
+  document.getElementById('sbx-logo').textContent = e.target.value || 'YourBrand Counting';
+});
+document.getElementById('sbx-color').addEventListener('input', function(e){
+  document.getElementById('sbx-brandbar').style.setProperty('--sbx-accent', e.target.value);
+  document.getElementById('sbx-logo').style.color = e.target.value;
+});
+</script><p>The audit story behind these numbers — including the bus that was
+counted three times and why the line has a deadband — is written up
+in the <a class="reference internal" href="demo.html"><span class="std std-doc">worked example</span></a>.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="demo.html" class="btn btn-neutral float-left" title="Worked example: counting a real street clip" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="calibration.html" class="btn btn-neutral float-right" title="Calibration guide: making the counts trustworthy" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

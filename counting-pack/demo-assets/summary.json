@@ -1,0 +1,27 @@
+{
+ "processed_frames": 401,
+ "step": 4,
+ "line": [
+  [
+   550,
+   0
+  ],
+  [
+   550,
+   540
+  ]
+ ],
+ "counts": {
+  "frames": 401,
+  "crossings": {
+   "car/backward": 10,
+   "person/forward": 1,
+   "car/forward": 12,
+   "truck/forward": 1,
+   "person/backward": 12,
+   "bus/backward": 3,
+   "bus/forward": 3,
+   "bicycle/backward": 1
+  }
+ }
+}

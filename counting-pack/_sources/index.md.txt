@@ -33,6 +33,7 @@ swapping one in easy.
 
 quickstart
 demo
+demo-live
 calibration
 api
 benchmarks

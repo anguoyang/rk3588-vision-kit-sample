@@ -21,6 +21,7 @@
 
 quickstart
 demo
+demo-live
 calibration
 api
 benchmarks

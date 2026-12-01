@@ -1,0 +1,69 @@
+# ライブデモ（サンドボックス再生）
+
+```{raw} html
+<div style="border:2px solid #c0392b;background:#fdf3f2;padding:10px 14px;border-radius:6px;font-weight:600;margin-bottom:14px">
+Sandbox：本ページは RK3588 ボードで実際に記録した推論と JSON イベントを再生しています。実機はこのページに接続されていません。
+</div>
+
+<div id="sbx-brandbar" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--sbx-accent,#1f77b4);border-radius:6px;margin-bottom:10px">
+  <div id="sbx-logo" style="font-weight:700;font-size:1.15em;color:var(--sbx-accent,#1f77b4)">YourBrand Counting</div>
+  <div style="opacity:.75">人物・車両カウント — リスキンデモ</div>
+</div>
+
+<video src="/rk3588-vision-kit-sample/counting-pack/demo-assets/boxed_web.mp4" autoplay muted loop playsinline controls style="width:100%;border-radius:6px;border:1px solid #ccc"></video>
+
+<p style="margin-top:8px">
+<strong>見ているもの。</strong> 本パックの INT8 エンジン（PP-YOLOE-s）を
+RK3588 基準ボード上で実在の街頭映像に対して動かした記録です
+（67 秒、Pexels の Ricky Esquivel 氏による 1920×1080 素材を 960×540 に
+縮小、4 フレームに 1 回処理＝6 fps、カウントライン x=550——
+<a href="demo.html">実例ページ</a>と同じプロトコル）。
+2026-12-01 記録：処理 401 フレーム、<strong>横断イベント 43 件</strong>。
+Web 用動画はボードの無劣化記録から再エンコードしました
+（H.264、1000 kbps、960×540）。ボックス、ラベル、カウンタはすべて
+ボード自身の描画で、後付けのオーバーレイではありません。
+</p>
+
+<details style="margin:12px 0;border:1px solid #bbb;border-radius:6px;padding:10px 14px">
+<summary><strong>リスキンドロワー</strong> — ブランド名とアクセントカラーを変えるとデモが追随します</summary>
+<div style="margin-top:10px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+  <label>ブランド名 <input id="sbx-brand" type="text" value="YourBrand Counting" style="margin-left:6px;padding:4px 8px"></label>
+  <label>アクセントカラー <input id="sbx-color" type="color" value="#1f77b4" style="margin-left:6px"></label>
+</div>
+<p style="opacity:.8">これが本パックの設計の要点です：検出・追跡・カウントはブランドフリーであり、買手が出荷する製品の表面はロゴと色と自社 UI です。</p>
+</details>
+
+<h3>生の JSON イベントストリーム（記録そのまま）</h3>
+<div style="margin-bottom:8px">
+  <button onclick="sbxLoad('events')">events.json — 横断イベント 43 件</button>
+  <button onclick="sbxLoad('detections')">detections.jsonl — フレームごとの検出（401 行）</button>
+  <button onclick="sbxLoad('summary')">summary.json — 集計</button>
+</div>
+<pre id="sbx-viewer" style="max-height:420px;overflow:auto;border:1px solid #bbb;border-radius:6px;padding:10px;font-size:.82em">上のファイルを選んでください。記録されたバイト列を、形式が許す範囲で整形して表示します。</pre>
+
+<script>
+var SBX = {
+  events: '/rk3588-vision-kit-sample/counting-pack/demo-assets/events.json',
+  detections: '/rk3588-vision-kit-sample/counting-pack/demo-assets/detections.jsonl',
+  summary: '/rk3588-vision-kit-sample/counting-pack/demo-assets/summary.json'
+};
+function sbxLoad(kind) {
+  var v = document.getElementById('sbx-viewer');
+  v.textContent = '読み込み中…';
+  fetch(SBX[kind]).then(function(r){ return r.text(); }).then(function(t){
+    if (kind === 'detections') { v.textContent = t; }
+    else { try { v.textContent = JSON.stringify(JSON.parse(t), null, 1); } catch(e) { v.textContent = t; } }
+  }).catch(function(e){ v.textContent = '読み込み失敗: ' + e; });
+}
+document.getElementById('sbx-brand').addEventListener('input', function(e){
+  document.getElementById('sbx-logo').textContent = e.target.value || 'YourBrand Counting';
+});
+document.getElementById('sbx-color').addEventListener('input', function(e){
+  document.getElementById('sbx-brandbar').style.setProperty('--sbx-accent', e.target.value);
+  document.getElementById('sbx-logo').style.color = e.target.value;
+});
+</script>
+```
+
+この数字の背後にある監査の話——3 回数えられたバスと、ラインに
+デッドバンドがある理由——は[実例ページ](demo.md)に書きました。
