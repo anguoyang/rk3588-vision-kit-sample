@@ -1,0 +1,42 @@
+# Parking Occupancy Pack
+
+**The problem.** Counting free parking spots from a camera sounds
+like a detection problem, but the famous datasets for it (PKLot,
+CNRPark) are academic-license material — weights trained on them do
+not belong in a commercial product. And a generic detector still
+needs per-spot logic, debouncing and event handling before it
+becomes a system anyone can bill for.
+
+**The approach in this pack.** The camera is fixed, so calibrate
+each spot once as a polygon. Occupancy then becomes small-image
+classification on perspective-normalized patches — trained on
+**your** lot's footage, labeled by sorting patches into two
+folders. A hysteresis state machine turns per-frame probabilities
+into confirmed occupied/free events.
+
+**What you get.**
+
+| Layer | Contents |
+|---|---|
+| Calibration tool | Spot polygons with exact geometric validation (true polygon IoU overlap), perspective warp, labeled preview |
+| Occupancy pipeline | Warp → ONNX classifier → sustain/hysteresis tracker → JSONL events; crop-harvesting mode for training data |
+| Training recipe + trainer | MobileNetV3-small fine-tune on your sorted crops, ONNX export with a built-in export parity check |
+| Calibration method | Polygon drawing rules and integration lessons (edge spots, shadows, camera moves) |
+| Measurement record | The pack's validation record on synthetic scenes, in `data/reports/` |
+
+**What you do not get.** No pretrained weights and no third-party
+dataset — deliberately. You train a small classifier on your own
+footage; the recipe makes that an afternoon's labeling, not a
+research project.
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+demo
+api
+benchmarks
+known-issues
+licensing
+```

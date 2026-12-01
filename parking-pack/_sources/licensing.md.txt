@@ -1,0 +1,19 @@
+# Licensing
+
+The pack's own code and documentation are provided under the
+terms in `TERMS.md` (shipped in the pack): engineering material
+sold as-is, liability capped at the purchase price, paid email
+support tiers available, upgrades included while support is
+active.
+
+Third-party components are installed by you and remain under
+their own licenses — NumPy (BSD-3-Clause), OpenCV (Apache-2.0),
+ONNX Runtime (MIT), PyTorch / torchvision (BSD-3-Clause),
+including the MobileNetV3 ImageNet weights distributed with
+torchvision. Full notices: `LICENSES.md` in the pack.
+
+**Dataset note.** This pack contains no dataset and no pretrained
+occupancy weights. PKLot, CNRPark and similar academic parking
+datasets were not used at any stage: their licenses restrict use
+to academic research. The training workflow in this pack uses
+footage from your own cameras.

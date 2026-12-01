@@ -1,0 +1,24 @@
+# Known issues
+
+- **No click-to-draw calibration UI.** Spot polygons are edited as
+  JSON coordinates and verified with the preview render. This is a
+  deliberate v1 scope cut: the validation + preview loop catches
+  geometry errors reliably, but plan a few iterations per camera.
+- **The demo heuristic classifier is not a classifier.** Without
+  `--model`, the pipeline runs on edge-density + contrast scores
+  so you can smoke-test plumbing. Its numbers mean nothing for
+  occupancy; train the real model (quickstart, steps 3–4).
+- **Frame-edge spots must be excluded.** A spot the camera cannot
+  fully see cannot be classified reliably; the calibration guide
+  explains the failure mode.
+- **Camera moves invalidate calibration silently.** The geometry
+  file cannot know the camera was bumped. If accuracy drops
+  suddenly, re-render the preview against a fresh frame before
+  retraining anything.
+- **Night and weather are training-set problems.** Glare, rain and
+  snow change patch appearance; the fix is harvesting those
+  conditions into the labeled set, not threshold tuning. The
+  recipe's Step 4 explains the tuning order.
+- **Trainer's parity check may report SKIP.** It needs
+  `onnxruntime` in the training environment; the ONNX export is
+  still structure-checked either way.

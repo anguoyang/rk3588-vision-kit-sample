@@ -1,0 +1,161 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Parking occupancy pack: spot-polygon calibration tools, a temporal occupancy pipeline, and a classifier training recipe for your own lot. No pretrained weights - you train on your footage." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>停车位占用检测包 &mdash; Parking Occupancy Pack</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2709fde1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="快速上手" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Parking Occupancy Pack
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速上手</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">1. 先跑自测</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">2. 标定车位</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id4">3. 采集并标注图块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id5">4. 训练</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id6">5. 运行</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">演示走查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API 参考</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#parking-calibrate">parking_calibrate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#parking-occupancy">parking_occupancy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#train-classifier">train_classifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">验证记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Parking Occupancy Pack</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">停车位占用检测包</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>停车位占用检测包<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p><strong>问题。</strong> 用摄像头数空车位看起来是个检测问题，但这个领域最
+有名的数据集（PKLot、CNRPark）都是学术许可素材——拿它们训出来
+的权重不该进商用产品。而且即使用通用检测器，逐车位判定、防抖、
+事件化这些系统层面的工作仍然要自己做。</p>
+<p><strong>本包的路线。</strong> 摄像头是固定的：每个车位只需用多边形标定一次。
+之后占用判定就变成透视归一化小图块上的小规模图像分类——用
+<strong>你自己</strong>停车场的录像训练，标注方式是把图块分拣到两个文件夹。
+逐帧概率再经带迟滞的状态机，变成确认后的 occupied/free 事件。</p>
+<p><strong>内容。</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>层</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>标定工具</p></td>
+<td><p>车位多边形的严格几何校验（真实多边形 IoU 重叠检测）、透视变换、带标注预览图</p></td>
+</tr>
+<tr class="row-odd"><td><p>占用判定管线</p></td>
+<td><p>变换 → ONNX 分类器 → 持续帧数＋迟滞跟踪器 → JSONL 事件；附训练图块采集模式</p></td>
+</tr>
+<tr class="row-even"><td><p>训练配方＋训练脚本</p></td>
+<td><p>在分拣好的图块上微调 MobileNetV3-small，导出 ONNX 并内置导出一致性校验</p></td>
+</tr>
+<tr class="row-odd"><td><p>标定方法</p></td>
+<td><p>多边形绘制规则与集成经验（边缘车位、阴影、摄像头位移）</p></td>
+</tr>
+<tr class="row-even"><td><p>测量记录</p></td>
+<td><p>合成场景上的验证记录（包内 <code class="docutils literal notranslate"><span class="pre">data/reports/</span></code>）</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>不包含的东西。</strong> 不带预训练权重，也不带任何第三方数据集——
+这是有意的。你用自己的录像训一个小分类器即可；按配方走，标注
+是半天的工作量，不是一个研究项目。</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="快速上手" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

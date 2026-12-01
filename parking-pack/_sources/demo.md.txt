@@ -1,0 +1,35 @@
+# Demo walkthrough
+
+What the pipeline does, on the synthetic scene the self-test uses:
+a 960×540 lot, six spots (A1–A6) in one perspective row.
+
+**Calibration.** The six polygons validate cleanly. Deliberately
+broken variants are all caught: a duplicated id, a bowtie polygon,
+a point outside the frame, a 100 px² polygon, and two overlapping
+pairs — reported with their true polygon IoU (1.000 for identical
+polygons, 0.405 for a half-shifted pair).
+
+**Events.** A stub classifier stands in for the trained model over
+36 frames: the lot is empty, two cars arrive at frame 12, both
+leave at frame 24. With `sustain = 5`, the engine emits exactly:
+
+```
+{"spot": "A2", "event": "occupied", "frame": 16}
+{"spot": "A5", "event": "occupied", "frame": 16}
+{"spot": "A2", "event": "free",     "frame": 28}
+{"spot": "A5", "event": "free",     "frame": 28}
+```
+
+Confirmation lands 4 frames after each change — the sustain count
+doing its job — and the four untouched spots produce no events.
+
+**Training loop.** 120 synthetic patches (60 empty / 60 occupied)
+train for 3 epochs: validation accuracy reaches 100% on the
+18-image split by epoch 2, the ONNX export re-scores 117/120 over
+the full labeled set, and the exported model drops straight into
+the pipeline's `OnnxClassifier` — empty patches score
+P(occupied) ≈ 0.01–0.02.
+
+Reproduce all of it with `tools/test_parking_pack.py` plus the
+trainer run described in the quickstart. The full record is in
+`data/reports/pipeline_validation.md` in the pack.

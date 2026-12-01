@@ -1,0 +1,63 @@
+# クイックスタート
+
+要件：Python 3.10+、`numpy`、`opencv-python`。ONNX 推論には
+`onnxruntime`、学習には `torch` と `torchvision` を追加します。
+
+```bash
+pip install numpy opencv-python onnxruntime
+```
+
+## 1. セルフテストを実行
+
+```bash
+python3 tools/test_parking_pack.py
+```
+
+合成駐車場での21項目チェック（検証ルール、トラッカーのタイミング、
+エンジンのイベント、ONNX 経路、CLI）。統合前にすべて合格させて
+ください。
+
+## 2. 駐車枠を校正する
+
+カメラの代表フレームを用意し、`spots.json` を書きます（枠ごとに
+4点ポリゴン、順序は左上→右上→右下→左下。パック内
+`calibration/CALIBRATION.md` 参照）。
+
+```bash
+python3 tools/parking_calibrate.py frame.jpg --spots spots.json --check-only
+python3 tools/parking_calibrate.py frame.jpg --spots spots.json --out preview.jpg
+```
+
+報告された問題をすべて直し、`preview.jpg` で各枠の輪郭が駐車枠の
+ラインに沿っていることを目で確認します。
+
+## 3. パッチを収集してラベル付け
+
+```bash
+python3 tools/parking_occupancy.py recorded.mp4 \
+    --spots spots.json --dump-crops crops/
+```
+
+パッチを `data/empty/` と `data/occupied/` に仕分けします（連続
+フレームはほぼ重複するので先に間引くこと）。まず各クラス数百枚が
+実用的な目安です。
+
+## 4. 学習
+
+```bash
+python3 tools/train_classifier.py data/ --epochs 15 --out-dir model_out/
+```
+
+`model_out/occupancy.onnx` を生成し、検証分割で PyTorch 重みとの
+一致を確認します。
+
+## 5. 実行
+
+```bash
+python3 tools/parking_occupancy.py recorded.mp4 \
+    --spots spots.json --model model_out/occupancy.onnx \
+    --out events.jsonl
+```
+
+本番前に録画映像で `--sustain` と閾値を調整してください
+（`pipeline/RECIPE.md` の Step 4）。

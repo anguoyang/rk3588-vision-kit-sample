@@ -1,0 +1,61 @@
+# 快速上手
+
+环境要求：Python 3.10+、`numpy`、`opencv-python`。ONNX 推理另需
+`onnxruntime`；训练另需 `torch` 与 `torchvision`。
+
+```bash
+pip install numpy opencv-python onnxruntime
+```
+
+## 1. 先跑自测
+
+```bash
+python3 tools/test_parking_pack.py
+```
+
+在合成停车场上做 21 项检查：校验规则、跟踪器时序、引擎事件、
+ONNX 路径与 CLI。集成前必须全部通过。
+
+## 2. 标定车位
+
+取一帧有代表性的摄像头画面，写 `spots.json`（每个车位一个
+4 点多边形，顺序：左上、右上、右下、左下——见包内
+`calibration/CALIBRATION.md`），然后：
+
+```bash
+python3 tools/parking_calibrate.py frame.jpg --spots spots.json --check-only
+python3 tools/parking_calibrate.py frame.jpg --spots spots.json --out preview.jpg
+```
+
+修掉报告的每一个问题，再在 `preview.jpg` 里用眼睛确认每个轮廓
+都贴合车位线。
+
+## 3. 采集并标注图块
+
+```bash
+python3 tools/parking_occupancy.py recorded.mp4 \
+    --spots spots.json --dump-crops crops/
+```
+
+把图块分拣进 `data/empty/` 与 `data/occupied/`（先抽帧，相邻帧
+几乎重复）。每类几百张是实用的第一批规模。
+
+## 4. 训练
+
+```bash
+python3 tools/train_classifier.py data/ --epochs 15 --out-dir model_out/
+```
+
+产出 `model_out/occupancy.onnx`，并在验证集上校验导出结果与
+PyTorch 权重的一致性。
+
+## 5. 运行
+
+```bash
+python3 tools/parking_occupancy.py recorded.mp4 \
+    --spots spots.json --model model_out/occupancy.onnx \
+    --out events.jsonl
+```
+
+上线前先在录像上调 `--sustain` 与阈值——见 `pipeline/RECIPE.md`
+第 4 步。

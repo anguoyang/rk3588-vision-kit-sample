@@ -1,0 +1,167 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API 参考 &mdash; Parking Occupancy Pack</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2709fde1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="验证记录" href="benchmarks.html" />
+    <link rel="prev" title="演示走查" href="demo.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Parking Occupancy Pack
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速上手</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">1. 先跑自测</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">2. 标定车位</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id4">3. 采集并标注图块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id5">4. 训练</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id6">5. 运行</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">演示走查</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API 参考</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#parking-calibrate">parking_calibrate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#parking-occupancy">parking_occupancy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#train-classifier">train_classifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">验证记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Parking Occupancy Pack</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">API 参考</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/api.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="api">
+<h1>API 参考<a class="headerlink" href="#api" title="Link to this heading"></a></h1>
+<section id="parking-calibrate">
+<h2>parking_calibrate<a class="headerlink" href="#parking-calibrate" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">load_spots</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Spot</span><span class="p">]</span>
+<span class="n">save_spots</span><span class="p">(</span><span class="n">spots</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">image_size</span><span class="p">)</span>
+<span class="n">validate_spots</span><span class="p">(</span><span class="n">spots</span><span class="p">,</span> <span class="n">image_size</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>   <span class="c1"># [] 表示合法</span>
+<span class="n">warp_spot</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">spot</span><span class="p">,</span> <span class="n">out_w</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">out_h</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="n">render_preview</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">spots</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>       <span class="c1"># 不修改输入</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Spot</span></code> 是 dataclass，含 <code class="docutils literal notranslate"><span class="pre">id:</span> <span class="pre">str</span></code> 与 <code class="docutils literal notranslate"><span class="pre">polygon</span></code>（4×2 float 数组，
+左上→右上→右下→左下）。校验报告：重复 id、非 4 点多边形、
+画面外点、自交多边形、面积 &lt; 200 px² 或 &gt; 画面 40%、两两重叠
+（真实多边形 IoU &gt; 0.30）。</p>
+<p>CLI：<code class="docutils literal notranslate"><span class="pre">parking_calibrate.py</span> <span class="pre">IMAGE</span> <span class="pre">--spots</span> <span class="pre">spots.json</span> <span class="pre">[--out</span> <span class="pre">preview.jpg]</span> <span class="pre">[--check-only]</span></code>
+——存在校验问题时退出码为 2；末行打印 <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">spots,</span> <span class="pre">M</span> <span class="pre">valid</span></code>。</p>
+</section>
+<section id="parking-occupancy">
+<h2>parking_occupancy<a class="headerlink" href="#parking-occupancy" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">OnnxClassifier</span><span class="p">:</span>          <span class="c1"># (model_path, mean=..., std=...)</span>
+    <span class="fm">__call__</span><span class="p">(</span><span class="n">patch</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span>   <span class="c1"># P(occupied)；类序 0=empty, 1=occupied</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">HeuristicClassifier</span><span class="p">:</span>     <span class="c1"># 演示用兜底，不得用于生产判定</span>
+    <span class="fm">__call__</span><span class="p">(</span><span class="n">patch</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SpotTracker</span><span class="p">:</span>             <span class="c1"># (enter_threshold=0.6, exit_threshold=0.4, sustain=5)</span>
+    <span class="n">update</span><span class="p">(</span><span class="n">probability</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"occupied"</span> <span class="o">|</span> <span class="s2">"free"</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">OccupancyEngine</span><span class="p">:</span>         <span class="c1"># (spots, classifier, *, thresholds..., sustain=5)</span>
+    <span class="n">process_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="p">{</span><span class="s2">"states"</span><span class="p">,</span> <span class="s2">"events"</span><span class="p">,</span> <span class="s2">"occupied_count"</span><span class="p">,</span> <span class="s2">"free_count"</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>跟踪器规则（与实现一致）：概率达到远端阈值之外时推进候选
+计数；支持当前状态的强证据重置计数；落在两阈值之间的概率
+不改变计数。仅当计数达到 <code class="docutils literal notranslate"><span class="pre">sustain</span></code> 时返回事件。</p>
+<p>CLI：<code class="docutils literal notranslate"><span class="pre">parking_occupancy.py</span> <span class="pre">SOURCE</span> <span class="pre">--spots</span> <span class="pre">spots.json</span> <span class="pre">[--model</span> <span class="pre">occupancy.onnx]</span> <span class="pre">[--out</span> <span class="pre">events.jsonl]</span> <span class="pre">[--dump-crops</span> <span class="pre">DIR]</span> <span class="pre">[--sustain</span> <span class="pre">N]</span> <span class="pre">[--enter-threshold</span> <span class="pre">F]</span> <span class="pre">[--exit-threshold</span> <span class="pre">F]</span></code>——SOURCE 为视频文件
+或帧图目录。不带 <code class="docutils literal notranslate"><span class="pre">--model</span></code> 时使用演示启发式并打印仅供冒烟
+测试的警告。</p>
+</section>
+<section id="train-classifier">
+<h2>train_classifier<a class="headerlink" href="#train-classifier" title="Link to this heading"></a></h2>
+<p>CLI：<code class="docutils literal notranslate"><span class="pre">train_classifier.py</span> <span class="pre">DATA_DIR</span> <span class="pre">[--epochs</span> <span class="pre">15]</span> <span class="pre">[--batch</span> <span class="pre">32]</span> <span class="pre">[--lr</span> <span class="pre">1e-3]</span> <span class="pre">[--seed</span> <span class="pre">42]</span> <span class="pre">[--out-dir</span> <span class="pre">.]</span></code>——DATA_DIR 必须恰含
+<code class="docutils literal notranslate"><span class="pre">empty/</span></code> 与 <code class="docutils literal notranslate"><span class="pre">occupied/</span></code>，每类 ≥ 20 张 JPG。输出 <code class="docutils literal notranslate"><span class="pre">occupancy.pt</span></code>
+与 <code class="docutils literal notranslate"><span class="pre">occupancy.onnx</span></code>（opset 13，输入 <code class="docutils literal notranslate"><span class="pre">input</span></code> [1,3,224,224]，
+输出 <code class="docutils literal notranslate"><span class="pre">logits</span></code> [1,2]）；ONNX/PyTorch 一致性校验失败时退出码 2。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="demo.html" class="btn btn-neutral float-left" title="演示走查" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="benchmarks.html" class="btn btn-neutral float-right" title="验证记录" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

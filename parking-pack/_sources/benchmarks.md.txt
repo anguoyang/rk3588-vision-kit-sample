@@ -1,0 +1,19 @@
+# Validation record
+
+Measured with the shipped code on synthetic scenes
+(`tools/test_parking_pack.py`, 21 checks, all passing). Full
+record: `data/reports/pipeline_validation.md` in the pack.
+
+| Item | Measured result |
+|---|---|
+| Validation rules | 7/7 defect classes caught (duplicate id, bowtie, out-of-bounds, tiny area, identical overlap IoU 1.000, half-shift overlap IoU 0.405, + clean layout accepted) |
+| Tracker semantics | Neutral probability preserves the candidate counter; strong counter-evidence resets it; events fire exactly at the sustain count |
+| Engine events (36 frames, sustain 5) | occupied@16 ×2, free@28 ×2 for changes at frames 12/24; zero false events |
+| CLI (20 frames, sustain 3) | Exactly the 2 expected events @ frame 10; summary `6 spots, 2 occupied, 4 free, 2 events`; 20 crops/spot dumped |
+| Trainer (120 synthetic patches) | Best val accuracy 100% (18-image split); exported ONNX re-scores 117/120 (97.5%) over the full labeled set |
+
+**Not measured, not claimed:** real-lot accuracy (depends on your
+footage and labels — no license-clean real footage exists for us
+to publish numbers on), and board timings for this pipeline (no
+RKNN/QNN run was performed for this pack; the conversion routes
+are documented from the other packs in this series).

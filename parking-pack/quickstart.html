@@ -1,0 +1,181 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quickstart &mdash; Parking Occupancy Pack</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2709fde1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Demo walkthrough" href="demo.html" />
+    <link rel="prev" title="Parking Occupancy Pack" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Parking Occupancy Pack
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#run-the-self-test">1. Run the self-test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#calibrate-your-spots">2. Calibrate your spots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#harvest-and-label-patches">3. Harvest and label patches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#train">4. Train</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#run">5. Run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">Demo walkthrough</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#parking-calibrate">parking_calibrate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#parking-occupancy">parking_occupancy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#train-classifier">train_classifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Validation record</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">Known issues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">Licensing</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Parking Occupancy Pack</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Quickstart</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/quickstart.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="quickstart">
+<h1>Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading"></a></h1>
+<p>Requirements: Python 3.10+, <code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">opencv-python</span></code>. For ONNX
+inference add <code class="docutils literal notranslate"><span class="pre">onnxruntime</span></code>; for training add <code class="docutils literal notranslate"><span class="pre">torch</span></code> and
+<code class="docutils literal notranslate"><span class="pre">torchvision</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>opencv-python<span class="w"> </span>onnxruntime
+</pre></div>
+</div>
+<section id="run-the-self-test">
+<h2>1. Run the self-test<a class="headerlink" href="#run-the-self-test" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>tools/test_parking_pack.py
+</pre></div>
+</div>
+<p>21 checks over a synthetic lot: validation rules, tracker timing,
+engine events, the ONNX path and the CLI. All must pass before you
+integrate anything.</p>
+</section>
+<section id="calibrate-your-spots">
+<h2>2. Calibrate your spots<a class="headerlink" href="#calibrate-your-spots" title="Link to this heading"></a></h2>
+<p>Grab a representative frame from your camera, write <code class="docutils literal notranslate"><span class="pre">spots.json</span></code>
+(one 4-point polygon per spot, order: top-left, top-right,
+bottom-right, bottom-left — see the calibration guide in the pack,
+<code class="docutils literal notranslate"><span class="pre">calibration/CALIBRATION.md</span></code>), then:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>tools/parking_calibrate.py<span class="w"> </span>frame.jpg<span class="w"> </span>--spots<span class="w"> </span>spots.json<span class="w"> </span>--check-only
+python3<span class="w"> </span>tools/parking_calibrate.py<span class="w"> </span>frame.jpg<span class="w"> </span>--spots<span class="w"> </span>spots.json<span class="w"> </span>--out<span class="w"> </span>preview.jpg
+</pre></div>
+</div>
+<p>Fix every reported problem, then confirm with your eyes in
+<code class="docutils literal notranslate"><span class="pre">preview.jpg</span></code> that each outline hugs its spot.</p>
+</section>
+<section id="harvest-and-label-patches">
+<h2>3. Harvest and label patches<a class="headerlink" href="#harvest-and-label-patches" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>tools/parking_occupancy.py<span class="w"> </span>recorded.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--spots<span class="w"> </span>spots.json<span class="w"> </span>--dump-crops<span class="w"> </span>crops/
+</pre></div>
+</div>
+<p>Sort the patches into <code class="docutils literal notranslate"><span class="pre">data/empty/</span></code> and <code class="docutils literal notranslate"><span class="pre">data/occupied/</span></code> (thin the
+frames first; consecutive frames are near-duplicates). A few
+hundred per class is a practical first set.</p>
+</section>
+<section id="train">
+<h2>4. Train<a class="headerlink" href="#train" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>tools/train_classifier.py<span class="w"> </span>data/<span class="w"> </span>--epochs<span class="w"> </span><span class="m">15</span><span class="w"> </span>--out-dir<span class="w"> </span>model_out/
+</pre></div>
+</div>
+<p>Produces <code class="docutils literal notranslate"><span class="pre">model_out/occupancy.onnx</span></code> and verifies the export
+against the PyTorch weights on your validation split.</p>
+</section>
+<section id="run">
+<h2>5. Run<a class="headerlink" href="#run" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>tools/parking_occupancy.py<span class="w"> </span>recorded.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--spots<span class="w"> </span>spots.json<span class="w"> </span>--model<span class="w"> </span>model_out/occupancy.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--out<span class="w"> </span>events.jsonl
+</pre></div>
+</div>
+<p>Tune <code class="docutils literal notranslate"><span class="pre">--sustain</span></code> and the thresholds on recorded footage before
+going live — guidance is in <code class="docutils literal notranslate"><span class="pre">pipeline/RECIPE.md</span></code>, Step 4.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Parking Occupancy Pack" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="demo.html" class="btn btn-neutral float-right" title="Demo walkthrough" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

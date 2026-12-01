@@ -1,0 +1,14 @@
+# 许可
+
+本包自有代码与文档按包内 `TERMS.md` 的条款提供：半成品工程
+材料、按现状提供、责任上限为购买价格、付费邮件支持分档可选、
+支持期内包含升级。
+
+第三方组件由你自行安装并遵循各自许可——NumPy（BSD-3-Clause）、
+OpenCV（Apache-2.0）、ONNX Runtime（MIT）、PyTorch / torchvision
+（BSD-3-Clause，含 torchvision 随附的 MobileNetV3 ImageNet 权重）。
+全文见包内 `LICENSES.md`。
+
+**数据集说明。** 本包不含任何数据集，也不含预训练的占用判定
+权重。PKLot、CNRPark 等学术停车数据集在任何阶段都未使用：其
+许可限定学术研究用途。本包的训练流程使用你自己摄像头的录像。

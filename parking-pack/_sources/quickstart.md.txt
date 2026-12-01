@@ -1,0 +1,65 @@
+# Quickstart
+
+Requirements: Python 3.10+, `numpy`, `opencv-python`. For ONNX
+inference add `onnxruntime`; for training add `torch` and
+`torchvision`.
+
+```bash
+pip install numpy opencv-python onnxruntime
+```
+
+## 1. Run the self-test
+
+```bash
+python3 tools/test_parking_pack.py
+```
+
+21 checks over a synthetic lot: validation rules, tracker timing,
+engine events, the ONNX path and the CLI. All must pass before you
+integrate anything.
+
+## 2. Calibrate your spots
+
+Grab a representative frame from your camera, write `spots.json`
+(one 4-point polygon per spot, order: top-left, top-right,
+bottom-right, bottom-left — see the calibration guide in the pack,
+`calibration/CALIBRATION.md`), then:
+
+```bash
+python3 tools/parking_calibrate.py frame.jpg --spots spots.json --check-only
+python3 tools/parking_calibrate.py frame.jpg --spots spots.json --out preview.jpg
+```
+
+Fix every reported problem, then confirm with your eyes in
+`preview.jpg` that each outline hugs its spot.
+
+## 3. Harvest and label patches
+
+```bash
+python3 tools/parking_occupancy.py recorded.mp4 \
+    --spots spots.json --dump-crops crops/
+```
+
+Sort the patches into `data/empty/` and `data/occupied/` (thin the
+frames first; consecutive frames are near-duplicates). A few
+hundred per class is a practical first set.
+
+## 4. Train
+
+```bash
+python3 tools/train_classifier.py data/ --epochs 15 --out-dir model_out/
+```
+
+Produces `model_out/occupancy.onnx` and verifies the export
+against the PyTorch weights on your validation split.
+
+## 5. Run
+
+```bash
+python3 tools/parking_occupancy.py recorded.mp4 \
+    --spots spots.json --model model_out/occupancy.onnx \
+    --out events.jsonl
+```
+
+Tune `--sustain` and the thresholds on recorded footage before
+going live — guidance is in `pipeline/RECIPE.md`, Step 4.
