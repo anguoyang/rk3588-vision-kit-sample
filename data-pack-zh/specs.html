@@ -1,0 +1,163 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>规格与实测数据 &mdash; RK3588 Edge Measurement Data Pack</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/data-pack-zh/specs.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f115507d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="已知问题与失败记录" href="known-issues.html" />
+    <link rel="prev" title="数据目录" href="catalog.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RK3588 Edge Measurement Data Pack
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="methodology.html">方法</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id2">协议</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id3">汇总门</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id4">标定披露</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="environment.html">环境指纹</a></li>
+<li class="toctree-l1"><a class="reference internal" href="catalog.html">数据目录</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">规格与实测数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题与失败记录</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id2">首上下文效应（约 15%）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#retinaface-int8">RetinaFace INT8：两个缺陷，一件产物下架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id3">会话间方差是真的</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#pp-ocrv4-rec">PP-OCRv4-Rec 回退</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">许可（摘要）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">更新日志</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id2">1.0 — 2026-11-27</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RK3588 Edge Measurement Data Pack</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">规格与实测数据</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/specs.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>规格与实测数据<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<p>本数据包的结构化数据。本产品就是测量记录本身，因此本表
+描述的是记录本身；数字来自包内的目录与方法论页面。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>值</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>覆盖硬件</p></td>
+<td><p>仅 Rockchip RK3588——包内文档明示这些数字不可迁移到其他 SoC</p></td>
+</tr>
+<tr class="row-odd"><td><p>覆盖范围</p></td>
+<td><p>14 个模型、25 份逐配置原始报告（JSON）；<code class="docutils literal notranslate"><span class="pre">leaderboard.json</span></code> 汇总 23 个配置（每个为 3 次会话的中位数）</p></td>
+</tr>
+<tr class="row-even"><td><p>实测延迟（数据内）</p></td>
+<td><p>各实测配置 p50 区间 4.15–104.54 ms（FP 与 INT8；分类、检测、人脸检测、姿态、分割、OCR），每个配置带 p95、FPS 与逐算子 CPU 回退占比</p></td>
+</tr>
+<tr class="row-odd"><td><p>内存占用（数据内）</p></td>
+<td><p>逐配置的内存增量包含在原始报告中；不发布单一汇总数字</p></td>
+</tr>
+<tr class="row-even"><td><p>不在范围内</p></td>
+<td><p>精度基准——包内方法论明示不在范围内；只测延迟与回退</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>与自力测量的工程成本对比。</strong> 本包的替代方案是：买板、
+锁定一组真正能协同工作的工具链版本组合、设计一套扛得住
+这颗 SoC 的 first-context 效应的协议（单次会话数字可偏离
+持续状态约 15%）、再对 25 个配置逐个跑 3 次独立会话——
+失败记录也一并保留。被替代的是这个测量工程，而不是模型；
+其方法论与环境指纹页面全部公开，供你在购买前判断这份
+记录的成色。</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="catalog.html" class="btn btn-neutral float-left" title="数据目录" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="known-issues.html" class="btn btn-neutral float-right" title="已知问题与失败记录" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

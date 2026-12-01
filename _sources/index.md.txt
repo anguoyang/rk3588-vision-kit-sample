@@ -64,6 +64,7 @@ That is what the package sells: the two weeks, already spent.
 quickstart
 version-matrix
 benchmarks
+specs
 known-issues
 faq
 ```

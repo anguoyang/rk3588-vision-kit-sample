@@ -1,0 +1,165 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>仕様・実測データ &mdash; RK3588 Edge Measurement Data Pack</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/data-pack-ja/specs.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=6bbe880f"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="既知の問題と失敗記録" href="known-issues.html" />
+    <link rel="prev" title="データカタログ" href="catalog.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RK3588 Edge Measurement Data Pack
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="methodology.html">方法</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id2">プロトコル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id3">集計ゲート</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methodology.html#id4">キャリブレーション開示</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="environment.html">環境フィンガープリント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="catalog.html">データカタログ</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">仕様・実測データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の問題と失敗記録</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id2">初回コンテキスト効果（約15%）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#retinaface-int8-21">RetinaFace INT8：2つの欠陥、1つのビルドを撤回</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id3">セッション間のばらつきは実在します</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#pp-ocrv4-rec">PP-OCRv4-Rec のフォールバック</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス（要約）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">変更履歴</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id2">1.0 — 2026-11-27</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RK3588 Edge Measurement Data Pack</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">仕様・実測データ</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/specs.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>仕様・実測データ<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>本データパックの構造化データです。本製品は測定記録そのもの
+なので、本表は記録自体を説明します。数値はパックのカタログと
+方法論ページに基づきます。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>対象ハードウェア</p></td>
+<td><p>Rockchip RK3588 のみ——数値は他の SoC に転用できない旨をパック自身の文書が明記しています</p></td>
+</tr>
+<tr class="row-odd"><td><p>カバレッジ</p></td>
+<td><p>14 モデルにわたる構成ごとの生レポート 25 件（JSON）。<code class="docutils literal notranslate"><span class="pre">leaderboard.json</span></code> に 23 構成を集約（各3セッションの中央値）</p></td>
+</tr>
+<tr class="row-even"><td><p>実測レイテンシ（データ内）</p></td>
+<td><p>測定構成を通じて p50 4.15–104.54 ms（FP と INT8、分類・検出・顔検出・姿勢・セグメンテーション・OCR）。各構成に p95、FPS、演算子ごとの CPU フォールバック率付き</p></td>
+</tr>
+<tr class="row-odd"><td><p>メモリ使用量（データ内）</p></td>
+<td><p>構成ごとのメモリ増分が生レポートに含まれます。単一の要約数字は公開していません</p></td>
+</tr>
+<tr class="row-even"><td><p>対象外</p></td>
+<td><p>精度ベンチマーク——パックの方法論で明示的に対象外とし、レイテンシとフォールバックのみを扱います</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>自力で測定する場合との工程コスト比較。</strong> 本パックの代替は、
+ボードを買い、実際に噛み合うツールチェインのバージョン組合せ
+を固定し、SoC の first-context effect（単一セッション測定は
+持続状態から約15%ずれうる）に耐えるプロトコルを設計し、
+25 構成について各3回の独立セッションを回すことです——失敗も
+残したままで。その測定プロジェクト自体が本パックの置き換える
+ものであり、方法論と環境フィンガープリントのページは購入前に
+記録を判断できるよう公開しています。</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="catalog.html" class="btn btn-neutral float-left" title="データカタログ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="known-issues.html" class="btn btn-neutral float-right" title="既知の問題と失敗記録" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

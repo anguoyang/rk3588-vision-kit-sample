@@ -11,6 +11,7 @@ checkbox
 validation
 adapters
 benchmark
+specs
 licensing
 known-issues
 ```

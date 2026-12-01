@@ -1,0 +1,25 @@
+# Specifications
+
+Structured data for this pack. This is a PC tool whose
+transcription step runs on the buyer's own engine or API key, so
+board-style performance fields are marked not applicable rather
+than filled with numbers that would depend on your setup.
+
+| Field | Value |
+|---|---|
+| Supported hardware | PC — the pipeline runs locally; RK3588 / QCS6490 fields are not applicable (not a board product) |
+| Measured latency | Not applicable — transcription speed is a property of the speech engine you connect (local mode) or the API you bring (BYOK mode), not of this pack |
+| Memory usage | Not measured |
+| What the pack provides | Transcription adapters (local + BYOK), a rule-based extractor for explicit decision / assignment language, minutes templates, and an optional BYOK refinement pass |
+
+**Engineering cost vs. building it yourself.** Transcription is
+the commodity step; the work after it is what this pack covers —
+turning raw transcripts into structured minutes: extracting
+decisions and action items, applying templates, and knowing the
+failure modes. The recorded limits are explicit: the rule-based
+extractor catches explicit decision/assignment language, while
+implicit decisions, heavy paraphrasing and diarisation errors
+from the transcription step will be missed — the BYOK refinement
+pass exists for exactly those cases, and the known-issues page
+explains when to use it. Audio never has to leave your machine
+in local mode, and never goes to us in either mode.

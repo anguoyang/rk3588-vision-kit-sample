@@ -35,6 +35,7 @@
 methodology
 environment
 catalog
+specs
 known-issues
 license
 changelog

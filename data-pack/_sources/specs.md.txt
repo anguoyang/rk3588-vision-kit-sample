@@ -1,0 +1,24 @@
+# Specifications
+
+Structured data for this data pack. The product is a measurement
+record, so this table describes the record itself; figures come
+from the pack's catalog and methodology pages.
+
+| Field | Value |
+|---|---|
+| Hardware covered | Rockchip RK3588 only — the pack's own documentation states the figures do not transfer to other SoCs |
+| Coverage | 25 raw per-configuration reports (JSON) across 14 models; 23 configurations aggregated in `leaderboard.json` (median of 3 sessions each) |
+| Measured latency (in the data) | p50 range 4.15–104.54 ms across the measured configurations (FP and INT8; classification, detection, face detection, pose, segmentation, OCR), each with p95, FPS and per-operator CPU-fallback share |
+| Memory usage (in the data) | Per-configuration memory deltas are included in the raw reports; no single summary figure is published |
+| Not in scope | Accuracy benchmarks — explicitly out of scope in the pack's methodology; latency and fallback only |
+
+**Engineering cost vs. measuring it yourself.** The alternative
+to this pack is buying the board, pinning a toolchain version
+combination that actually works together, designing a protocol
+that survives the SoC's first-context effect (single-session
+numbers can sit ~15% off sustained state), and running three
+independent sessions per configuration — for 25 configurations,
+with the failures kept in. That measurement project, not the
+models, is what this pack replaces; its methodology and
+environment fingerprint pages are public so you can judge the
+record before buying it.

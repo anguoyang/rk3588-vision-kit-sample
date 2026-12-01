@@ -1,0 +1,25 @@
+# Specifications
+
+Structured data for this pack. Figures come from the pack's own
+measurements page (shipped v0.1.0 build, re-run after packaging);
+fields without a measurement say so instead of estimating.
+
+| Field | Value |
+|---|---|
+| Supported hardware | PC — Linux on ARM64 (reference machine) and x86_64 (functionally verified). This is not a board/NPU product; RK3588 / QCS6490 fields are not applicable |
+| Measured throughput | No rated figure is claimed. Functional verification only: a 48-frame 720p clip processed at ~10.4 fps on the x86_64 check machine; the accuracy suite processed 216 frames of ~1.3 MP in 29.0 s wall clock on the ARM64 reference machine |
+| Memory usage | Not measured |
+| Verification record (synthetic fixtures, labeled as such) | Face recall 288/288, person recall 288/288, false-positive area share 6.97%; continuity: 0 leaked (unmasked) frames and 0 tracking breaks across 3 videos × 72 sampled frames; 16/16 functional checks (containers, audio retention, metadata stripping, VFR timestamp fidelity, license rejection) |
+
+**Engineering cost vs. the raw open-source route.** Face and
+person detectors are commodities; a redaction product is the
+pipeline around them — tracking that does not leak unmasked
+frames between detections, masking that survives container and
+framerate edge cases (variable-frame-rate timestamp fidelity is
+a functional check in this pack because it breaks naive
+implementations), and metadata hygiene (container and EXIF/GPS
+stripping) that a demo script never bothers with. The pack's own
+honest limit is also part of the record: detection rates on real
+surveillance or street footage are not measured, because no
+lawfully usable corpus was in hand — fixture recall proves the
+pipeline, not the field rate.

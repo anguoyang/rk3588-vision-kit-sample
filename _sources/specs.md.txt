@@ -1,0 +1,26 @@
+# Specifications
+
+Structured data for this kit. Every number below comes from the
+kit's own benchmark record (see the Benchmarks page for the full
+table and protocol); fields without a measurement say so instead
+of estimating.
+
+| Field | Value |
+|---|---|
+| Supported hardware | Rockchip RK3588 (measured reference configuration — see the version matrix); Qualcomm QCS6490 — not covered by this kit |
+| Measured latency — RK3588 | p50 range 4.15–104.54 ms across 25 measured configurations (14 models; classification, detection, face detection, pose, segmentation, OCR; FP and INT8), median-of-medians protocol, CPU-fallback share printed per configuration |
+| Memory usage | Not published as a single figure — per-operator memory deltas are part of the raw reports in the full kit |
+| Toolchain | rknn-toolkit2 / librknnrt 2.3.2, driver 0.9.8, Ubuntu 22.04.5 (pinned in the version matrix) |
+
+**Engineering cost vs. the raw open-source route.** The models are
+free; making them run correctly on this SoC is the work. Recorded
+examples from this kit's own measurement history: single-session
+numbers on RK3588 can sit ~15% off the sustained state (the
+first-context effect), so a casual benchmark misleads procurement;
+RetinaFace INT8 is *slower* than its FP build on this stack —
+quantization is not automatically a win; a toolkit memory-planning
+quirk around one INT8 `Concat` operator inflated a model file by
+roughly 17.5 MB of zero padding, a defect only visible by auditing
+the artifact; and several models run MIXED, with a few operators
+falling back to CPU — a share most vendor tables omit and this kit
+prints for every configuration.

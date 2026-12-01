@@ -29,6 +29,7 @@ its failures next to its numbers.
 
 quickstart
 measurements
+specs
 known-issues
 licensing
 ```

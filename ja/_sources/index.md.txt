@@ -67,6 +67,7 @@
 quickstart
 version-matrix
 benchmarks
+specs
 known-issues
 faq
 ```

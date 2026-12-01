@@ -41,6 +41,7 @@ accuracy claim, and the price reflects that.
 quickstart
 api
 benchmarks
+specs
 known-issues
 licensing
 ```

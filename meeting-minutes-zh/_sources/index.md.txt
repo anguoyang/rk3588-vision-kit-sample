@@ -21,6 +21,7 @@
 
 quickstart
 pipeline
+specs
 templates
 api
 known-issues

@@ -37,6 +37,7 @@
 quickstart
 api
 benchmarks
+specs
 known-issues
 licensing
 ```

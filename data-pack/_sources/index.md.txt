@@ -50,6 +50,7 @@ edition, measured under the same protocol discipline, is in preparation.
 methodology
 environment
 catalog
+specs
 known-issues
 license
 changelog

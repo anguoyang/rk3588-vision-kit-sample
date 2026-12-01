@@ -1,0 +1,25 @@
+# Specifications
+
+Structured data for this pack. Every number below comes from the
+pack's own benchmark record; fields without a measurement say so
+instead of estimating.
+
+| Field | Value |
+|---|---|
+| Supported hardware | Rockchip RK3588 (measured); Qualcomm QCS6490 — not measured for this pack; PC (conversion and tooling) |
+| Measured latency — RK3588, detection stage (1×480×480×3) | FP p50 47.86 ms (p95 49.99 ms), 0% CPU fallback; INT8 p50 31.39 ms (p95 39.99 ms), 0% CPU fallback |
+| Measured latency — RK3588, recognition stage (1×48×320×3) | FP p50 22.68 ms (p95 26.45 ms), 2.58% CPU fallback (MIXED); INT8 p50 14.16 ms (p95 16.96 ms), 2.61% CPU fallback (MIXED) |
+| Memory usage | Not measured |
+| Pipeline | PP-OCRv4 two-stage (detection → recognition), converted and measured stage by stage under the pack protocol |
+
+**Engineering cost vs. the raw open-source route.** A two-stage
+OCR pipeline doubles the conversion surface: each stage converts,
+quantizes and parity-checks separately, and the stages behave
+differently — here the detection stage runs fully on the NPU
+while the recognition stage keeps a small, persistent CPU-fallback
+share (2.6%) in its Reshape operators, at both precisions. A team
+converting this themselves typically discovers that fallback only
+by measuring per-operator placement; assuming "converted = on NPU"
+is how OCR pipelines end up slower than the CPU baseline they
+replaced. The verified toolchain combination and the stage-wise
+measurement protocol are the substance of this pack.
