@@ -1,0 +1,143 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Helmet detection pack for RK3588: compliance alert rules, sustained-violation events and a board-measured detector route, for factories and construction sites." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>烟雾与火焰检测包 &mdash; Smoke &amp; Fire Detection Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2709fde1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="快速开始" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Smoke & Fire Detection Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">演示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">实测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#d-fire-val-4-306">精度（自有留出集：D-Fire val，4,306 张）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#rk3588-librknnrt-2-3-2-npu">RK3588（真板，librknnrt 2.3.2，NPU 三核）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#qcs6490-ai-hub-rb3-gen-2-vision-kit">高通 QCS6490（AI Hub，真机：RB3 Gen 2 Vision Kit）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Smoke & Fire Detection Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">烟雾与火焰检测包</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>烟雾与火焰检测包<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p><strong>问题。</strong> 火焰检测演示只会画框。真正的安装场景要做判断：烟或火持续多久才算警报、而不是蒸汽、灰尘或反光；系统其余部分消费的事件是什么。本包就是这条链，并附我们自己训练、自己实测的检测器。</p>
+<p><strong>内容。</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>层</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>训练好的检测器</p></td>
+<td><p>YOLOX-s 微调（smoke / fire）：ONNX、RK3588 FP/INT8 RKNN、高通 QDQ ONNX — 均为真板实测</p></td>
+</tr>
+<tr class="row-odd"><td><p>告警层</p></td>
+<td><p>逐类跟踪、持续事件告警、逐轨迹冷却、解除事件</p></td>
+</tr>
+<tr class="row-even"><td><p>可运行示例</p></td>
+<td><p>检测运行器＋告警层，已在带真值标注的图像上端到端验证</p></td>
+</tr>
+<tr class="row-odd"><td><p>实测记录</p></td>
+<td><p>逐类验证 AP、RK3588 板测＋一致性、QCS6490 QNN 性能档案 — 随包 <code class="docutils literal notranslate"><span class="pre">data/reports/</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>适合谁。</strong> 做仓库、厨房、车间、停车场、户外场地摄像头产品，需要在设备端跑烟火预警告警的团队。</p>
+<p><strong>如实的局限。</strong> 这是工程辅助工具，<strong>不是经认证的火灾报警器，绝不能替代认证检测设备</strong>。精度为自有留出集（以户外图像为主）上的实测；请在自己的摄像头上验证。</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="快速开始" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

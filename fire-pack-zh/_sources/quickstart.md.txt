@@ -1,0 +1,23 @@
+# 快速开始
+
+1. 跑告警层自测（不需要板子、不需要检测器）：
+
+```bash
+cd example && python3 test_fire_rules.py   # 期望 RESULT: PASS
+```
+
+2. 用随包检测器跑您的图像（CPU ONNX）：
+
+```bash
+cd example && python3 run_detector.py --dir ./frames > detections.jsonl
+```
+
+预处理约定：原始 0-255 像素、letterbox 640、填充 114、BGR。不要除以 255。在 RK3588 上，把同样的 letterbox 帧（uint8 NHWC）喂给随包 RKNN 模型。
+
+3. 把检测结果喂给告警层：
+
+```bash
+python3 run_fire_demo.py detections.jsonl
+```
+
+消费事件（`smoke`、`fire`、`cleared`）。也可以把任何输出逐帧 `{class, box, score}`（类为 `smoke / fire`）的检测器接进 `FireMonitor.update(...)`。

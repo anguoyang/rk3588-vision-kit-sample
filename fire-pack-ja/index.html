@@ -1,0 +1,143 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Helmet detection pack for RK3588: compliance alert rules, sustained-violation events and a board-measured detector route, for factories and construction sites." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>煙・火災検出パック &mdash; Smoke &amp; Fire Detection Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2709fde1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="クイックスタート" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Smoke & Fire Detection Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">デモ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマーク</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#d-fire-val4-306">精度（自社ホールドアウト：D-Fire val、4,306 枚）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#rk3588-librknnrt-2-3-2npu-3">RK3588（実ボード、librknnrt 2.3.2、NPU 3 コア）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#qualcomm-qcs6490-ai-hub-rb3-gen-2-vision-kit">Qualcomm QCS6490（AI Hub、実機：RB3 Gen 2 Vision Kit）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の課題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンス</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Smoke & Fire Detection Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">煙・火災検出パック</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>煙・火災検出パック<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p><strong>課題。</strong> 火災検出のデモは炎にボックスを描くだけです。実際の設備には判断が必要です：煙や炎がどれだけ続けば蒸気・埃・反射ではなく警報なのか、システムの残りが受け取るイベントは何か。本パックはそのチェーン一式で、自社で訓練し実測した検出器が入っています。</p>
+<p><strong>内容。</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>レイヤー</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>訓練済み検出器</p></td>
+<td><p>YOLOX-s 微調整（smoke / fire）：ONNX、RK3588 FP/INT8 RKNN、Qualcomm QDQ ONNX — 全て実ボード実測済み</p></td>
+</tr>
+<tr class="row-odd"><td><p>アラート層</p></td>
+<td><p>クラス別トラッキング、持続イベントアラート、トラック毎クールダウン、解除イベント</p></td>
+</tr>
+<tr class="row-even"><td><p>動作例</p></td>
+<td><p>検出ランナー＋アラート層、正解付き画像でエンドツーエンド検証済み</p></td>
+</tr>
+<tr class="row-odd"><td><p>計測記録</p></td>
+<td><p>クラス別検証 AP、RK3588 ベンチ＋パリティ、QCS6490 QNN プロファイル — <code class="docutils literal notranslate"><span class="pre">data/reports/</span></code> に同梱</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>対象。</strong> 倉庫・厨房・工場・駐車場・屋外サイト向けカメラ製品を作り、デバイス上で煙・火災の事前アラートを動かしたいチーム。</p>
+<p><strong>正直な限界。</strong> 認定火災報知設備ではなく、<strong>認定検出器の代替には絶対になりません</strong>。精度は自社ホールドアウト（屋外画像中心）での計測です。自社カメラで検証してください。</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="クイックスタート" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+# API
+
+`FireMonitor(sustain_frames=15, cooldown_frames=300, iou_thresh=0.3, max_age=10)`
+
+- `update(frame_idx, detections) -> list[event]`
+- イベント：`{type: "smoke" | "fire" | "cleared", frame, track, box, score}`
+- トラッキング：同一クラス内の greedy IoU。煙と火災のトラックは独立。トラックの連続検出が `sustain_frames` に達するとアラートし、持続中は `cooldown_frames` に 1 回まで再アラートします。

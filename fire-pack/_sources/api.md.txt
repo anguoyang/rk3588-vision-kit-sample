@@ -1,0 +1,10 @@
+# API
+
+`FireMonitor(sustain_frames=15, cooldown_frames=300, iou_thresh=0.3, max_age=10)`
+
+- `update(frame_idx, detections) -> list[event]`
+- Event: `{type: "smoke" | "fire" | "cleared", frame, track, box, score}`
+- Tracking: greedy IoU within the same class; smoke and fire
+  tracks are independent. An alert fires when a track's streak
+  reaches `sustain_frames`, and re-fires at most once per
+  `cooldown_frames` while the track persists.

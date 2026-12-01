@@ -1,0 +1,25 @@
+# Benchmarks
+
+All numbers measured by us on the shipped model (YOLOX-s
+fine-tune). Full reports ship in the pack under `data/reports/`.
+
+## Accuracy (own hold-out: D-Fire val, 4,306 images)
+
+AP 0.457 / AP50 0.798. Per class: smoke 0.518, fire 0.397.
+Fire is the weak class, and D-Fire smoke annotations are
+incomplete — see the validation report before quoting numbers.
+
+## RK3588 (real board, librknnrt 2.3.2, 3 NPU cores)
+
+| model | p50 | p95 |
+|---|---|---|
+| INT8 | 32.4 ms | 34.4 ms |
+| FP | 77.4 ms | 103.8 ms |
+
+FP vs ONNX output cosine 1.00000 (200-image INT8 calibration).
+
+## Qualcomm QCS6490 (AI Hub, real device: RB3 Gen 2 Vision Kit)
+
+QNN W8A16: estimated inference 16.8 ms (median 17.6 ms over
+100 runs); 280/280 layers on NPU, no CPU fallback. Quantization
+calibration used real images in the model's native 0–255 range.

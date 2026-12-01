@@ -1,0 +1,9 @@
+# Demo
+
+The worked demo is the self-test scenario set: a sustained fire
+(one alert), a 5-frame smoke flicker (no alert), smoke and fire
+tracked independently (one alert each), cooldown re-alert timing,
+and a cleared event after an alerted track disappears. The
+end-to-end report in the pack (`data/reports/e2e_validation.md`)
+runs the same chain from the shipped detector on ground-truth
+images.

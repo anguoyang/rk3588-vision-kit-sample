@@ -1,0 +1,6 @@
+# 许可
+
+- 随包模型引擎：YOLOX（Apache-2.0），由我方微调。不含 Ultralytics 产物。
+- 训练数据：D-Fire，CC BY 4.0（Venâncio et al. 2022；署名见包内 `LICENSES.md`）。
+- 不采用：Ultralytics / YOLO 系权重（AGPL-3.0）— 包括模型hub上流传的烟火微调模型。
+- 包条款、免责与付费支持见包内 `TERMS.md`。付费邮件支持：1 年 US$29 / 3 年 US$69，支持期内含升级。

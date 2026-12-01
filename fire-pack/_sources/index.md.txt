@@ -1,0 +1,37 @@
+# Smoke & Fire Detection Pack
+
+**The problem.** A fire-detection demo draws boxes on flames. A
+real installation must decide: how long must smoke or flame
+persist before it is an alarm rather than steam, dust or glare —
+and what event does the rest of the system consume? This pack is
+that chain, with a detector we trained and measured ourselves.
+
+**What you get.**
+
+| Layer | Contents |
+|---|---|
+| Trained detector | YOLOX-s fine-tune (smoke / fire): ONNX, RK3588 FP/INT8 RKNN, Qualcomm QDQ ONNX — all board-measured |
+| Alert layer | Per-class tracking, sustained-event alerts, per-track cooldown, cleared events |
+| Worked example | Detector runner + alert layer, verified end-to-end on ground-truth images |
+| Measurement record | Validation AP per class, RK3588 bench + parity, QCS6490 QNN profile — in `data/reports/` |
+
+**Who it is for.** Teams building camera products for warehouses,
+kitchens, workshops, parking structures and outdoor sites who need
+on-device smoke/fire pre-alerts.
+
+**Honest limits.** An engineering aid, **not a certified fire
+alarm**. It must never replace certified detection equipment.
+Accuracy is measured on our hold-out (mostly outdoor imagery);
+validate on your own cameras.
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+demo
+api
+benchmarks
+known-issues
+licensing
+```

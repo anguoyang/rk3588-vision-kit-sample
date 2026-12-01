@@ -1,0 +1,7 @@
+# API
+
+`FireMonitor(sustain_frames=15, cooldown_frames=300, iou_thresh=0.3, max_age=10)`
+
+- `update(frame_idx, detections) -> list[event]`
+- 事件：`{type: "smoke" | "fire" | "cleared", frame, track, box, score}`
+- 跟踪：同类内贪心 IoU；烟与火的轨迹相互独立。轨迹连续检出达到 `sustain_frames` 时告警；持续期间每 `cooldown_frames` 最多再告警一次。

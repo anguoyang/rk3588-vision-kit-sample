@@ -1,0 +1,23 @@
+# クイックスタート
+
+1. アラート層のセルフテスト（ボードも検出器も不要）：
+
+```bash
+cd example && python3 test_fire_rules.py   # RESULT: PASS を確認
+```
+
+2. 同梱検出器で画像を処理（CPU ONNX）：
+
+```bash
+cd example && python3 run_detector.py --dir ./frames > detections.jsonl
+```
+
+前処理の契約：生の 0-255 ピクセル、letterbox 640、パッド 114、BGR。255 で割らないでください。RK3588 では同じ letterbox 済みフレーム（uint8 NHWC）を同梱 RKNN モデルへ入力します。
+
+3. 検出結果をアラート層へ：
+
+```bash
+python3 run_fire_demo.py detections.jsonl
+```
+
+イベント（`smoke`、`fire`、`cleared`）を受け取ってください。`smoke / fire` クラスでフレーム毎 `{class, box, score}` を出す任意の検出器を `FireMonitor.update(...)` に接続することもできます。

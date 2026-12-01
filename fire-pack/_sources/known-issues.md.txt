@@ -1,0 +1,13 @@
+# Known issues
+
+- Single-frame fire detections are not trustworthy: flame-like
+  lights and reflections fire the class. That is why alerts
+  require a sustained streak — do not lower `sustain_frames`
+  without site data.
+- Small, distant flames are missed (fire AP 0.397). This model
+  is a pre-alert layer, not a certified alarm.
+- D-Fire is mostly outdoor imagery; indoor scenes are a domain
+  gap. Fine-tune on your own footage (recipe in `TRAINING.md`).
+- Smoke annotations in the training data are incomplete; the
+  model may report smoke the dataset never boxed. Expect smoke
+  recall on your site to differ from the val AP.
