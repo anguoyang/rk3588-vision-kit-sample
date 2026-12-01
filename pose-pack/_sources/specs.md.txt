@@ -1,0 +1,24 @@
+# Specifications
+
+Structured data for this pack. Every number below comes from the
+pack's own measurement reports (`data/reports/`); fields without a
+measurement say so instead of estimating.
+
+| Field | Value |
+|---|---|
+| Supported hardware | Rockchip RK3588 (measured); Qualcomm QCS6490 — not measured for this pack; PC (conversion and tooling) |
+| Measured latency — RK3588 | Pose engine FP16 p50 11.039 ms (p95 11.494 ms), 0% CPU fallback, cosine 0.9985 vs ONNX, keypoint median error 0.0/0.5 px |
+| Memory usage | Not measured |
+| Failed routes (recorded, not shipped) | W8A8/INT8 p50 7.077 ms but numerics unusable (cosine 0.222); W8A16 runtime-incompatible on the reference board (simulator cosine 0.9989) |
+
+**Engineering cost vs. the raw open-source route.** The headline
+lesson of this pack is a negative result: quantizing this
+SimCC-based pose model to INT8 is fast and worthless — keypoint
+cosine collapses to 0.222 while the latency looks great, so a
+team measuring only speed ships a broken product. The pack ships
+the FP16 route that parity-checks against the ONNX reference
+(cosine 0.9985, sub-pixel keypoint error), documents the W8A16
+runtime incompatibility on the reference board, and keeps the
+AGPL-licensed pose alternatives out of the pack (they were
+measured as baselines only: FP 49.7 ms / INT8 31.6 ms — and their
+license is exactly why they are not the product).

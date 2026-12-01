@@ -24,6 +24,7 @@ quickstart
 demo
 api
 benchmarks
+specs
 known-issues
 licensing
 ```

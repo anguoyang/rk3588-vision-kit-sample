@@ -1,0 +1,26 @@
+# Specifications
+
+Structured data for this pack. Every number below comes from the
+pack's own measurement reports (`data/reports/`); fields without a
+measurement say so instead of estimating.
+
+| Field | Value |
+|---|---|
+| Supported hardware | Rockchip RK3588 (measured), Qualcomm QCS6490 / RB3 Gen 2 (measured), PC (training and conversion) |
+| Measured latency — RK3588 | FP p50 76.3 ms; INT8 p50 30.5 ms (warmed-up NPU inference, per-frame percentiles) |
+| Measured latency — QCS6490 | QNN W8A16: 16.2 ms estimated inference (median 17.1 ms over 100 runs); 280/280 layers on the NPU, 0% CPU fallback |
+| Memory usage | Not measured |
+| Model | YOLOX-s fine-tuned on licence-clean data (15,814 training images); validation AP 0.551 (helmet 0.591 / head 0.596 / person 0.466) |
+
+**Engineering cost vs. the raw open-source route.** Starting from
+the upstream detector alone, the work this pack absorbs is:
+assembling a licence-clean training set (the person class only
+became usable after merging three datasets with a documented
+priority order), the RKNN conversion with its preprocessing parity
+rule (the detector consumes raw 0–255 input — normalizing it the
+usual way silently wrecks accuracy), and the QNN route, where the
+standard quantize step calibrated on synthetic [0,1] data destroys
+the model; calibration must use real images in the model's native
+0–255 range. The integration rules are also part of the cost: heads
+smaller than 20 px false-positive at distance, so the runner filters
+them — a rule you otherwise learn from your own false alarms.

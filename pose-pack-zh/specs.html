@@ -1,0 +1,152 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>规格与实测数据 &mdash; Pose Assessment and Movement Analysis Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/pose-pack-zh/specs.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f115507d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="已知问题" href="known-issues.html" />
+    <link rel="prev" title="基准测试" href="benchmarks.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Pose Assessment and Movement Analysis Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API 参考 — 分析层</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#input-format">Input format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#functions">Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#cli">CLI</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">基准测试</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">规格与实测数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Pose Assessment and Movement Analysis Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">规格与实测数据</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/specs.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>规格与实测数据<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<p>本包的结构化数据。以下数字全部来自包内测量报告
+（<code class="docutils literal notranslate"><span class="pre">data/reports/</span></code>）；没有测量的字段如实标注，不做估算填充。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>值</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>支持硬件</p></td>
+<td><p>Rockchip RK3588（已实测）；Qualcomm QCS6490 本包未测；PC（转换与工具）</p></td>
+</tr>
+<tr class="row-odd"><td><p>实测延迟 — RK3588</p></td>
+<td><p>Pose engine FP16 p50 11.039 ms（p95 11.494 ms），CPU 回退 0%，与 ONNX 的 cosine 0.9985，关键点误差中位 0.0/0.5 px</p></td>
+</tr>
+<tr class="row-even"><td><p>内存占用</p></td>
+<td><p>未测</p></td>
+</tr>
+<tr class="row-odd"><td><p>失败路线（仅记录、不随包）</p></td>
+<td><p>W8A8/INT8 p50 7.077 ms 但数值不可用（cosine 0.222）；W8A16 在参考板上运行时不兼容（模拟器 cosine 0.9989）</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>与裸开源方案的工程成本对比。</strong> 本包最核心的教训是一个
+否定结论：把这个 SimCC 姿态模型量化到 INT8，快是快，但没法
+用——关键点 cosine 崩到 0.222，而延迟数字看起来很漂亮，
+只测速度的团队会把坏产品发出去。本包随附的是与 ONNX 参考
+做过 parity 校验的 FP16 路线（cosine 0.9985、关键点误差
+亚像素级），记录了 W8A16 在参考板上的运行时不兼容，并把
+AGPL 许可的姿态替代方案排除在包外（仅作基线测量：FP
+49.7 ms / INT8 31.6 ms——其许可正是它们不做产品的原因）。</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="benchmarks.html" class="btn btn-neutral float-left" title="基准测试" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="known-issues.html" class="btn btn-neutral float-right" title="已知问题" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>规格与实测数据 &mdash; PCB Defect Detection Pack</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2709fde1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="已知限制" href="known-issues.html" />
+    <link rel="prev" title="验证记录" href="benchmarks.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            PCB Defect Detection Pack
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">工作流</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">注入工具参考</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#cli">CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#coco-id">类别（COCO id）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#id2">落点规则（摘要）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#python-api">Python API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">验证记录</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">规格与实测数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知限制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">PCB Defect Detection Pack</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">规格与实测数据</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/specs.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>规格与实测数据<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>本包的结构化数据。本包提供的是工具与方法，不含模型；以
+随附模型为前提的字段如实说明，不做估算填充。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>值</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>支持硬件</p></td>
+<td><p>PC（注入器与数据集工具在任何能跑 Python + OpenCV 的环境运行）；训练配方的转换目标与本系列其他包相同，为 RK3588 / QCS6490 路线——本包未测</p></td>
+</tr>
+<tr class="row-odd"><td><p>实测延迟</p></td>
+<td><p>不含——本包不随附模型，没有可测的延迟</p></td>
+</tr>
+<tr class="row-even"><td><p>内存占用</p></td>
+<td><p>未测</p></td>
+</tr>
+<tr class="row-odd"><td><p>工具验证记录</p></td>
+<td><p>在合成板与真实板照片（3034×1586）上完成六类缺陷的注入与验证：逐类生成矩阵、框紧贴（强变化像素 100% 落在标注框内）、同 seed 确定性复现——完整记录见 <code class="docutils literal notranslate"><span class="pre">data/reports/</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>与裸开源方案的工程成本对比。</strong> PCB 缺陷检测的瓶颈不在
+检测器，而在于：你的产线几乎不产生可供训练的缺陷板；而
+公开 PCB 数据集是仅限研究的分发，其许可会跟着数据进入
+你的产品。本包省成本的核心是缺陷注入器（标准六类、紧贴的
+COCO 标注、按板用掩膜检查与参数上限做标定——包括决定
+mouse bite 与 spur 能否落在真实走线上的薄结构上限）、合并
+工具与微调配方。从裸开源出发的团队通常会依次撞上数据集
+许可问题和缺陷稀缺问题；本包就是围绕这两点设计的。</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="benchmarks.html" class="btn btn-neutral float-left" title="验证记录" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="known-issues.html" class="btn btn-neutral float-right" title="已知限制" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

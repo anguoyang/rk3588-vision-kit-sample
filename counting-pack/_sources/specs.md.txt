@@ -1,0 +1,25 @@
+# Specifications
+
+Structured data for this pack. Every number below comes from the
+pack's own measurement reports (`data/reports/`); fields without a
+measurement say so instead of estimating.
+
+| Field | Value |
+|---|---|
+| Supported hardware | Rockchip RK3588 (measured); Qualcomm QCS6490 — not measured for this pack; PC (conversion and tooling) |
+| Measured latency — RK3588 | Detection FP p50 67.7 ms (p95 70.4 ms); Detection INT8 p50 35.8 ms (p95 36.4 ms, 27.9 FPS); 0% CPU fallback in both editions |
+| Memory usage | Not measured |
+| Model | PP-YOLOE-s people/vehicle detection, converted and measured under the pack protocol (warmed-up NPU inference, per-frame percentiles, operator-placement fallback share) |
+
+**Engineering cost vs. the raw open-source route.** The detector
+alone gives you boxes; a counting product needs the tracking,
+line-crossing and event logic on top, plus a conversion that
+actually runs fully on the NPU. The route here is pinned to the
+verified toolkit combination (rknn-toolkit 2.3.2 / librknnrt 2.3.2,
+driver 0.9.8) — version drift in this toolchain is the most common
+cause of conversions that complete but produce garbage or silent
+CPU fallback, and the pack's protocol (warm-up, percentiles,
+fallback share from operator placement) exists to catch exactly
+that. Latency is not accuracy: the pack states this on its
+benchmark page and so does this table — validate detection quality
+on your own footage.

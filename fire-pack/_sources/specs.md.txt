@@ -1,0 +1,27 @@
+# Specifications
+
+Structured data for this pack. Every number below comes from the
+pack's own measurement reports (`data/reports/`); fields without a
+measurement say so instead of estimating.
+
+| Field | Value |
+|---|---|
+| Supported hardware | Rockchip RK3588 (measured), Qualcomm QCS6490 / RB3 Gen 2 (measured), PC (training and conversion) |
+| Measured latency — RK3588 | FP p50 77.4 ms; INT8 p50 32.4 ms (warmed-up NPU inference, per-frame percentiles) |
+| Measured latency — QCS6490 | QNN W8A16: 16.8 ms estimated inference (median 17.6 ms over 100 runs, min 16.8 / max 18.5); 280/280 layers on the NPU |
+| Memory usage | Not measured |
+| Model | YOLOX-s fine-tuned on D-Fire (CC BY 4.0); validation AP 0.457 / AP50 0.798 (smoke 0.518 / fire 0.397) |
+
+**Engineering cost vs. the raw open-source route.** Beyond sourcing
+and cleaning a licence-clean fire/smoke dataset and fine-tuning,
+the expensive lessons are in conversion: the QNN quantize step
+calibrated on synthetic [0,1] data destroys accuracy (real images
+in the native 0–255 range are required), the RKNN preprocessing
+must match the detector's raw-input convention exactly, and an
+INT8 conversion can fail silently — the first attempt here
+produced no usable model while reporting success, which is why the
+pack's procedure verifies output files and full logs, not exit
+codes. The validation record also documents a ground-truth miss in
+the dataset itself (an unlabeled smoke plume), the kind of finding
+that otherwise surfaces as a phantom false positive in your own
+evaluation.

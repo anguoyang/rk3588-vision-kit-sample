@@ -1,0 +1,27 @@
+# Specifications
+
+Structured data for this pack. This pack ships tooling, a pipeline
+and a training recipe — no pretrained model; fields that would
+require one say so instead of estimating.
+
+| Field | Value |
+|---|---|
+| Supported hardware | PC (calibration tooling, pipeline and trainer run anywhere Python + OpenCV run); RK3588 / QCS6490 conversion routes are documented in the recipe from the other packs in this series — not measured for this pack |
+| Measured latency | Not measured — no board run of this pipeline was performed, and no pretrained model ships |
+| Memory usage | Not measured |
+| Validation record | 21-check self-test on synthetic scenes, all passing: calibration validation rules (exact polygon IoU), tracker event timing exact (occupied@16 ×2, free@28 ×2 on a 36-frame sequence), trainer end-to-end run (best val accuracy 100% on an 18-image synthetic split; exported ONNX re-scored 117/120) — full record in `data/reports/` |
+
+**Engineering cost vs. the raw open-source route.** Two problems
+decide this product before any model does. First, licensing: the
+standard parking datasets (PKLot, CNRPark) are academic-research
+distributions, so pretrained occupancy weights built on them do
+not belong in a commercial product — the pack's answer is a
+labeling workflow (harvest patches, sort into two folders,
+fine-tune a small classifier) that makes training on your own
+footage an afternoon's work. Second, geometry: a single bad spot
+polygon poisons both the runtime and the training data, which is
+why the calibration tool validates with exact polygon intersection
+rather than bounding boxes. The conversion pitfalls documented in
+the recipe (preprocessing parity, QNN calibration with real
+images in the native input range) are the same traps measured in
+the other packs of this series.

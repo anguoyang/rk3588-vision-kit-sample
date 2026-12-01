@@ -1,0 +1,26 @@
+# Specifications
+
+Structured data for this pack. This pack ships tooling and method,
+not a model; fields that would require a shipped model say so
+instead of estimating.
+
+| Field | Value |
+|---|---|
+| Supported hardware | PC (the injector and dataset tooling run anywhere Python + OpenCV run); the training recipe targets the same RK3588 / QCS6490 conversion routes as the other packs in this series — not measured for this pack |
+| Measured latency | Not included — no model ships in this pack, so there is no latency to measure |
+| Memory usage | Not measured |
+| Tooling validation record | Six defect classes injected and verified on synthetic boards and a real board photo (3034×1586): per-class generation matrix, box tightness (100% of strongly changed pixels inside the labeled box), deterministic by seed — full record in `data/reports/` |
+
+**Engineering cost vs. the raw open-source route.** The blocker in
+PCB defect detection is not the detector — it is that your line
+produces almost no defective boards to train on, and the public
+PCB datasets are research-only distributions whose license follows
+their data into your product. The pack's cost saving is the
+defect injector (six standard classes with tight COCO labels,
+calibrated per board via documented mask checks and parameter
+limits — including the thin-structure limit that decides whether
+mouse bites and spurs land on real traces) plus the merge tooling
+and the fine-tune recipe. Teams starting from raw open source
+typically discover the dataset-license problem and the
+defect-scarcity problem in that order; this pack is built around
+both.

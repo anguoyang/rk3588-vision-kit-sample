@@ -24,6 +24,7 @@ demo
 calibration
 api
 benchmarks
+specs
 known-issues
 licensing
 ```

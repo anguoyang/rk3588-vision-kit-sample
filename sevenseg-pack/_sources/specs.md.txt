@@ -1,0 +1,24 @@
+# Specifications
+
+Structured data for this pack. Every number below comes from the
+pack's own records; fields without a measurement say so instead
+of estimating.
+
+| Field | Value |
+|---|---|
+| Supported hardware | PC and Rockchip RK3588 — the reader is pure NumPy on CPU; there is no NPU model in this pack |
+| Measured latency | Not measured — board timing for the full capture→read chain is tracked in the pack's STATUS and is not claimed until measured |
+| Memory usage | Not measured |
+| Correctness record | Synthetic suite 26/26 PASS (all digits × 2 slants, two strip modes) on the shipped reader |
+
+**Engineering cost vs. the raw open-source route.** The obvious
+route — pointing a generic OCR engine at a seven-segment display —
+is the documented failure this pack exists to replace: segment
+displays break general OCR assumptions (fixed digit geometry,
+unlit segments as background, "1" rendered as two bare segments).
+The reader here is built on the display's own structure, and its
+known-issues record includes the segmentation lesson learned the
+hard way: projection-based splitting can drop the thin digit "1"
+entirely, which is why the shipped reader uses fixed-pitch
+segmentation for uniform displays. What you are buying is that
+geometry handling plus the calibration workflow, not a model.
