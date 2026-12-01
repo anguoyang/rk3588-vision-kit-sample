@@ -1,0 +1,37 @@
+# Kitchen Attire Detection Pack
+
+**The problem.** A detector demo draws boxes around hairnets and
+masks. A kitchen-hygiene inspection product must decide: does the
+evidence in this zone, over time, say attire was worn — and what
+event does the rest of the system log? This pack is that chain,
+with a detector we trained and measured ourselves.
+
+**What you get.**
+
+| Layer | Contents |
+|---|---|
+| Trained detector | YOLOX-s fine-tune (9 attire classes): ONNX, RK3588 FP/INT8 RKNN, Qualcomm QDQ ONNX |
+| Evidence layer | Per-family frame-level state (hairnet / mask / gloves), sustained-evidence events, cooldown, cleared events |
+| Worked example | Detector runner + evidence layer, verified end-to-end on the val split |
+| Measurement record | Validation AP per class, RK3588 parity, QCS6490 QNN profile — in `data/reports/` |
+
+**Who it is for.** Teams building kitchen / food-factory camera
+products who need attire-compliance evidence running on-device.
+
+**Honest limits.** Frame-level evidence, not per-person verdicts
+(the model has no person class). Accuracy is measured on our
+hold-out of stock imagery, not your cameras. One class
+(`no_apron`) is not supported — the docs say why, with numbers.
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+demo
+api
+benchmarks
+specs
+known-issues
+licensing
+```

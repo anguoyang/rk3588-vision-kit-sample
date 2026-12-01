@@ -1,0 +1,17 @@
+# API
+
+`AttireMonitor(sustain_frames=15, cooldown_frames=300)`
+
+- `update(frame_idx, detections) -> list[event]`
+- Event: `{type: "violation_candidate" | "cleared", family, frame, sustained_frames?, evidence_class?}`
+- Families: `hairnet` (hairnet / no_hairnet), `mask`
+  (mask / no_mask), `gloves` (gloves / no_gloves). `apron` and
+  `footwear` are presence-only detections; `no_apron` is ignored
+  (unsupported class).
+- Semantics: a family raises `violation_candidate` when its
+  absence-evidence class is detected for `sustain_frames`
+  consecutive frames with no worn-item detection in between, at
+  most once per `cooldown_frames`. A worn-item detection after an
+  event emits `cleared` and resets the streak. A family with no
+  detections stays silent — absence of evidence is not a violation.
+- Frame level only: events describe the frame/zone, not a person.

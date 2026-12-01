@@ -1,0 +1,17 @@
+# API
+
+`AttireMonitor(sustain_frames=15, cooldown_frames=300)`
+
+- `update(frame_idx, detections) -> list[event]`
+- 事件：`{type: "violation_candidate" | "cleared", family, frame, sustained_frames?, evidence_class?}`
+- 类别族：`hairnet`（hairnet / no_hairnet）、`mask`
+  （mask / no_mask）、`gloves`（gloves / no_gloves）。`apron` 和
+  `footwear` 是仅存在性检测；`no_apron` 被忽略
+  （不受支持的类）。
+- 语义：当某个类别族的缺失证据类被连续检测到
+  `sustain_frames` 帧、且中间没有已穿戴类检测时，该类别族
+  触发 `violation_candidate`，且每 `cooldown_frames` 至多
+  一次。事件之后出现已穿戴类检测会发出 `cleared` 并
+  重置连续计数。没有任何检测的类别族保持沉默——
+  没有证据不等于违规。
+- 仅帧级：事件描述的是帧/区域，不是某个人。

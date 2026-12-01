@@ -1,0 +1,20 @@
+# 规格
+
+| item | value |
+|---|---|
+| Supported hardware | RK3588 (RKNN FP/INT8), QCS6490 / RB3 Gen 2 (QNN W8A16), any CPU host (ONNX) |
+| Measured latency | QCS6490 median 18.05 ms (100-run profile); RK3588 board latency not yet measured (see Benchmarks) |
+| Memory footprint | not published as a single figure — per-configuration peaks are in the profile report (QCS6490 inference peak ≈ 20.6 MB estimated) |
+| Model | YOLOX-s, 640×640, 9 classes (8 supported; `no_apron` excluded) |
+| Input contract | raw 0–255 pixels, letterbox 640, pad 114, BGR |
+
+## 工程成本 vs. 裸开源路线
+
+自己从公开的 YOLOX 仓库和原始数据集导出开始，意味着要按顺序
+重新解决：框/多边形混合的标注格式（以及发现项目页计数
+与导出不一致）、保持每个类都可测的分层划分、0–255 预处理
+约定（一个 /255 的错误能正常训练、测出来全是垃圾）、不把
+一致性搞砸的 INT8 校准，以及 QNN 校准范围陷阱
+（合成的 [0,1] 校准会悄无声息地毁掉这个模型族）。
+这些在本包里都有记录，因为每一个我们都撞过、都测过；
+本包的价值是这条已验证的路线，而不是架构本身——架构是公开的。

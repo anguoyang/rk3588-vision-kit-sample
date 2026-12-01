@@ -1,0 +1,14 @@
+# Licensing
+
+- Engine: YOLOX-s (Apache-2.0), fine-tuned by us from the
+  official COCO weights. No AGPL model artefacts are included.
+- Training data: Kitchen Usecase v2 (Roboflow Universe,
+  workspace `ankush-cofhz`), CC BY 4.0 — attribution in the
+  pack's `LICENSES.md`. The dataset itself is not redistributed.
+- Pack terms (warranty, liability cap, refunds, licence scope,
+  support): the pack's `TERMS.md`. In short: semi-finished
+  engineering material, provided as-is; figures were measured
+  on the seller's reference environment; one legal entity per
+  purchase; standard tier covers one end-customer project.
+- Paid email support is separate and optional: 1-year US$29 /
+  3-year US$69, upgrades included during support.

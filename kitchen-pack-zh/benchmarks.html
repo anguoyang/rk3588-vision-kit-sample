@@ -1,0 +1,192 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>基准测试 &mdash; Kitchen Attire Detection Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2709fde1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="规格" href="specs.html" />
+    <link rel="prev" title="API" href="api.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Kitchen Attire Detection Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速上手</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">完整示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">基准测试</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">精度（验证集划分，624 张图 / 1,544 个框）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rk3588-rknn-rknn-toolkit2-2-3-2">RK3588（RKNN，rknn-toolkit2 2.3.2）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#qcs6490-qnn-ai-hub-rb3-gen-2">QCS6490（QNN，AI Hub，RB3 Gen 2）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">规格</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="specs.html#vs">工程成本 vs. 裸开源路线</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">授权</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Kitchen Attire Detection Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">基准测试</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/benchmarks.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>基准测试<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>所有数字都是我们自己的实测；完整报告随包提供，
+在 <code class="docutils literal notranslate"><span class="pre">data/reports/</span></code> 下。</p>
+<section id="id2">
+<h2>精度（验证集划分，624 张图 / 1,544 个框）<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>整体 AP 0.405 / AP50 0.783。逐类——已穿戴类在前：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>class</p></th>
+<th class="head"><p>AP</p></th>
+<th class="head"><p>AP50</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>mask</p></td>
+<td><p>0.694</p></td>
+<td><p>0.960</p></td>
+</tr>
+<tr class="row-odd"><td><p>apron</p></td>
+<td><p>0.543</p></td>
+<td><p>0.927</p></td>
+</tr>
+<tr class="row-even"><td><p>hairnet</p></td>
+<td><p>0.455</p></td>
+<td><p>0.930</p></td>
+</tr>
+<tr class="row-odd"><td><p>gloves</p></td>
+<td><p>0.455</p></td>
+<td><p>0.896</p></td>
+</tr>
+<tr class="row-even"><td><p>footwear</p></td>
+<td><p>0.457</p></td>
+<td><p>0.802</p></td>
+</tr>
+<tr class="row-odd"><td><p>no_hairnet</p></td>
+<td><p>0.340</p></td>
+<td><p>0.821</p></td>
+</tr>
+<tr class="row-even"><td><p>no_mask</p></td>
+<td><p>0.303</p></td>
+<td><p>0.858</p></td>
+</tr>
+<tr class="row-odd"><td><p>no_gloves</p></td>
+<td><p>0.287</p></td>
+<td><p>0.696</p></td>
+</tr>
+<tr class="row-even"><td><p>no_apron</p></td>
+<td><p>0.111</p></td>
+<td><p>0.200 — <strong>不受支持</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p>随包 ONNX 制品已端到端复测：平均 AP
+0.404，与训练评估的差异在 0.001 以内。</p>
+</section>
+<section id="rk3588-rknn-rknn-toolkit2-2-3-2">
+<h2>RK3588（RKNN，rknn-toolkit2 2.3.2）<a class="headerlink" href="#rk3588-rknn-rknn-toolkit2-2-3-2" title="Link to this heading"></a></h2>
+<p>工具包模拟器中的转换一致性：FP cosine 1.00000，
+INT8 cosine 0.99982（INT8 用 100 张真实验证图校准，
+mean 0 / std 1——模型吃的是原始 0–255 像素）。</p>
+<p>板上延迟：<strong>尚未测</strong> —— 台架已就位，但
+组装本包时参考板不可达，本页不借用其他模型的数字。
+包内的台架报告也是同样的说法。</p>
+</section>
+<section id="qcs6490-qnn-ai-hub-rb3-gen-2">
+<h2>QCS6490（QNN，AI Hub，RB3 Gen 2）<a class="headerlink" href="#qcs6490-qnn-ai-hub-rb3-gen-2" title="Link to this heading"></a></h2>
+<p>W8A16 量化用原生 0–255 范围内的 24 张真实图校准；
+预编译 QNN 构建。Profile 任务（100 次运行）：
+<strong>中位 18.05 ms</strong>（AI Hub 估算 17.07 ms），<strong>289/289 层
+在 NPU 上</strong>，零 CPU 回退。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="api.html" class="btn btn-neutral float-left" title="API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="specs.html" class="btn btn-neutral float-right" title="规格" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+# 完整示例
+
+整条链路端到端跑一遍，用静帧（摄像头管线采样帧的方式相同）：
+
+```bash
+cd example
+python3 run_detector.py --dir ./frames > detections.jsonl
+python3 run_kitchen_demo.py detections.jsonl
+```
+
+看什么：
+
+- `detections.jsonl` —— 每帧一个 JSON 对象：随包 ONNX 产出的
+  类、框和分数。在厨房影像上，你会看到已穿戴类
+  （`hairnet`、`mask`、`gloves`），以及在有人未穿戴处，
+  标记裸露区域的缺失类（`no_hairnet`、
+  `no_mask`、`no_gloves`）。
+- 事件 —— 用默认参数，一个 `violation_candidate` 需要
+  15 帧连续的证据帧。喂一段工作人员全程光头的序列，
+  恰好出现一个事件；喂闪烁的单帧，则一个也没有。自测
+  （`test_kitchen_rules.py`）把这些行为全部钉死。
+
+调参：`--sustain` 和 `--cooldown` 的单位是帧。在 6 fps
+采样率下，默认值意味着约 2.5 秒的证据，且每个类别族
+每 50 秒至多一个事件。繁忙的通道区域通常想要更长的
+持续（帧）；有人值守的洗手站则想要更短的。

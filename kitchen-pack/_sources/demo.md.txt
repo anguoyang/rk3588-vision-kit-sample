@@ -1,0 +1,28 @@
+# Worked example
+
+The chain, end to end, on stills (a camera pipeline samples frames
+the same way):
+
+```bash
+cd example
+python3 run_detector.py --dir ./frames > detections.jsonl
+python3 run_kitchen_demo.py detections.jsonl
+```
+
+What to look at:
+
+- `detections.jsonl` — one JSON object per frame: the classes,
+  boxes and scores the shipped ONNX produced. On kitchen imagery
+  you will see worn-item classes (`hairnet`, `mask`, `gloves`)
+  and, where someone is bare, the absence classes (`no_hairnet`,
+  `no_mask`, `no_gloves`) marking the bare region.
+- The events — with the defaults, a `violation_candidate` needs
+  15 consecutive evidence frames. Feed a sequence where a worker
+  is bare-headed throughout and exactly one event appears; feed
+  flickery single frames and none does. The self-test
+  (`test_kitchen_rules.py`) pins all of these behaviours.
+
+Tuning: `--sustain` and `--cooldown` are in frames. At a 6 fps
+sampling rate the defaults mean ~2.5 s of evidence and at most
+one event per family per 50 s. Busy pass-through zones usually
+want a longer sustain; a staffed wash station wants a shorter one.

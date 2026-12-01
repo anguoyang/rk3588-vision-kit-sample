@@ -1,0 +1,19 @@
+# API
+
+`AttireMonitor(sustain_frames=15, cooldown_frames=300)`
+
+- `update(frame_idx, detections) -> list[event]`
+- イベント: `{type: "violation_candidate" | "cleared", family, frame, sustained_frames?, evidence_class?}`
+- ファミリー: `hairnet`（hairnet / no_hairnet）、`mask`
+  （mask / no_mask）、`gloves`（gloves / no_gloves）。`apron` と
+  `footwear` は存在検出のみです。`no_apron` は無視されます
+  （未対応クラス）。
+- セマンティクス: ファミリーは、その不在証跡クラスが、間に
+  着用アイテムの検出を挟まずに `sustain_frames` フレーム連続で
+  検出されたとき、`cooldown_frames` につき最大 1 回まで
+  `violation_candidate` を発行します。イベントの後に着用アイテムが
+  検出されると `cleared` が発行され、連続カウントがリセットされます。
+  検出が何もないファミリーは沈黙したままです——証跡がないことは
+  違反ではありません。
+- フレーム単位のみ：イベントはフレーム／ゾーンを表すものであり、
+  個人を表すものではありません。

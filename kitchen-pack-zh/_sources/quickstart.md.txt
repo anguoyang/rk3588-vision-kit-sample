@@ -1,0 +1,28 @@
+# 快速上手
+
+1. 运行证据层自测（不需要板子，也不需要检测器）：
+
+```bash
+cd example && python3 test_kitchen_rules.py   # 6/6 passed
+```
+
+2. 用随包检测器跑你的图片（CPU ONNX）：
+
+```bash
+cd example && python3 run_detector.py --dir ./frames > detections.jsonl
+```
+
+预处理约定：原始 0-255 像素，letterbox 640，pad 114，
+BGR。不要除以 255。在 RK3588 上，把同样的 letterbox
+帧（uint8 NHWC）喂给随包的 RKNN 模型；在 QCS6490 上用
+随包的 QDQ 模型。
+
+3. 把检测结果喂给证据层：
+
+```bash
+python3 run_kitchen_demo.py detections.jsonl
+```
+
+然后消费这些事件（`violation_candidate`、`cleared`）。或者把任何
+输出逐帧 `{class, box, score}`（使用本包类名）的检测器
+接入 `AttireMonitor.update(...)`。

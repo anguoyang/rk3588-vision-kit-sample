@@ -1,0 +1,147 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>実例 &mdash; Kitchen Attire Detection Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2709fde1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="API" href="api.html" />
+    <link rel="prev" title="クイックスタート" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Kitchen Attire Detection Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">実例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマーク</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#val-624-1-544">精度（val スプリット、624 枚 / 1,544 ボックス）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#rk3588-rknnrknn-toolkit2-2-3-2">RK3588（RKNN、rknn-toolkit2 2.3.2）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#qcs6490-qnnai-hubrb3-gen-2">QCS6490（QNN、AI Hub、RB3 Gen 2）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">仕様・実測データ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="specs.html#id2">素のオープンソース路線とのエンジニアリングコスト比較</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンス</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Kitchen Attire Detection Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">実例</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/demo.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>実例<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>静止画に対する、最初から最後までの連鎖（カメラパイプラインも同じ
+方法でフレームをサンプリングします）:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>example
+python3<span class="w"> </span>run_detector.py<span class="w"> </span>--dir<span class="w"> </span>./frames<span class="w"> </span>&gt;<span class="w"> </span>detections.jsonl
+python3<span class="w"> </span>run_kitchen_demo.py<span class="w"> </span>detections.jsonl
+</pre></div>
+</div>
+<p>注目点:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">detections.jsonl</span></code> — フレームごとに 1 つの JSON オブジェクト：
+同梱の ONNX が生成したクラス、ボックス、スコア。厨房の画像では、
+着用アイテムのクラス（<code class="docutils literal notranslate"><span class="pre">hairnet</span></code>、<code class="docutils literal notranslate"><span class="pre">mask</span></code>、<code class="docutils literal notranslate"><span class="pre">gloves</span></code>）と、誰かが
+着用していない箇所では、露出領域を示す不在クラス（<code class="docutils literal notranslate"><span class="pre">no_hairnet</span></code>、
+<code class="docutils literal notranslate"><span class="pre">no_mask</span></code>、<code class="docutils literal notranslate"><span class="pre">no_gloves</span></code>）が見られます。</p></li>
+<li><p>イベント — デフォルトでは、<code class="docutils literal notranslate"><span class="pre">violation_candidate</span></code> には
+15 フレーム連続の証跡が必要です。作業者がずっと頭部を露出している
+シーケンスを入力するとイベントはちょうど 1 件だけ現れ、ちらつく
+単発フレームを入力すると 1 件も現れません。セルフテスト
+（<code class="docutils literal notranslate"><span class="pre">test_kitchen_rules.py</span></code>）がこれらの挙動すべてを固定しています。</p></li>
+</ul>
+<p>チューニング: <code class="docutils literal notranslate"><span class="pre">--sustain</span></code> と <code class="docutils literal notranslate"><span class="pre">--cooldown</span></code> はフレーム単位です。
+6 fps のサンプリングレートでは、デフォルトは約 2.5 秒の証跡と、
+ファミリーごとに 50 秒に最大 1 件のイベントを意味します。人の
+出入りが多い通過ゾーンでは通常は持続を長めにし、常駐の手洗い
+ステーションでは短めにします。</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-left" title="クイックスタート" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="api.html" class="btn btn-neutral float-right" title="API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

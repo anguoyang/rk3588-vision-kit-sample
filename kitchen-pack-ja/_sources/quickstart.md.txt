@@ -1,0 +1,29 @@
+# クイックスタート
+
+1. 証跡レイヤーのセルフテストを実行します（ボードも検出器も不要）:
+
+```bash
+cd example && python3 test_kitchen_rules.py   # 6/6 passed
+```
+
+2. 同梱の検出器を画像に対して実行します（CPU ONNX）:
+
+```bash
+cd example && python3 run_detector.py --dir ./frames > detections.jsonl
+```
+
+前処理契約：生の 0-255 ピクセル、letterbox 640、pad 114、
+BGR。255 で割らないでください。RK3588 では、同じ letterbox 済み
+フレーム（uint8 NHWC）を同梱の RKNN モデルに入力してください。
+QCS6490 では同梱の QDQ モデルを使用してください。
+
+3. 検出結果を証跡レイヤーに入力します:
+
+```bash
+python3 run_kitchen_demo.py detections.jsonl
+```
+
+そしてイベント（`violation_candidate`、`cleared`）を消費してください。
+あるいは、フレームごとに `{class, box, score}` を本パックのクラスで
+出力する任意の検出器を `AttireMonitor.update(...)` に接続することも
+できます。

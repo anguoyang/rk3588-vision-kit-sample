@@ -1,0 +1,156 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Helmet detection pack for RK3588: compliance alert rules, sustained-violation events and a board-measured detector route, for factories and construction sites." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitchen Attire Detection Pack &mdash; Kitchen Attire Detection Pack for RK3588</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2709fde1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="クイックスタート" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Kitchen Attire Detection Pack for RK3588
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">実例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマーク</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#val-624-1-544">精度（val スプリット、624 枚 / 1,544 ボックス）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#rk3588-rknnrknn-toolkit2-2-3-2">RK3588（RKNN、rknn-toolkit2 2.3.2）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#qcs6490-qnnai-hubrb3-gen-2">QCS6490（QNN、AI Hub、RB3 Gen 2）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">仕様・実測データ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="specs.html#id2">素のオープンソース路線とのエンジニアリングコスト比較</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンス</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Kitchen Attire Detection Pack for RK3588</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Kitchen Attire Detection Pack</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="kitchen-attire-detection-pack">
+<h1>Kitchen Attire Detection Pack<a class="headerlink" href="#kitchen-attire-detection-pack" title="Link to this heading"></a></h1>
+<p><strong>問題。</strong> 検出器のデモはヘアネットやマスクの周りにボックスを描きます。
+厨房衛生の検査製品が判断しなければならないのは、このゾーンの証跡が、
+時間を通して見たときに、着用されていたことを示しているかどうか——そして
+システムの残りの部分がどのイベントを記録するのか——です。本パックはその
+連鎖を、自社で学習し実測した検出器とともに提供します。</p>
+<p><strong>内容。</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>レイヤー</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>学習済み検出器</p></td>
+<td><p>YOLOX-s ファインチューニング（9 クラス）：ONNX、RK3588 FP/INT8 RKNN、Qualcomm QDQ ONNX</p></td>
+</tr>
+<tr class="row-odd"><td><p>証跡レイヤー</p></td>
+<td><p>ファミリー単位のフレームレベルの状態（hairnet / mask / gloves）、持続した証跡によるイベント、クールダウン、解除イベント</p></td>
+</tr>
+<tr class="row-even"><td><p>実例</p></td>
+<td><p>検出器ランナー＋証跡レイヤー、val スプリットでエンドツーエンドに検証済み</p></td>
+</tr>
+<tr class="row-odd"><td><p>測定記録</p></td>
+<td><p>クラスごとの検証 AP、RK3588 のパリティ、QCS6490 の QNN プロファイル — <code class="docutils literal notranslate"><span class="pre">data/reports/</span></code> 内</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>対象。</strong> デバイス上で着用コンプライアンスの証跡を動かす必要がある、
+厨房／食品工場向けカメラ製品を開発するチーム。</p>
+<p><strong>正直な限界。</strong> フレーム単位の証跡であり、個人単位の判定ではありません
+（モデルに person クラスはありません）。精度は当社のストック画像の
+ホールドアウトで測定したものであり、お使いのカメラでの値ではありません。
+1 つのクラス（<code class="docutils literal notranslate"><span class="pre">no_apron</span></code>）は未対応です——理由は数値とともにドキュメントに
+記載しています。</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="クイックスタート" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

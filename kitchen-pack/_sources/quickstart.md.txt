@@ -1,0 +1,28 @@
+# Quickstart
+
+1. Run the evidence-layer self-test (no board, no detector needed):
+
+```bash
+cd example && python3 test_kitchen_rules.py   # 6/6 passed
+```
+
+2. Run the shipped detector over your images (CPU ONNX):
+
+```bash
+cd example && python3 run_detector.py --dir ./frames > detections.jsonl
+```
+
+Preprocessing contract: raw 0-255 pixels, letterbox 640, pad 114,
+BGR. Do not divide by 255. On RK3588, feed the same letterboxed
+frames (uint8 NHWC) to the shipped RKNN models; on QCS6490 use
+the shipped QDQ model.
+
+3. Feed the detections to the evidence layer:
+
+```bash
+python3 run_kitchen_demo.py detections.jsonl
+```
+
+and consume the events (`violation_candidate`, `cleared`). Or wire
+any detector that outputs per-frame `{class, box, score}` with the
+pack's classes into `AttireMonitor.update(...)`.

@@ -1,0 +1,20 @@
+# Known issues
+
+- **`no_apron` is not a usable class** (AP 0.111; 66 training
+  instances). It remains in the model's output for index
+  stability; the rules layer ignores it and no claim is made
+  for it. `apron` is presence-only.
+- **Absence classes are weaker** (AP 0.29–0.34). A `no_*` box
+  marks a bare region, which is genuinely ambiguous (a turned
+  head, an occluded hand). Always consume them through the
+  sustain logic, never as single-frame alerts.
+- **No person association.** Detections are frame-level; the
+  evidence layer cannot say *which* person a `no_*` box belongs
+  to when several people are in frame. Zone-level logging is
+  the intended use.
+- **Domain gap.** Training imagery is stock photography. Fixed
+  CCTV angles, backlight and steam-heavy scenes will measure
+  differently; fine-tune with the included recipe.
+- **RK3588 latency unmeasured at v1.0 assembly time** — see
+  Benchmarks. The conversion parity (simulator) is measured;
+  the board figure is pending, not estimated.

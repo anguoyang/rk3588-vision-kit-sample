@@ -1,0 +1,41 @@
+# Benchmarks
+
+All figures are our own measurements; the full reports ship in
+the pack under `data/reports/`.
+
+## Accuracy (val split, 624 images / 1,544 boxes)
+
+Overall AP 0.405 / AP50 0.783. Per class — worn items first:
+
+| class | AP | AP50 |
+|---|---|---|
+| mask | 0.694 | 0.960 |
+| apron | 0.543 | 0.927 |
+| hairnet | 0.455 | 0.930 |
+| gloves | 0.455 | 0.896 |
+| footwear | 0.457 | 0.802 |
+| no_hairnet | 0.340 | 0.821 |
+| no_mask | 0.303 | 0.858 |
+| no_gloves | 0.287 | 0.696 |
+| no_apron | 0.111 | 0.200 — **not supported** |
+
+The shipped ONNX artifact was re-measured end-to-end: mean AP
+0.404, agreeing with the training evaluation within 0.001.
+
+## RK3588 (RKNN, rknn-toolkit2 2.3.2)
+
+Conversion parity in the toolkit simulator: FP cosine 1.00000,
+INT8 cosine 0.99982 (INT8 calibrated on 100 real val images,
+mean 0 / std 1 — the model eats raw 0–255 pixels).
+
+Board latency: **not yet measured** — the bench is staged but
+the reference board was unreachable when this pack was assembled,
+and this page does not borrow another model's numbers. The bench
+report in the pack states the same.
+
+## QCS6490 (QNN, AI Hub, RB3 Gen 2)
+
+W8A16 quantization calibrated on 24 real images in the native
+0–255 range; precompiled QNN build. Profile job (100 runs):
+**median 18.05 ms** (AI Hub estimate 17.07 ms), **289/289 layers
+on the NPU**, zero CPU fallback.
