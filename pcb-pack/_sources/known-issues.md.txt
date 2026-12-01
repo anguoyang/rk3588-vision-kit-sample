@@ -1,0 +1,21 @@
+# Known issues
+
+- **Brightness assumption.** The copper mask is an Otsu threshold:
+  copper must be brighter than the substrate. Dark finishes, heavy
+  white silkscreen and some ENIG boards need the calibration steps
+  in the pack's `calibration/CALIBRATION.md` first.
+- **Zero-generation classes are real.** Uniformly wide trace spacing
+  means no legal short sites; no isolated round pads means no
+  missing holes. The tool warns and moves on — widen your board
+  sample, not the parameters, first.
+- **Synthetic ≠ real.** Injected defects are geometrically faithful
+  but lack texture, shadowing and process variation of real defects.
+  Treat synthetic-val AP as an upper bound and keep a real-defect
+  holdout if you can collect one.
+- **Resolution dependence.** Pixel parameters are tuned for roughly
+  3–8 px per trace width. Scale them per the calibration guide when
+  your photos are much larger or smaller.
+- **Subtle bridges.** A short painted between two similar-toned
+  regions can be low-contrast (observed max channel delta 47 on one
+  real photo). The contrast guard drops only the truly invisible
+  ones (< 12.0 mean change); check a sample batch by eye.

@@ -1,0 +1,24 @@
+# Validation record
+
+This pack ships no trained model, so there are no detector benchmarks
+to quote — anyone selling you PCB defect AP numbers measured on a
+public academic dataset is quoting a different problem than yours.
+What we measured and ship is the **injector's** correctness
+(full record: `data/reports/tool_validation.md` in the pack).
+
+Setup: per-class = 3 requested, seed 42, on two synthetic boards and
+one real board photograph (3034×1586, internal validation only).
+
+| Class | Board A (no isolated pads) | Board B (isolated pads) | Real photo |
+|---|---|---|---|
+| missing_hole | 0 — correct | 3 | 3 |
+| mouse_bite | 3 | 3 | 3 |
+| open_circuit | 3 | 3 | 3 |
+| short | 3 | 0 — correct | 3 |
+| spur | 3 | 3 | 3 |
+| spurious_copper | 3 | 3 | 3 |
+
+Every generated sample passed: changed pixels inside the annotation
+box (±2 px), boxes in bounds, same-seed determinism. The two zeros
+are the point of the exercise — a class with no legal site stays
+silent instead of fabricating training data.

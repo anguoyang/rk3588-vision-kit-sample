@@ -1,0 +1,20 @@
+# Workflow
+
+1. **Photograph clean boards** with your production camera and
+   lighting. Top view; copper brighter than substrate. ≥ 30 boards
+   or regions if you can.
+2. **Check the mask** on one board (see the calibration method in
+   `calibration/CALIBRATION.md` in the pack). If the mask is wrong,
+   nothing downstream means anything.
+3. **Inject** each board with 2–3 seeds, `--per-class 6`.
+4. **Eyeball a small batch**: bites on edges, spurs pointing outward,
+   shorts actually bridging two conductors, holes only on isolated
+   round pads.
+5. **Merge** into one COCO dataset with `tools/merge_coco.py`.
+6. **Fine-tune** YOLOX-s with `pipeline/yolox_pcb_exp.py`
+   (full commands in `pipeline/RECIPE.md`).
+7. **Validate per class** on the synthetic val split — and separately
+   on any real defect photos you collected. Never merge the two
+   numbers into one claim.
+8. **Convert** (ONNX → RKNN/QNN) following the recipe's pointers:
+   raw 0–255 input, real-image calibration for quantization.

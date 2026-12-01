@@ -1,0 +1,40 @@
+# PCB Defect Detection Pack
+
+**The problem.** Every PCB house's boards look different — solder
+mask color, surface finish, lighting rig — so a defect detector
+trained on someone else's boards rarely survives contact with yours.
+Meanwhile your line produces almost no defective boards to train on.
+That scarcity is the actual problem.
+
+**The approach in this pack.** Take photos of your own **defect-free**
+boards, inject the six standard defect classes synthetically with
+tight COCO labels, fine-tune a small detector on the result, and
+validate against whatever real defects you can collect. You ship a
+model trained on your boards, not ours.
+
+**What you get.**
+
+| Layer | Contents |
+|---|---|
+| Defect injector | Six classes (missing hole, mouse bite, open circuit, short, spur, spurious copper), COCO output, deterministic by seed |
+| Dataset tooling | Per-board merge into one train/val COCO dataset; self-test (generation matrix, box tightness, determinism) |
+| Training recipe | YOLOX-s fine-tune template + full method, incl. ONNX/RKNN/QNN conversion pointers and their calibration traps |
+| Calibration method | Mask checks, parameter table, resolution scaling — how to adapt the injector to your boards |
+| Measurement record | The injector's validation record on synthetic boards and a real board photo, in `data/reports/` |
+
+**What you do not get.** No pretrained weights and no third-party
+dataset — deliberately. Public PCB datasets are research-only
+distributions; a model trained on them would carry that problem into
+your product.
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+demo
+api
+benchmarks
+known-issues
+licensing
+```

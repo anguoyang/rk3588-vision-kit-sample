@@ -1,0 +1,147 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="PCB defect detection pack: a six-class defect injector for your own clean boards, a merge tool, a YOLOX fine-tune recipe and a calibration method. No pretrained weights - you train on your boards." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCB 欠陥検出パック &mdash; PCB Defect Detection Pack</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2709fde1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="クイックスタート" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            PCB Defect Detection Pack
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">ワークフロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">注入ツール リファレンス</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#cli">CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#coco-id">クラス（COCO id）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#id2">配置規則（要約）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#python-api">Python API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">検証記録</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンス</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">PCB Defect Detection Pack</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">PCB 欠陥検出パック</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pcb">
+<h1>PCB 欠陥検出パック<a class="headerlink" href="#pcb" title="Link to this heading"></a></h1>
+<p><strong>課題。</strong> 基板はメーカーごとに姿が違います（レジスト色、表面処理、照明設備）。他社の基板で訓練した欠陥検出器が自社基板でそのまま使えることは稀です。一方、自社ラインからは訓練に使える不良基板がほとんど出ません。この「不良の少なさ」こそが本当の課題です。</p>
+<p><strong>本パックのアプローチ。</strong> 自社の<strong>良品基板</strong>を撮影し、6 種類の標準欠陥を合成注入して COCO ラベルを付け、小型検出器を微調整し、集められた実不良で検証する。出荷するのは他社の基板で訓練したモデルではなく、自社基板で訓練する仕組みです。</p>
+<p><strong>内容。</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>レイヤー</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>欠陥注入ツール</p></td>
+<td><p>6 クラス（ホール欠け、マウスバイト、断線、短絡、スパー、余分銅）、COCO 出力、シードで決定的</p></td>
+</tr>
+<tr class="row-odd"><td><p>データセットツール</p></td>
+<td><p>基板別出力を train/val の COCO に統合、自己テスト（生成マトリクス、ボックス密着性、決定性）</p></td>
+</tr>
+<tr class="row-even"><td><p>訓練レシピ</p></td>
+<td><p>YOLOX-s 微調整テンプレート＋手法一式、ONNX/RKNN/QNN 変換の要点と量子化の落とし穴</p></td>
+</tr>
+<tr class="row-odd"><td><p>標定方法</p></td>
+<td><p>マスク確認、パラメータ表、解像度スケーリング — 自社基板への適合方法</p></td>
+</tr>
+<tr class="row-even"><td><p>計測記録</p></td>
+<td><p>合成基板と実基板写真での注入ツール検証記録（パック内 <code class="docutils literal notranslate"><span class="pre">data/reports/</span></code>）</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>入っていないもの。</strong> 学習済み重みと第三者データセットは意図的に入れていません。公開 PCB データセットは研究用途のみの配布であり、それで訓練したモデルはその問題ごと製品に持ち込みます。</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="クイックスタート" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

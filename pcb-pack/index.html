@@ -1,0 +1,158 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="PCB defect detection pack: a six-class defect injector for your own clean boards, a merge tool, a YOLOX fine-tune recipe and a calibration method. No pretrained weights - you train on your boards." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCB Defect Detection Pack &mdash; PCB Defect Detection Pack</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2709fde1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Quickstart" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            PCB Defect Detection Pack
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Injector reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#cli">CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#classes-coco-ids">Classes (COCO ids)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#placement-rules-summary">Placement rules (summary)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#python-api">Python API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Validation record</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">Known issues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">Licensing</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">PCB Defect Detection Pack</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">PCB Defect Detection Pack</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pcb-defect-detection-pack">
+<h1>PCB Defect Detection Pack<a class="headerlink" href="#pcb-defect-detection-pack" title="Link to this heading"></a></h1>
+<p><strong>The problem.</strong> Every PCB house’s boards look different — solder
+mask color, surface finish, lighting rig — so a defect detector
+trained on someone else’s boards rarely survives contact with yours.
+Meanwhile your line produces almost no defective boards to train on.
+That scarcity is the actual problem.</p>
+<p><strong>The approach in this pack.</strong> Take photos of your own <strong>defect-free</strong>
+boards, inject the six standard defect classes synthetically with
+tight COCO labels, fine-tune a small detector on the result, and
+validate against whatever real defects you can collect. You ship a
+model trained on your boards, not ours.</p>
+<p><strong>What you get.</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Defect injector</p></td>
+<td><p>Six classes (missing hole, mouse bite, open circuit, short, spur, spurious copper), COCO output, deterministic by seed</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dataset tooling</p></td>
+<td><p>Per-board merge into one train/val COCO dataset; self-test (generation matrix, box tightness, determinism)</p></td>
+</tr>
+<tr class="row-even"><td><p>Training recipe</p></td>
+<td><p>YOLOX-s fine-tune template + full method, incl. ONNX/RKNN/QNN conversion pointers and their calibration traps</p></td>
+</tr>
+<tr class="row-odd"><td><p>Calibration method</p></td>
+<td><p>Mask checks, parameter table, resolution scaling — how to adapt the injector to your boards</p></td>
+</tr>
+<tr class="row-even"><td><p>Measurement record</p></td>
+<td><p>The injector’s validation record on synthetic boards and a real board photo, in <code class="docutils literal notranslate"><span class="pre">data/reports/</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What you do not get.</strong> No pretrained weights and no third-party
+dataset — deliberately. Public PCB datasets are research-only
+distributions; a model trained on them would carry that problem into
+your product.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="Quickstart" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

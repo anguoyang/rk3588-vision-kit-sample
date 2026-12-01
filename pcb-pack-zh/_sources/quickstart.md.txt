@@ -1,0 +1,28 @@
+# 快速开始
+
+环境：Python 3.10+、`numpy`、`opencv-python`。
+
+```bash
+pip install numpy opencv-python
+python3 tools/test_pcb_defect_inject.py
+```
+
+在生成任何数据之前，自测必须打印 `SELF-TEST PASSED`。它会构建两块合成板，验证生成矩阵、框紧贴与确定性。
+
+向一张良品板照片注入缺陷：
+
+```bash
+python3 tools/pcb_defect_inject.py board_001.jpg \
+    --out-dir out/board_001 --per-class 6 --seed 1001
+```
+
+输出：每张生成图（JPEG）加 `annotations.json`（COCO）。某类缺陷在你的板上没有合法落点时，会打印警告且不生成图——这是正确行为，不是故障。
+
+合并全部板子并训练：
+
+```bash
+python3 tools/merge_coco.py --inputs out/board_* \
+    --out-dir ~/datasets/pcb/work/coco
+```
+
+随后按工作流页面做标定与配方。

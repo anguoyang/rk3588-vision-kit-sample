@@ -1,0 +1,32 @@
+# Quickstart
+
+Requirements: Python 3.10+, `numpy`, `opencv-python`.
+
+```bash
+pip install numpy opencv-python
+python3 tools/test_pcb_defect_inject.py
+```
+
+The self-test must print `SELF-TEST PASSED` before you generate
+anything. It builds two synthetic boards and verifies the generation
+matrix, box tightness and determinism on your machine.
+
+Inject defects into one of your clean-board photos:
+
+```bash
+python3 tools/pcb_defect_inject.py board_001.jpg \
+    --out-dir out/board_001 --per-class 6 --seed 1001
+```
+
+Output: one JPEG per generated defect plus `annotations.json` (COCO).
+A class that has no legal site on your board produces a warning and
+no image — that is correct behavior, not a failure.
+
+Merge all boards and train:
+
+```bash
+python3 tools/merge_coco.py --inputs out/board_* \
+    --out-dir ~/datasets/pcb/work/coco
+```
+
+Then follow the workflow page for calibration and the recipe.

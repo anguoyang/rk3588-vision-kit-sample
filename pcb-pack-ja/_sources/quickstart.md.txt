@@ -1,0 +1,28 @@
+# クイックスタート
+
+要件：Python 3.10+、`numpy`、`opencv-python`。
+
+```bash
+pip install numpy opencv-python
+python3 tools/test_pcb_defect_inject.py
+```
+
+何か生成する前に、自己テストが `SELF-TEST PASSED` を表示しなければなりません。合成基板 2 枚で生成マトリクス、ボックス密着性、決定性を検証します。
+
+良品基板の写真に欠陥を注入：
+
+```bash
+python3 tools/pcb_defect_inject.py board_001.jpg \
+    --out-dir out/board_001 --per-class 6 --seed 1001
+```
+
+出力：生成画像（JPEG）と `annotations.json`（COCO）。その基板に合法的な配置場所がないクラスは警告を出して画像を作りません。これは故障ではなく正しい動作です。
+
+全基板を統合して訓練：
+
+```bash
+python3 tools/merge_coco.py --inputs out/board_* \
+    --out-dir ~/datasets/pcb/work/coco
+```
+
+続いてワークフローのページで標定とレシピに進んでください。

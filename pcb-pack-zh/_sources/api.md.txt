@@ -1,0 +1,34 @@
+# 注入工具参考
+
+## CLI
+
+```
+pcb_defect_inject.py INPUT.jpg --out-dir DIR [--per-class N] [--seed S]
+```
+
+- `--per-class`（默认 3）：每类请求张数。无合法落点的类会少生成，并向 stderr 打警告。
+- `--seed`（默认 42）：全部随机性由此种子派生；同种子＋同输入＝完全相同的输出框。
+
+## 类别（COCO id）
+
+| id | 名称 | 画法 |
+|---|---|---|
+| 1 | missing_hole | 在孤立圆焊盘上盖基板色圆盘 |
+| 2 | mouse_bite | 在细走线边缘啃基板色缺口 |
+| 3 | open_circuit | 横切走线中心线的基板色切口 |
+| 4 | short | 在两导体间 4–10 px 间隙上搭铜桥 |
+| 5 | spur | 从走线边缘伸出的铜三角 |
+| 6 | spurious_copper | 基板上孤立铜团＋卫星点 |
+
+## 落点规则（摘要）
+
+落点靠穷举扫描而非随机试探：桥接位点逐行逐列扫间隙、切口中心取距离变换脊线、边缘缺陷取细结构的边界像素、铜团取通过净空过滤的基板像素。框内平均变化低于对比下限（12.0）的样本按标签噪声丢弃。参数表全文见 `calibration/CALIBRATION.md`。
+
+## Python API
+
+```python
+from pcb_defect_inject import copper_mask, short, open_circuit
+mask, substrate_color, copper_color = copper_mask(img)
+result = short(img, mask, rng, copper_color=copper_color)
+# result: (defected_image, [x0, y0, x1, y1]) 或 None
+```

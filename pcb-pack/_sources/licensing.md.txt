@@ -1,0 +1,18 @@
+# Licensing
+
+The pack's own code (injector, merge tool, self-test, training
+template) is an original work of the pack authors, provided under
+the terms in `TERMS.md` in the pack root.
+
+Referenced third-party components are **not bundled**; you fetch
+them under their own licenses:
+
+- YOLOX (training framework) — Apache License 2.0
+- OpenCV — Apache License 2.0
+- NumPy — BSD 3-Clause
+
+The pack contains no dataset and no trained weights. Public PCB
+defect datasets are distributed for academic research by their
+authors; they are not included, and the injector validation used one
+such image internally, without redistribution and without training
+on it.
