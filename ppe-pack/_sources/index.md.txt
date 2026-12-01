@@ -1,26 +1,27 @@
-# PPE Helmet Detection Pack for RK3588
+# PPE Helmet Detection Pack
 
 **The problem.** A helmet detector demo draws boxes. A site-safety
 product must decide: which head does this helmet belong to, how long
 must a bare head persist before it counts as a violation rather
 than a flicker, and what event does the rest of the system consume?
-This pack is that compliance chain for RK3588.
+This pack is that compliance chain — with a detector we trained
+and measured ourselves.
 
 **What you get.**
 
 | Layer | Contents |
 |---|---|
+| Trained detector (v1.1) | YOLOX-s fine-tune (person / head / helmet): ONNX, RK3588 FP/INT8 RKNN, Qualcomm QDQ ONNX — all board-measured |
 | Alert layer | Head-helmet association, sustained-violation alerts, per-track cooldown, cleared events |
-| Detector route | PP-YOLOE fine-tune on licence-clean data (SHWD MIT / Hard Hat Workers public domain / SHEL5K CC BY 4.0), same engine family already board-measured in our counting pack |
-| Worked example | Alert layer, self-tested on synthetic tracks (5/5) |
-| Measurement record | Engine board reports. No fine-tuned helmet model ships in v1.0, and none is promised; a future version may add one, with no committed date |
+| Worked example | Detector runner + alert layer, verified end-to-end on ground-truth images |
+| Measurement record | Validation AP per class, RK3588 bench + parity, QCS6490 QNN profile — in `data/reports/` |
 
 **Who it is for.** Teams building factory / construction camera
 products who need helmet-compliance alerts running on-device.
 
 **Honest limits.** An engineering aid, not a certified safety
-system. Validate accuracy on your own cameras before relying on
-any alert.
+system. Accuracy is measured on our hold-out, not your cameras;
+validate before relying on any alert.
 
 ```{toctree}
 :hidden:

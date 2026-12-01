@@ -1,10 +1,23 @@
 # クイックスタート
 
-1. アラート層の自己検証（ボードも検出器も不要）：
+1. アラート層のセルフテスト（ボードも検出器も不要）：
 
 ```bash
 cd example && python3 test_ppe_rules.py   # RESULT: PASS を確認
 ```
 
-2. 検出器を接続：フレームごとに `{class, box, score}` を出す検出器なら何でも可。クラスは `person / head / helmet`（Licensing のデータセットのラベル体系）。
-3. `HelmetMonitor.update(frame_idx, detections)` にフレームを流し、返ってくるイベント（`no_helmet`、`cleared`）を使ってください。
+2. 同梱検出器で画像を処理（CPU ONNX）：
+
+```bash
+cd example && python3 run_detector.py --dir ./frames > detections.jsonl
+```
+
+前処理の契約：生の 0-255 ピクセル、letterbox 640、パッド 114、BGR。255 で割らないでください。RK3588 では同じ letterbox 済みフレーム（uint8 NHWC）を同梱 RKNN モデルへ入力します。
+
+3. 検出結果をアラート層へ：
+
+```bash
+python3 run_ppe_demo.py detections.jsonl
+```
+
+イベント（`no_helmet`、`cleared`）を受け取ってください。`person / head / helmet` クラスでフレーム毎 `{class, box, score}` を出す任意の検出器を `HelmetMonitor.update(...)` に接続することもできます。

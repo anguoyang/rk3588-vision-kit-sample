@@ -20,7 +20,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Demo" href="demo.html" />
-    <link rel="prev" title="PPE Helmet Detection Pack for RK3588" href="index.html" /> 
+    <link rel="prev" title="PPE Helmet Detection Pack" href="index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -46,7 +46,12 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="demo.html">Demo</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Benchmarks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#accuracy-own-mixed-hold-out-hhw-shwd-1-257-images">Accuracy (own mixed hold-out: HHW + SHWD, 1,257 images)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#rk3588-real-board-librknnrt-2-3-2-3-npu-cores">RK3588 (real board, librknnrt 2.3.2, 3 NPU cores)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#qualcomm-qcs6490-ai-hub-real-device-rb3-gen-2-vision-kit">Qualcomm QCS6490 (AI Hub, real device: RB3 Gen 2 Vision Kit)</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">Known issues</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">Licensing</a></li>
 </ul>
@@ -84,19 +89,30 @@
 </pre></div>
 </div>
 <ol class="arabic simple" start="2">
-<li><p>Wire your detector: any detector that outputs per-frame
-<code class="docutils literal notranslate"><span class="pre">{class,</span> <span class="pre">box,</span> <span class="pre">score}</span></code> with classes <code class="docutils literal notranslate"><span class="pre">person</span> <span class="pre">/</span> <span class="pre">head</span> <span class="pre">/</span> <span class="pre">helmet</span></code>
-(the label scheme of the datasets in Licensing).</p></li>
-<li><p>Feed frames to <code class="docutils literal notranslate"><span class="pre">HelmetMonitor.update(frame_idx,</span> <span class="pre">detections)</span></code>
-and consume the returned events (<code class="docutils literal notranslate"><span class="pre">no_helmet</span></code>, <code class="docutils literal notranslate"><span class="pre">cleared</span></code>).</p></li>
+<li><p>Run the shipped detector over your images (CPU ONNX):</p></li>
 </ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>example<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>python3<span class="w"> </span>run_detector.py<span class="w"> </span>--dir<span class="w"> </span>./frames<span class="w"> </span>&gt;<span class="w"> </span>detections.jsonl
+</pre></div>
+</div>
+<p>Preprocessing contract: raw 0-255 pixels, letterbox 640, pad 114,
+BGR. Do not divide by 255. On RK3588, feed the same letterboxed
+frames (uint8 NHWC) to the shipped RKNN models.</p>
+<ol class="arabic simple" start="3">
+<li><p>Feed the detections to the alert layer:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>run_ppe_demo.py<span class="w"> </span>detections.jsonl
+</pre></div>
+</div>
+<p>and consume the events (<code class="docutils literal notranslate"><span class="pre">no_helmet</span></code>, <code class="docutils literal notranslate"><span class="pre">cleared</span></code>). Or wire any
+detector that outputs per-frame <code class="docutils literal notranslate"><span class="pre">{class,</span> <span class="pre">box,</span> <span class="pre">score}</span></code> with classes
+<code class="docutils literal notranslate"><span class="pre">person</span> <span class="pre">/</span> <span class="pre">head</span> <span class="pre">/</span> <span class="pre">helmet</span></code> into <code class="docutils literal notranslate"><span class="pre">HelmetMonitor.update(...)</span></code>.</p>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="PPE Helmet Detection Pack for RK3588" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="index.html" class="btn btn-neutral float-left" title="PPE Helmet Detection Pack" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="demo.html" class="btn btn-neutral float-right" title="Demo" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

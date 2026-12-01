@@ -2,7 +2,11 @@
 
 - One-frame bare-head detections are detector flicker, not
   violations: that is why alerts require a sustained streak.
+- Distant workers: heads narrower than ~20 px cannot be judged —
+  the model may report a bare head where a helmet exists but is
+  too small to detect. The shipped runner drops head boxes under
+  20 px; keep that filter (or set your own) in production.
 - A helmet carried in the hand can cover a head box from some
   angles; site validation should include carried-helmet negatives.
-- RT-DETR helmet checkpoints are licence-clean but their RKNN
-  conversion is unproven in our pipeline (see Licensing).
+- `person` is the weakest class (AP 0.466). The alert chain keys
+  on head/helmet; do not reuse this model as a people counter.

@@ -45,7 +45,12 @@
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="demo.html">Demo</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Benchmarks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#accuracy-own-mixed-hold-out-hhw-shwd-1-257-images">Accuracy (own mixed hold-out: HHW + SHWD, 1,257 images)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#rk3588-real-board-librknnrt-2-3-2-3-npu-cores">RK3588 (real board, librknnrt 2.3.2, 3 NPU cores)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#qualcomm-qcs6490-ai-hub-real-device-rb3-gen-2-vision-kit">Qualcomm QCS6490 (AI Hub, real device: RB3 Gen 2 Vision Kit)</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">Known issues</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Licensing</a></li>
 </ul>
@@ -77,9 +82,11 @@
   <section id="licensing">
 <h1>Licensing<a class="headerlink" href="#licensing" title="Link to this heading"></a></h1>
 <ul class="simple">
-<li><p>Engine: PP-YOLOE / PaddleDetection, Apache-2.0.</p></li>
-<li><p>Data candidates: SHWD (MIT), Hard Hat Workers (Public Domain),
-SHEL5K (CC BY 4.0, attribution if used).</p></li>
+<li><p>Engine of the shipped model: YOLOX (Apache-2.0), fine-tuned
+by us. No Ultralytics artefacts are shipped.</p></li>
+<li><p>Training data actually used: Hard Hat Workers (CC0),
+SHEL5K (CC BY 4.0, attribution in the pack’s <code class="docutils literal notranslate"><span class="pre">LICENSES.md</span></code>),
+SHWD (MIT).</p></li>
 <li><p>Rejected: Ultralytics / YOLO-family weights, AGPL-3.0.</p></li>
 <li><p>Pack terms, disclaimer and paid support: see <code class="docutils literal notranslate"><span class="pre">TERMS.md</span></code> in the
 pack. Paid email support: 1-year US$29 / 3-year US$69, upgrades

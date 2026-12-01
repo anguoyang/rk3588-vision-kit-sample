@@ -1,8 +1,10 @@
 # Licensing
 
-- Engine: PP-YOLOE / PaddleDetection, Apache-2.0.
-- Data candidates: SHWD (MIT), Hard Hat Workers (Public Domain),
-  SHEL5K (CC BY 4.0, attribution if used).
+- Engine of the shipped model: YOLOX (Apache-2.0), fine-tuned
+  by us. No Ultralytics artefacts are shipped.
+- Training data actually used: Hard Hat Workers (CC0),
+  SHEL5K (CC BY 4.0, attribution in the pack's `LICENSES.md`),
+  SHWD (MIT).
 - Rejected: Ultralytics / YOLO-family weights, AGPL-3.0.
 - Pack terms, disclaimer and paid support: see `TERMS.md` in the
   pack. Paid email support: 1-year US$29 / 3-year US$69, upgrades

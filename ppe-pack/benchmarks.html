@@ -46,7 +46,12 @@
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="demo.html">Demo</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Benchmarks</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Benchmarks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#accuracy-own-mixed-hold-out-hhw-shwd-1-257-images">Accuracy (own mixed hold-out: HHW + SHWD, 1,257 images)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rk3588-real-board-librknnrt-2-3-2-3-npu-cores">RK3588 (real board, librknnrt 2.3.2, 3 NPU cores)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#qualcomm-qcs6490-ai-hub-real-device-rb3-gen-2-vision-kit">Qualcomm QCS6490 (AI Hub, real device: RB3 Gen 2 Vision Kit)</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">Known issues</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">Licensing</a></li>
 </ul>
@@ -77,13 +82,46 @@
              
   <section id="benchmarks">
 <h1>Benchmarks<a class="headerlink" href="#benchmarks" title="Link to this heading"></a></h1>
-<p>Detector engine family (PP-YOLOE-s, RK3588, from the counting
-pack’s board reports): FP p50 67.7 ms; INT8 p50 35.8 ms (27.9 FPS);
-0% CPU fallback. These are engine numbers, not helmet accuracy.</p>
-<p>No helmet fine-tune has been board-measured yet, and no helmet
-accuracy figure is claimed. If one is measured for a future
-version, its report will be added here verbatim at that time;
-no such version is promised or dated.</p>
+<p>All numbers measured by us on the shipped PPE v2 model
+(YOLOX-s fine-tune). Full reports ship in the pack under
+<code class="docutils literal notranslate"><span class="pre">data/reports/</span></code>.</p>
+<section id="accuracy-own-mixed-hold-out-hhw-shwd-1-257-images">
+<h2>Accuracy (own mixed hold-out: HHW + SHWD, 1,257 images)<a class="headerlink" href="#accuracy-own-mixed-hold-out-hhw-shwd-1-257-images" title="Link to this heading"></a></h2>
+<p>AP 0.551 / AP50 0.888. Per class: helmet 0.591, head 0.596,
+person 0.466. Val composition and limitations: see the validation
+report — <code class="docutils literal notranslate"><span class="pre">person</span></code> is the weak class, and heads under ~20 px
+cannot be judged.</p>
+</section>
+<section id="rk3588-real-board-librknnrt-2-3-2-3-npu-cores">
+<h2>RK3588 (real board, librknnrt 2.3.2, 3 NPU cores)<a class="headerlink" href="#rk3588-real-board-librknnrt-2-3-2-3-npu-cores" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>model</p></th>
+<th class="head"><p>p50</p></th>
+<th class="head"><p>p95</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>INT8</p></td>
+<td><p>30.5 ms</p></td>
+<td><p>34.4 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>FP</p></td>
+<td><p>76.3 ms</p></td>
+<td><p>80.5 ms</p></td>
+</tr>
+</tbody>
+</table>
+<p>FP vs ONNX output cosine 1.00000; INT8 0.986–0.998
+(200-image calibration). Board candidate counts match the ONNX
+reference per image.</p>
+</section>
+<section id="qualcomm-qcs6490-ai-hub-real-device-rb3-gen-2-vision-kit">
+<h2>Qualcomm QCS6490 (AI Hub, real device: RB3 Gen 2 Vision Kit)<a class="headerlink" href="#qualcomm-qcs6490-ai-hub-real-device-rb3-gen-2-vision-kit" title="Link to this heading"></a></h2>
+<p>QNN W8A16: estimated inference 16.2 ms (median 17.1 ms over
+100 runs); 280/280 layers on NPU, no CPU fallback. Quantization
+calibration used real images in the model’s native 0–255 range.</p>
+</section>
 </section>
 
 

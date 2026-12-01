@@ -45,7 +45,12 @@
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="demo.html">演示</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">实测</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">实测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#hhw-shwd-1-257">精度（自有混合留出集：HHW + SHWD，1,257 张）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#rk3588-librknnrt-2-3-2-npu">RK3588（真板，librknnrt 2.3.2，NPU 三核）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#qcs6490-ai-hub-rb3-gen-2-vision-kit">高通 QCS6490（AI Hub，真机：RB3 Gen 2 Vision Kit）</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">许可</a></li>
 </ul>
@@ -77,10 +82,10 @@
   <section id="id1">
 <h1>许可<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <ul class="simple">
-<li><p>引擎：PP-YOLOE / PaddleDetection，Apache-2.0。</p></li>
-<li><p>数据候选：SHWD（MIT）、Hard Hat Workers（公有领域）、SHEL5K（CC BY 4.0，使用须署名）。</p></li>
-<li><p>已排除：Ultralytics / YOLO 系权重（AGPL-3.0）。</p></li>
-<li><p>包条款、免责与付费支持见包内 <code class="docutils literal notranslate"><span class="pre">TERMS.md</span></code>。付费邮件支持：1 年 US$29 / 3 年 US$69，支持期内升级全含。</p></li>
+<li><p>随包模型引擎：YOLOX（Apache-2.0），由我方微调。不含 Ultralytics 产物。</p></li>
+<li><p>实际使用的训练数据：Hard Hat Workers（CC0）、SHEL5K（CC BY 4.0，署名见包内 <code class="docutils literal notranslate"><span class="pre">LICENSES.md</span></code>）、SHWD（MIT）。</p></li>
+<li><p>不采用：Ultralytics / YOLO 系权重（AGPL-3.0）。</p></li>
+<li><p>包条款、免责与付费支持见包内 <code class="docutils literal notranslate"><span class="pre">TERMS.md</span></code>。付费邮件支持：1 年 US$29 / 3 年 US$69，支持期内含升级。</p></li>
 </ul>
 </section>
 

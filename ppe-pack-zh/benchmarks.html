@@ -46,7 +46,12 @@
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="demo.html">演示</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">实测</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">实测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#hhw-shwd-1-257">精度（自有混合留出集：HHW + SHWD，1,257 张）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rk3588-librknnrt-2-3-2-npu">RK3588（真板，librknnrt 2.3.2，NPU 三核）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#qcs6490-ai-hub-rb3-gen-2-vision-kit">高通 QCS6490（AI Hub，真机：RB3 Gen 2 Vision Kit）</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
 </ul>
@@ -77,8 +82,37 @@
              
   <section id="id1">
 <h1>实测<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<p>检测引擎系列（PP-YOLOE-s，RK3588，引自计数包板测报告）：FP p50 67.7 ms；INT8 p50 35.8 ms（27.9 FPS）；CPU 回退 0%。这是引擎数字，不是安全帽精度。</p>
-<p>安全帽微调模型尚未在参考板上实测，目前不宣称任何精度数字。若未来版本完成实测，其报告将在届时原文补入此处；未来版本不承诺提供时间。</p>
+<p>以下数字均为我方对随包 PPE v2 模型（YOLOX-s 微调）的实测。完整报告随包 <code class="docutils literal notranslate"><span class="pre">data/reports/</span></code>。</p>
+<section id="hhw-shwd-1-257">
+<h2>精度（自有混合留出集：HHW + SHWD，1,257 张）<a class="headerlink" href="#hhw-shwd-1-257" title="Link to this heading"></a></h2>
+<p>AP 0.551 / AP50 0.888。逐类：helmet 0.591、head 0.596、person 0.466。验证集构成与局限见验证报告 — <code class="docutils literal notranslate"><span class="pre">person</span></code> 是最弱的类，约 20 px 以下的头无法判定。</p>
+</section>
+<section id="rk3588-librknnrt-2-3-2-npu">
+<h2>RK3588（真板，librknnrt 2.3.2，NPU 三核）<a class="headerlink" href="#rk3588-librknnrt-2-3-2-npu" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型</p></th>
+<th class="head"><p>p50</p></th>
+<th class="head"><p>p95</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>INT8</p></td>
+<td><p>30.5 ms</p></td>
+<td><p>34.4 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>FP</p></td>
+<td><p>76.3 ms</p></td>
+<td><p>80.5 ms</p></td>
+</tr>
+</tbody>
+</table>
+<p>FP 与 ONNX 输出 cosine 1.00000；INT8 为 0.986–0.998（200 张校准）。板端候选数与 ONNX 参考逐图一致。</p>
+</section>
+<section id="qcs6490-ai-hub-rb3-gen-2-vision-kit">
+<h2>高通 QCS6490（AI Hub，真机：RB3 Gen 2 Vision Kit）<a class="headerlink" href="#qcs6490-ai-hub-rb3-gen-2-vision-kit" title="Link to this heading"></a></h2>
+<p>QNN W8A16：估算推理 16.2 ms（100 次中位 17.1 ms）；280/280 层全在 NPU、无 CPU 回退。量化校准使用模型原生输入范围（0–255）的真实图像。</p>
+</section>
 </section>
 
 

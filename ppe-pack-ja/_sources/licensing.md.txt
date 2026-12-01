@@ -1,6 +1,6 @@
 # ライセンス
 
-- エンジン：PP-YOLOE / PaddleDetection、Apache-2.0。
-- データ候補：SHWD（MIT）、Hard Hat Workers（パブリックドメイン）、SHEL5K（CC BY 4.0、使用時は帰属表示）。
-- 却下：Ultralytics / YOLO 系ウェイト（AGPL-3.0）。
-- パックの条項・免責・有料サポートはパック内 `TERMS.md` を参照。有料メールサポート：1年 US$29 / 3年 US$69、サポート期間中はアップグレード込み。
+- 同梱モデルのエンジン：YOLOX（Apache-2.0）、自社微調整。Ultralytics の成果物は含みません。
+- 実際に使用した訓練データ：Hard Hat Workers（CC0）、SHEL5K（CC BY 4.0、帰属表示はパック内 `LICENSES.md`）、SHWD（MIT）。
+- 不採用：Ultralytics / YOLO 系ウェイト（AGPL-3.0）。
+- パックの条件・免責・有償サポートはパック内 `TERMS.md` を参照。有償メールサポート：1 年 US$29 / 3 年 US$69、サポート期間中はアップグレード込み。

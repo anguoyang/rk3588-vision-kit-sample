@@ -20,7 +20,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="デモ" href="demo.html" />
-    <link rel="prev" title="RK3588 PPE・ヘルメット検知パック" href="index.html" /> 
+    <link rel="prev" title="PPE ヘルメット検出パック" href="index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -46,8 +46,13 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">クイックスタート</a></li>
 <li class="toctree-l1"><a class="reference internal" href="demo.html">デモ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマーク</a></li>
-<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマーク</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#hhw-shwd1-257">精度（自社混合ホールドアウト：HHW + SHWD、1,257 枚）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#rk3588-librknnrt-2-3-2npu-3">RK3588（実ボード、librknnrt 2.3.2、NPU 3 コア）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#qualcomm-qcs6490-ai-hub-rb3-gen-2-vision-kit">Qualcomm QCS6490（AI Hub、実機：RB3 Gen 2 Vision Kit）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の課題</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンス</a></li>
 </ul>
 
@@ -78,22 +83,32 @@
   <section id="id1">
 <h1>クイックスタート<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <ol class="arabic simple">
-<li><p>アラート層の自己検証（ボードも検出器も不要）：</p></li>
+<li><p>アラート層のセルフテスト（ボードも検出器も不要）：</p></li>
 </ol>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>example<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>python3<span class="w"> </span>test_ppe_rules.py<span class="w">   </span><span class="c1"># RESULT: PASS を確認</span>
 </pre></div>
 </div>
 <ol class="arabic simple" start="2">
-<li><p>検出器を接続：フレームごとに <code class="docutils literal notranslate"><span class="pre">{class,</span> <span class="pre">box,</span> <span class="pre">score}</span></code> を出す検出器なら何でも可。クラスは <code class="docutils literal notranslate"><span class="pre">person</span> <span class="pre">/</span> <span class="pre">head</span> <span class="pre">/</span> <span class="pre">helmet</span></code>（Licensing のデータセットのラベル体系）。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">HelmetMonitor.update(frame_idx,</span> <span class="pre">detections)</span></code> にフレームを流し、返ってくるイベント（<code class="docutils literal notranslate"><span class="pre">no_helmet</span></code>、<code class="docutils literal notranslate"><span class="pre">cleared</span></code>）を使ってください。</p></li>
+<li><p>同梱検出器で画像を処理（CPU ONNX）：</p></li>
 </ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>example<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>python3<span class="w"> </span>run_detector.py<span class="w"> </span>--dir<span class="w"> </span>./frames<span class="w"> </span>&gt;<span class="w"> </span>detections.jsonl
+</pre></div>
+</div>
+<p>前処理の契約：生の 0-255 ピクセル、letterbox 640、パッド 114、BGR。255 で割らないでください。RK3588 では同じ letterbox 済みフレーム（uint8 NHWC）を同梱 RKNN モデルへ入力します。</p>
+<ol class="arabic simple" start="3">
+<li><p>検出結果をアラート層へ：</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>run_ppe_demo.py<span class="w"> </span>detections.jsonl
+</pre></div>
+</div>
+<p>イベント（<code class="docutils literal notranslate"><span class="pre">no_helmet</span></code>、<code class="docutils literal notranslate"><span class="pre">cleared</span></code>）を受け取ってください。<code class="docutils literal notranslate"><span class="pre">person</span> <span class="pre">/</span> <span class="pre">head</span> <span class="pre">/</span> <span class="pre">helmet</span></code> クラスでフレーム毎 <code class="docutils literal notranslate"><span class="pre">{class,</span> <span class="pre">box,</span> <span class="pre">score}</span></code> を出す任意の検出器を <code class="docutils literal notranslate"><span class="pre">HelmetMonitor.update(...)</span></code> に接続することもできます。</p>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="RK3588 PPE・ヘルメット検知パック" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="index.html" class="btn btn-neutral float-left" title="PPE ヘルメット検出パック" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="demo.html" class="btn btn-neutral float-right" title="デモ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

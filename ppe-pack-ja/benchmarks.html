@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="既知の問題" href="known-issues.html" />
+    <link rel="next" title="既知の課題" href="known-issues.html" />
     <link rel="prev" title="API" href="api.html" /> 
 </head>
 
@@ -46,8 +46,13 @@
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
 <li class="toctree-l1"><a class="reference internal" href="demo.html">デモ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">ベンチマーク</a></li>
-<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の問題</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ベンチマーク</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#hhw-shwd1-257">精度（自社混合ホールドアウト：HHW + SHWD、1,257 枚）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rk3588-librknnrt-2-3-2npu-3">RK3588（実ボード、librknnrt 2.3.2、NPU 3 コア）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#qualcomm-qcs6490-ai-hub-rb3-gen-2-vision-kit">Qualcomm QCS6490（AI Hub、実機：RB3 Gen 2 Vision Kit）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の課題</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンス</a></li>
 </ul>
 
@@ -77,8 +82,37 @@
              
   <section id="id1">
 <h1>ベンチマーク<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<p>検出エンジン系統（PP-YOLOE-s、RK3588、カウントパックのボードレポートより）：FP p50 67.7 ms、INT8 p50 35.8 ms（27.9 FPS）、CPU フォールバック 0%。これはエンジンの数値であり、ヘルメット精度ではありません。</p>
-<p>ヘルメット微調整モデルはまだ実ボード計測されておらず、精度の数値は主張していません。将来の版で計測された場合、そのレポートをここに追記します。将来の版の提供時期は約束していません。</p>
+<p>全ての数値は同梱の PPE v2 モデル（YOLOX-s 微調整）について自社で実測したものです。完全なレポートはパック内の <code class="docutils literal notranslate"><span class="pre">data/reports/</span></code> にあります。</p>
+<section id="hhw-shwd1-257">
+<h2>精度（自社混合ホールドアウト：HHW + SHWD、1,257 枚）<a class="headerlink" href="#hhw-shwd1-257" title="Link to this heading"></a></h2>
+<p>AP 0.551 / AP50 0.888。クラス別：helmet 0.591、head 0.596、person 0.466。検証セットの構成と限界は検証レポート参照 — <code class="docutils literal notranslate"><span class="pre">person</span></code> が最も弱いクラスで、約 20 px 未満の頭は判定できません。</p>
+</section>
+<section id="rk3588-librknnrt-2-3-2npu-3">
+<h2>RK3588（実ボード、librknnrt 2.3.2、NPU 3 コア）<a class="headerlink" href="#rk3588-librknnrt-2-3-2npu-3" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>モデル</p></th>
+<th class="head"><p>p50</p></th>
+<th class="head"><p>p95</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>INT8</p></td>
+<td><p>30.5 ms</p></td>
+<td><p>34.4 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>FP</p></td>
+<td><p>76.3 ms</p></td>
+<td><p>80.5 ms</p></td>
+</tr>
+</tbody>
+</table>
+<p>FP の ONNX 対比出力 cosine 1.00000、INT8 は 0.986–0.998（校正 200 枚）。ボード上の候補数は画像毎に ONNX リファレンスと一致。</p>
+</section>
+<section id="qualcomm-qcs6490-ai-hub-rb3-gen-2-vision-kit">
+<h2>Qualcomm QCS6490（AI Hub、実機：RB3 Gen 2 Vision Kit）<a class="headerlink" href="#qualcomm-qcs6490-ai-hub-rb3-gen-2-vision-kit" title="Link to this heading"></a></h2>
+<p>QNN W8A16：推定推論時間 16.2 ms（100 回中央値 17.1 ms）；280/280 層が NPU 上で実行、CPU フォールバックなし。量子化の校正にはモデルの本来の入力範囲（0–255）の実画像を使用。</p>
+</section>
 </section>
 
 
@@ -86,7 +120,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="api.html" class="btn btn-neutral float-left" title="API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="known-issues.html" class="btn btn-neutral float-right" title="既知の問題" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="known-issues.html" class="btn btn-neutral float-right" title="既知の課題" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

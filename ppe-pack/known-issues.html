@@ -46,7 +46,12 @@
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="demo.html">Demo</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Benchmarks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#accuracy-own-mixed-hold-out-hhw-shwd-1-257-images">Accuracy (own mixed hold-out: HHW + SHWD, 1,257 images)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#rk3588-real-board-librknnrt-2-3-2-3-npu-cores">RK3588 (real board, librknnrt 2.3.2, 3 NPU cores)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#qualcomm-qcs6490-ai-hub-real-device-rb3-gen-2-vision-kit">Qualcomm QCS6490 (AI Hub, real device: RB3 Gen 2 Vision Kit)</a></li>
+</ul>
+</li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Known issues</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">Licensing</a></li>
 </ul>
@@ -80,10 +85,14 @@
 <ul class="simple">
 <li><p>One-frame bare-head detections are detector flicker, not
 violations: that is why alerts require a sustained streak.</p></li>
+<li><p>Distant workers: heads narrower than ~20 px cannot be judged —
+the model may report a bare head where a helmet exists but is
+too small to detect. The shipped runner drops head boxes under
+20 px; keep that filter (or set your own) in production.</p></li>
 <li><p>A helmet carried in the hand can cover a head box from some
 angles; site validation should include carried-helmet negatives.</p></li>
-<li><p>RT-DETR helmet checkpoints are licence-clean but their RKNN
-conversion is unproven in our pipeline (see Licensing).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">person</span></code> is the weakest class (AP 0.466). The alert chain keys
+on head/helmet; do not reuse this model as a people counter.</p></li>
 </ul>
 </section>
 

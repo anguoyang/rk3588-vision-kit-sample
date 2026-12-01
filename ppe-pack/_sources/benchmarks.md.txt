@@ -1,10 +1,29 @@
 # Benchmarks
 
-Detector engine family (PP-YOLOE-s, RK3588, from the counting
-pack's board reports): FP p50 67.7 ms; INT8 p50 35.8 ms (27.9 FPS);
-0% CPU fallback. These are engine numbers, not helmet accuracy.
+All numbers measured by us on the shipped PPE v2 model
+(YOLOX-s fine-tune). Full reports ship in the pack under
+`data/reports/`.
 
-No helmet fine-tune has been board-measured yet, and no helmet
-accuracy figure is claimed. If one is measured for a future
-version, its report will be added here verbatim at that time;
-no such version is promised or dated.
+## Accuracy (own mixed hold-out: HHW + SHWD, 1,257 images)
+
+AP 0.551 / AP50 0.888. Per class: helmet 0.591, head 0.596,
+person 0.466. Val composition and limitations: see the validation
+report — `person` is the weak class, and heads under ~20 px
+cannot be judged.
+
+## RK3588 (real board, librknnrt 2.3.2, 3 NPU cores)
+
+| model | p50 | p95 |
+|---|---|---|
+| INT8 | 30.5 ms | 34.4 ms |
+| FP | 76.3 ms | 80.5 ms |
+
+FP vs ONNX output cosine 1.00000; INT8 0.986–0.998
+(200-image calibration). Board candidate counts match the ONNX
+reference per image.
+
+## Qualcomm QCS6490 (AI Hub, real device: RB3 Gen 2 Vision Kit)
+
+QNN W8A16: estimated inference 16.2 ms (median 17.1 ms over
+100 runs); 280/280 layers on NPU, no CPU fallback. Quantization
+calibration used real images in the model's native 0–255 range.

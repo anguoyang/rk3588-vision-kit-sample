@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>既知の問題 &mdash; PPE Helmet Detection Pack for RK3588</title>
+  <title>既知の課題 &mdash; PPE Helmet Detection Pack for RK3588</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
@@ -46,8 +46,13 @@
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
 <li class="toctree-l1"><a class="reference internal" href="demo.html">デモ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマーク</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">既知の問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマーク</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#hhw-shwd1-257">精度（自社混合ホールドアウト：HHW + SHWD、1,257 枚）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#rk3588-librknnrt-2-3-2npu-3">RK3588（実ボード、librknnrt 2.3.2、NPU 3 コア）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#qualcomm-qcs6490-ai-hub-rb3-gen-2-vision-kit">Qualcomm QCS6490（AI Hub、実機：RB3 Gen 2 Vision Kit）</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">既知の課題</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンス</a></li>
 </ul>
 
@@ -65,7 +70,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">既知の問題</li>
+      <li class="breadcrumb-item active">既知の課題</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/known-issues.md.txt" rel="nofollow"> View page source</a>
       </li>
@@ -76,11 +81,12 @@
            <div itemprop="articleBody">
              
   <section id="id1">
-<h1>既知の問題<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<h1>既知の課題<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <ul class="simple">
-<li><p>1フレームだけの素頭検出は検出器のちらつきであり違反ではありません。だからアラートには持続が必要です。</p></li>
-<li><p>手に持ったヘルメットが角度によって頭枠を覆うことがあります。現場検証には「持ったヘルメット」の負例を含めてください。</p></li>
-<li><p>RT-DETR 系ヘルメットcheckpointはライセンスクリーンですが、当方のパイプラインで RKNN 変換は未検証です（Licensing 参照）。</p></li>
+<li><p>1 フレームだけの素頭検出は検出器のちらつきであり違反ではありません。だからアラートには持続が必要です。</p></li>
+<li><p>遠方の作業者：幅約 20 px 未満の頭は判定できません — ヘルメットがあっても小さすぎて検出できず、素頭と報告されることがあります。同梱ランナーは 20 px 未満の頭ボックスを除外します。本番でもこのフィルタ（または自社の値）を維持してください。</p></li>
+<li><p>手に持ったヘルメットが角度によって頭ボックスを覆うことがあります。現場検証には「手持ちヘルメット」のネガティブケースを含めてください。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">person</span></code> は最も弱いクラスです（AP 0.466）。アラートチェーンは head/helmet を軸にしています。本モデルを人数カウンタとして流用しないでください。</p></li>
 </ul>
 </section>
 

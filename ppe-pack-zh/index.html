@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Helmet detection pack for RK3588: compliance alert rules, sustained-violation events and a board-measured detector route, for factories and construction sites." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RK3588 PPE 安全帽检测包 &mdash; PPE Helmet Detection Pack for RK3588</title>
+  <title>PPE 安全帽检测包 &mdash; PPE Helmet Detection Pack for RK3588</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
@@ -45,7 +45,12 @@
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="demo.html">演示</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">实测</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">实测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#hhw-shwd-1-257">精度（自有混合留出集：HHW + SHWD，1,257 张）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#rk3588-librknnrt-2-3-2-npu">RK3588（真板，librknnrt 2.3.2，NPU 三核）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#qcs6490-ai-hub-rb3-gen-2-vision-kit">高通 QCS6490（AI Hub，真机：RB3 Gen 2 Vision Kit）</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
 </ul>
@@ -64,7 +69,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">RK3588 PPE 安全帽检测包</li>
+      <li class="breadcrumb-item active">PPE 安全帽检测包</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
       </li>
@@ -74,9 +79,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="rk3588-ppe">
-<h1>RK3588 PPE 安全帽检测包<a class="headerlink" href="#rk3588-ppe" title="Link to this heading"></a></h1>
-<p><strong>问题。</strong> 安全帽检测演示只会画框。现场安全产品需要的是判定：这顶帽子属于哪个头、光头持续多久才算违规而不是抖动、系统能记录什么事件。本包就是 RK3588 上的这条合规链。</p>
+  <section id="ppe">
+<h1>PPE 安全帽检测包<a class="headerlink" href="#ppe" title="Link to this heading"></a></h1>
+<p><strong>问题。</strong> 安全帽检测演示只会画框。工地安全产品要做的是判断：这顶帽子属于哪个头、光头持续多久才算违规而不是闪烁、系统其余部分消费的事件是什么。本包就是这条合规链，并附我们自己训练、自己实测的检测器。</p>
 <p><strong>内容。</strong></p>
 <table class="docutils align-default">
 <thead>
@@ -85,22 +90,22 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>告警层</p></td>
-<td><p>头与帽的关联、持续违规告警、按轨迹冷却、解除事件</p></td>
+<tr class="row-even"><td><p>训练好的检测器（v1.1）</p></td>
+<td><p>YOLOX-s 微调（person / head / helmet）：ONNX、RK3588 FP/INT8 RKNN、高通 QDQ ONNX — 均为真板实测</p></td>
 </tr>
-<tr class="row-odd"><td><p>检测路线</p></td>
-<td><p>在许可干净的数据上微调 PP-YOLOE（SHWD MIT / Hard Hat Workers 公有领域 / SHEL5K CC BY 4.0）；同系引擎已在计数包中真机实测</p></td>
+<tr class="row-odd"><td><p>告警层</p></td>
+<td><p>头与帽的覆盖关联、持续违规告警、逐轨迹冷却、解除事件</p></td>
 </tr>
-<tr class="row-even"><td><p>示例</p></td>
-<td><p>告警层（合成轨迹自测 5/5）</p></td>
+<tr class="row-even"><td><p>可运行示例</p></td>
+<td><p>检测运行器＋告警层，已在带真值标注的图像上端到端验证</p></td>
 </tr>
 <tr class="row-odd"><td><p>实测记录</p></td>
-<td><p>引擎板测报告。v1.0 不含微调好的安全帽模型，也不承诺提供时间；未来版本可能加入</p></td>
+<td><p>逐类验证 AP、RK3588 板测＋一致性、QCS6490 QNN 性能档案 — 随包 <code class="docutils literal notranslate"><span class="pre">data/reports/</span></code></p></td>
 </tr>
 </tbody>
 </table>
 <p><strong>适合谁。</strong> 做工厂/工地摄像头产品、需要在设备端跑安全帽合规告警的团队。</p>
-<p><strong>如实说明局限。</strong> 这是工程辅助材料，不是认证安全系统。依赖任何告警之前，请先用自己的摄像头验证精度。</p>
+<p><strong>如实的局限。</strong> 这是工程辅助工具，不是经认证的安全系统。精度为我方留出集上的实测，不是您摄像头上的数字；依赖任何告警之前请先在自己的场景验证。</p>
 <div class="toctree-wrapper compound">
 </div>
 </section>

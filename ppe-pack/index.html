@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Helmet detection pack for RK3588: compliance alert rules, sustained-violation events and a board-measured detector route, for factories and construction sites." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PPE Helmet Detection Pack for RK3588 &mdash; PPE Helmet Detection Pack for RK3588</title>
+  <title>PPE Helmet Detection Pack &mdash; PPE Helmet Detection Pack for RK3588</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
@@ -45,7 +45,12 @@
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="demo.html">Demo</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Benchmarks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#accuracy-own-mixed-hold-out-hhw-shwd-1-257-images">Accuracy (own mixed hold-out: HHW + SHWD, 1,257 images)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#rk3588-real-board-librknnrt-2-3-2-3-npu-cores">RK3588 (real board, librknnrt 2.3.2, 3 NPU cores)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#qualcomm-qcs6490-ai-hub-real-device-rb3-gen-2-vision-kit">Qualcomm QCS6490 (AI Hub, real device: RB3 Gen 2 Vision Kit)</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">Known issues</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">Licensing</a></li>
 </ul>
@@ -64,7 +69,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">PPE Helmet Detection Pack for RK3588</li>
+      <li class="breadcrumb-item active">PPE Helmet Detection Pack</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
       </li>
@@ -74,13 +79,14 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="ppe-helmet-detection-pack-for-rk3588">
-<h1>PPE Helmet Detection Pack for RK3588<a class="headerlink" href="#ppe-helmet-detection-pack-for-rk3588" title="Link to this heading"></a></h1>
+  <section id="ppe-helmet-detection-pack">
+<h1>PPE Helmet Detection Pack<a class="headerlink" href="#ppe-helmet-detection-pack" title="Link to this heading"></a></h1>
 <p><strong>The problem.</strong> A helmet detector demo draws boxes. A site-safety
 product must decide: which head does this helmet belong to, how long
 must a bare head persist before it counts as a violation rather
 than a flicker, and what event does the rest of the system consume?
-This pack is that compliance chain for RK3588.</p>
+This pack is that compliance chain — with a detector we trained
+and measured ourselves.</p>
 <p><strong>What you get.</strong></p>
 <table class="docutils align-default">
 <thead>
@@ -89,25 +95,25 @@ This pack is that compliance chain for RK3588.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Alert layer</p></td>
+<tr class="row-even"><td><p>Trained detector (v1.1)</p></td>
+<td><p>YOLOX-s fine-tune (person / head / helmet): ONNX, RK3588 FP/INT8 RKNN, Qualcomm QDQ ONNX — all board-measured</p></td>
+</tr>
+<tr class="row-odd"><td><p>Alert layer</p></td>
 <td><p>Head-helmet association, sustained-violation alerts, per-track cooldown, cleared events</p></td>
 </tr>
-<tr class="row-odd"><td><p>Detector route</p></td>
-<td><p>PP-YOLOE fine-tune on licence-clean data (SHWD MIT / Hard Hat Workers public domain / SHEL5K CC BY 4.0), same engine family already board-measured in our counting pack</p></td>
-</tr>
 <tr class="row-even"><td><p>Worked example</p></td>
-<td><p>Alert layer, self-tested on synthetic tracks (5/5)</p></td>
+<td><p>Detector runner + alert layer, verified end-to-end on ground-truth images</p></td>
 </tr>
 <tr class="row-odd"><td><p>Measurement record</p></td>
-<td><p>Engine board reports. No fine-tuned helmet model ships in v1.0, and none is promised; a future version may add one, with no committed date</p></td>
+<td><p>Validation AP per class, RK3588 bench + parity, QCS6490 QNN profile — in <code class="docutils literal notranslate"><span class="pre">data/reports/</span></code></p></td>
 </tr>
 </tbody>
 </table>
 <p><strong>Who it is for.</strong> Teams building factory / construction camera
 products who need helmet-compliance alerts running on-device.</p>
 <p><strong>Honest limits.</strong> An engineering aid, not a certified safety
-system. Validate accuracy on your own cameras before relying on
-any alert.</p>
+system. Accuracy is measured on our hold-out, not your cameras;
+validate before relying on any alert.</p>
 <div class="toctree-wrapper compound">
 </div>
 </section>
