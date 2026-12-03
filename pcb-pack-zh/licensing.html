@@ -43,7 +43,11 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速开始</a></li>
-<li class="toctree-l1"><a class="reference internal" href="demo.html">工作流</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">工作流</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="demo.html#id2">0. 先跑一遍随包演示（2 分钟）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="demo.html#id3">然后：给自家板做检测器</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">注入工具参考</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#cli">CLI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#coco-id">类别（COCO id）</a></li>
@@ -51,7 +55,12 @@
 <li class="toctree-l2"><a class="reference internal" href="api.html#python-api">Python API</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">验证记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">验证记录</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#v1-1">演示检测器（v1.1，仅合成数据）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id2">注入工具的正确性</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">规格与实测数据</a></li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知限制</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">许可</a></li>
 </ul>
@@ -89,7 +98,7 @@
 <li><p>OpenCV —— Apache License 2.0</p></li>
 <li><p>NumPy —— BSD 3-Clause</p></li>
 </ul>
-<p>本包不含任何数据集与训练权重。公开 PCB 缺陷数据集由其作者按学术研究用途分发，本包不收录；注入工具验证时仅在内部使用过其中一张图片，未再分发、未用于训练。</p>
+<p>本包不含任何第三方数据集。<code class="docutils literal notranslate"><span class="pre">models/</span></code> 中的演示模型只用本包工具生成的合成板训练，数据集本身不在包内再分发。公开 PCB 缺陷数据集由其作者按学术研究用途分发，本包不收录；注入工具验证时仅在内部使用过其中一张图片，未再分发、未用于训练。</p>
 </section>
 
 

@@ -43,7 +43,11 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
-<li class="toctree-l1"><a class="reference internal" href="demo.html">ワークフロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">ワークフロー</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="demo.html#id2">0. まず同梱デモを動かす（2 分）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="demo.html#id3">次に：自社基板向け検出器を作る</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">注入ツール リファレンス</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#cli">CLI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#coco-id">クラス（COCO id）</a></li>
@@ -51,7 +55,12 @@
 <li class="toctree-l2"><a class="reference internal" href="api.html#python-api">Python API</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">検証記録</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">検証記録</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#v1-1">デモ検出器（v1.1、合成データのみ）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id2">注入ツールの正しさ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">仕様・実測データ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の制限</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">ライセンス</a></li>
 </ul>
@@ -89,7 +98,7 @@
 <li><p>OpenCV — Apache License 2.0</p></li>
 <li><p>NumPy — BSD 3-Clause</p></li>
 </ul>
-<p>本パックにはデータセットも学習済み重みも含まれません。公開 PCB 欠陥データセットは著者らが学術研究用途で配布しているものであり、同梱しません。注入ツールの検証ではその 1 画像を内部でのみ使用し、再配布も訓練への使用もしていません。</p>
+<p>本パックには第三者のデータセットは含まれません。<code class="docutils literal notranslate"><span class="pre">models/</span></code> のデモモデルは、本パックのツールが生成した合成基板だけで学習したもので、データセット自体は再配布しません。公開 PCB 欠陥データセットは著者らが学術研究用途で配布しているものであり、同梱しません。注入ツールの検証ではその 1 画像を内部でのみ使用し、再配布も訓練への使用もしていません。</p>
 </section>
 
 
