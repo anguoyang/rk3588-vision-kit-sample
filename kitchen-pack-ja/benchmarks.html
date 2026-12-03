@@ -142,14 +142,16 @@
 </section>
 <section id="rk3588-rknnrknn-toolkit2-2-3-2">
 <h2>RK3588（RKNN、rknn-toolkit2 2.3.2）<a class="headerlink" href="#rk3588-rknnrknn-toolkit2-2-3-2" title="Link to this heading"></a></h2>
-<p>ツールキットのシミュレータでの変換パリティ：FP コサイン 1.00000、
-INT8 コサイン 0.99982（INT8 は実際の val 画像 100 枚で
+<p>ツールキットのシミュレータでの変換パリティ：FP のテンソルコサイン
+1.00000。出荷 INT8（raw ヘッド再構築、実際の val 画像 100 枚で
 キャリブレーション、平均 0 / 標準偏差 1——モデルは生の 0–255
-ピクセルを入力します）。</p>
-<p>ボードのレイテンシ: <strong>未測定</strong> — ベンチは準備済みですが、本パックの
-組み立て時点ではリファレンスボードに到達できず、本ページは他の
-モデルの数値を流用しません。パック内のベンチレポートにも同じことが
-記載されています。</p>
+ピクセルを入力）はコサインではなく検出レベルの一致で合格とします。
+以前の decoded ヘッド INT8 はコサイン 0.99982 を示しながら検出が
+ゼロだったため、本パックはコサインを証拠として扱いません。</p>
+<p>ボードのレイテンシ（2026-12-03 実測、100 回、ボード共有負荷下——
+見出しは p50）：<strong>FP p50 76.5 ms、INT8 p50 30.5 ms</strong>。ベンチ
+フレームでは両ビルドとも ONNX リファレンスと同数（apron 11、
+no_hairnet 1、no_mask 1）を検出しました。</p>
 </section>
 <section id="qcs6490-qnnai-hubrb3-gen-2">
 <h2>QCS6490（QNN、AI Hub、RB3 Gen 2）<a class="headerlink" href="#qcs6490-qnnai-hubrb3-gen-2" title="Link to this heading"></a></h2>

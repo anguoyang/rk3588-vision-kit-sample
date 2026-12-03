@@ -142,13 +142,21 @@ the pack under <code class="docutils literal notranslate"><span class="pre">data
 </section>
 <section id="rk3588-rknn-rknn-toolkit2-2-3-2">
 <h2>RK3588 (RKNN, rknn-toolkit2 2.3.2)<a class="headerlink" href="#rk3588-rknn-rknn-toolkit2-2-3-2" title="Link to this heading"></a></h2>
-<p>Conversion parity in the toolkit simulator: FP cosine 1.00000,
-INT8 cosine 0.99982 (INT8 calibrated on 100 real val images,
-mean 0 / std 1 — the model eats raw 0–255 pixels).</p>
-<p>Board latency: <strong>not yet measured</strong> — the bench is staged but
-the reference board was unreachable when this pack was assembled,
-and this page does not borrow another model’s numbers. The bench
-report in the pack states the same.</p>
+<p>Conversion parity in the toolkit simulator: FP tensor cosine
+1.00000. The shipped INT8 (raw-head rebuild, calibrated on 100
+real val images, mean 0 / std 1 — the model eats raw 0–255
+pixels) is accepted on detection-level parity, not cosine: an
+earlier decoded-head INT8 read cosine 0.99982 while its
+detections were zero, which is why this pack no longer treats
+cosine as evidence.</p>
+<p>Board latency (measured 2026-12-03, 100 runs, board under
+shared load — p50 is the headline): <strong>FP p50 76.5 ms, INT8 p50
+30.5 ms</strong>. On the bench frame both builds detect exactly the
+ONNX reference’s counts (apron 11, no_hairnet 1, no_mask 1) —
+the shipped INT8 is the raw-head rebuild, detection-verified in
+the simulator and on the board; the earlier decoded-head INT8
+build was voided (its tensor cosine read 0.99982 while its
+detections collapsed).</p>
 </section>
 <section id="qcs6490-qnn-ai-hub-rb3-gen-2">
 <h2>QCS6490 (QNN, AI Hub, RB3 Gen 2)<a class="headerlink" href="#qcs6490-qnn-ai-hub-rb3-gen-2" title="Link to this heading"></a></h2>

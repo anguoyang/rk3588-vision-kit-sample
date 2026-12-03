@@ -3,7 +3,7 @@
 | item | value |
 |---|---|
 | Supported hardware | RK3588 (RKNN FP/INT8), QCS6490 / RB3 Gen 2 (QNN W8A16), any CPU host (ONNX) |
-| Measured latency | QCS6490 median 18.05 ms (100-run profile); RK3588 board latency not yet measured (see Benchmarks) |
+| Measured latency | QCS6490 median 18.05 ms (100-run profile); RK3588 FP p50 76.5 ms / INT8 p50 30.5 ms (see Benchmarks) |
 | Memory footprint | not published as a single figure — per-configuration peaks are in the profile report (QCS6490 inference peak ≈ 20.6 MB estimated) |
 | Model | YOLOX-s, 640×640, 9 classes (8 supported; `no_apron` excluded) |
 | Input contract | raw 0–255 pixels, letterbox 640, pad 114, BGR |
