@@ -70,6 +70,7 @@ benchmarks
 specs
 known-issues
 faq
+services
 ```
 
 ```{raw} html

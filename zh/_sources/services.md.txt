@@ -1,0 +1,33 @@
+# 固定价服务
+
+套件是给想自己动手上板、拿我们的实测数据和失败记录当图的团队的。如果想把这活整体交出去，我们按固定价代劳——范围写死、交付物写死、全程只走邮件。
+
+## 模型代转换 — RKNN / QNN
+
+- **Convert-1 — $199**：1 个模型 → 1 个目标（RK3588 RKNN 或高通 QNN）。FP 与 INT8 两版，附实测报告：真机延迟与转换前模型的精度对照。
+- **Convert-2 — $349**：同一模型双目标（RKNN＋QNN），各附报告。
+- **Convert-Pro — $499**：双目标＋INT8 排障一轮（零检出、精度崩坏的定位）＋版本锁定交付。
+
+下单：[模型代转换服务](https://edgemodellab.gumroad.com/l/jtzgdg?utm_source=docsite&utm_medium=referral&utm_campaign=services)
+
+## 板端诊断
+
+- **Diag Report — $149**：固定清单体检：驱动与 NPU 运行时版本、工具链兼容性、模型加载与推理链路、逐算子 CPU 回退分析。交付书面报告：根因、证据、建议修法。
+- **Diag + Fix — $399**：报告＋我方可改范围内的一轮修复（转换参数、运行时配置、管线代码）＋修复后复测报告。
+
+下单：[板端诊断](https://edgemodellab.gumroad.com/l/jpggfy?utm_source=docsite&utm_medium=referral&utm_campaign=services)
+
+## 部署集成
+
+- **Integrate-1 — $499**：1 条管线在 1 块目标板上跑通交付（限我方已有包覆盖的场景：检测、计数、OCR、脱敏、姿态）。可运行包＋部署说明＋真机实测数据。
+- **Integrate-Full — $1,199**：双板＋规则层按你的参数配置（计数线、告警条件、冷却）＋24 小时稳定性自测报告。
+
+下单：[部署集成服务](https://edgemodellab.gumroad.com/l/eyvab?utm_source=docsite&utm_medium=referral&utm_campaign=services)
+
+## 通用流程
+
+1. 下单后我们邮件发你输入清单。
+2. 先做可行性预检：给定的输入做不了，全额退款。
+3. 邮件交付：转换与诊断自输入确认起 5 个工作日，集成 10 个工作日。
+
+**只走邮件。** 咨询、输入、交付、售后全部邮件，不接电话、不开会、不用聊天软件。2 个工作日内回复。责任上限为已付服务费。每档含 1 轮范围内的参数级修订。

@@ -1,0 +1,182 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>固定价服务 &mdash; RK3588 Vision Deployment Kit</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/zh/services.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f115507d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="prev" title="常见问题" href="faq.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RK3588 Vision Deployment Kit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速上手（免费样本）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">1. 准备运行时</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">2. 运行样本</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id4">3. 核对数字</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id5">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="version-matrix.html">版本矩阵</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="version-matrix.html#id2">已测配置（参考）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="version-matrix.html#id3">用血泪换来的规矩</a></li>
+<li class="toctree-l2"><a class="reference internal" href="version-matrix.html#id4">支持边界</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">基准数据</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id2">测量协议</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id3">结果（23 个测量配置，14 个模型）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id4">这张表怎么读</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">规格与实测数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知问题与失败记录</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id2">首次上下文效应</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#retinaface-int8">RetinaFace INT8</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#pp-ocrv4-rec-reshape">PP-OCRv4-Rec 的 Reshape 回退</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id3">会话间波动</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">常见问题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#id2">购买</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#id3">技术</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#id4">支持</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">固定价服务</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#rknn-qnn">模型代转换 — RKNN / QNN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">板端诊断</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">部署集成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">通用流程</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RK3588 Vision Deployment Kit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">固定价服务</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/services.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>固定价服务<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<p>套件是给想自己动手上板、拿我们的实测数据和失败记录当图的团队的。如果想把这活整体交出去，我们按固定价代劳——范围写死、交付物写死、全程只走邮件。</p>
+<section id="rknn-qnn">
+<h2>模型代转换 — RKNN / QNN<a class="headerlink" href="#rknn-qnn" title="链接到此标题。"></a></h2>
+<ul class="simple">
+<li><p><strong>Convert-1 — $199</strong>：1 个模型 → 1 个目标（RK3588 RKNN 或高通 QNN）。FP 与 INT8 两版，附实测报告：真机延迟与转换前模型的精度对照。</p></li>
+<li><p><strong>Convert-2 — $349</strong>：同一模型双目标（RKNN＋QNN），各附报告。</p></li>
+<li><p><strong>Convert-Pro — $499</strong>：双目标＋INT8 排障一轮（零检出、精度崩坏的定位）＋版本锁定交付。</p></li>
+</ul>
+<p>下单：<a class="reference external" href="https://edgemodellab.gumroad.com/l/jtzgdg?utm_source=docsite&amp;utm_medium=referral&amp;utm_campaign=services">模型代转换服务</a></p>
+</section>
+<section id="id2">
+<h2>板端诊断<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<ul class="simple">
+<li><p><strong>Diag Report — $149</strong>：固定清单体检：驱动与 NPU 运行时版本、工具链兼容性、模型加载与推理链路、逐算子 CPU 回退分析。交付书面报告：根因、证据、建议修法。</p></li>
+<li><p><strong>Diag + Fix — $399</strong>：报告＋我方可改范围内的一轮修复（转换参数、运行时配置、管线代码）＋修复后复测报告。</p></li>
+</ul>
+<p>下单：<a class="reference external" href="https://edgemodellab.gumroad.com/l/jpggfy?utm_source=docsite&amp;utm_medium=referral&amp;utm_campaign=services">板端诊断</a></p>
+</section>
+<section id="id3">
+<h2>部署集成<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<ul class="simple">
+<li><p><strong>Integrate-1 — $499</strong>：1 条管线在 1 块目标板上跑通交付（限我方已有包覆盖的场景：检测、计数、OCR、脱敏、姿态）。可运行包＋部署说明＋真机实测数据。</p></li>
+<li><p><strong>Integrate-Full — $1,199</strong>：双板＋规则层按你的参数配置（计数线、告警条件、冷却）＋24 小时稳定性自测报告。</p></li>
+</ul>
+<p>下单：<a class="reference external" href="https://edgemodellab.gumroad.com/l/eyvab?utm_source=docsite&amp;utm_medium=referral&amp;utm_campaign=services">部署集成服务</a></p>
+</section>
+<section id="id4">
+<h2>通用流程<a class="headerlink" href="#id4" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p>下单后我们邮件发你输入清单。</p></li>
+<li><p>先做可行性预检：给定的输入做不了，全额退款。</p></li>
+<li><p>邮件交付：转换与诊断自输入确认起 5 个工作日，集成 10 个工作日。</p></li>
+</ol>
+<p><strong>只走邮件。</strong> 咨询、输入、交付、售后全部邮件，不接电话、不开会、不用聊天软件。2 个工作日内回复。责任上限为已付服务费。每档含 1 轮范围内的参数级修订。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="faq.html" class="btn btn-neutral float-left" title="常见问题" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

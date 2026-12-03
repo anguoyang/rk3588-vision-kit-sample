@@ -1,0 +1,182 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>固定価格サービス &mdash; RK3588 Vision Deployment Kit</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://anguoyang.github.io/rk3588-vision-kit-sample/ja/services.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=6bbe880f"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="prev" title="FAQ" href="faq.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            RK3588 Vision Deployment Kit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート（無料サンプル）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">1. ランタイムを用意する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">2. サンプルを実行する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id4">3. 数値を確認する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id5">次のステップ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="version-matrix.html">バージョン対応表</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="version-matrix.html#id2">テスト済み構成（リファレンス）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="version-matrix.html#id3">痛い目を見て得たルール</a></li>
+<li class="toctree-l2"><a class="reference internal" href="version-matrix.html#id4">サポート範囲</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマーク</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id2">計測プロトコル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id3">結果（計測構成 23 件、モデル 14 種）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id4">この表の読み方</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">仕様・実測データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の問題と失敗の記録</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id2">初回コンテキスト効果</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#retinaface-int8">RetinaFace INT8</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#pp-ocrv4-rec-reshape">PP-OCRv4-Rec の Reshape フォールバック</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-issues.html#id3">セッション間のばらつき</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">FAQ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#id1">購入について</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#id2">技術について</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html#id3">サポート</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">固定価格サービス</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#rknn-qnn">モデル代変換 — RKNN / QNN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">ボード診断</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">部署集成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">共通の進み方</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">RK3588 Vision Deployment Kit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">固定価格サービス</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/services.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>固定価格サービス<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>キットは、当方の実測データと失敗記録を地図にして自力で板載せしたいチーム向けです。その作業ごと任せたい場合は、固定価格で当方が代行します——範囲固定、納品物固定、やり取りは全てメールです。</p>
+<section id="rknn-qnn">
+<h2>モデル代変換 — RKNN / QNN<a class="headerlink" href="#rknn-qnn" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Convert-1 — $199</strong>：1モデル→1ターゲット（RK3588 RKNN または Qualcomm QNN）。FP版とINT8版、実機レイテンシと変換前モデルとの精度比較レポート付き。</p></li>
+<li><p><strong>Convert-2 — $349</strong>：同一モデルを両ターゲットへ。各ターゲットのレポート付き。</p></li>
+<li><p><strong>Convert-Pro — $499</strong>：両ターゲット＋INT8トラブル対応1回（検出ゼロ件・精度崩壊の切り分け）＋バージョン固定納品。</p></li>
+</ul>
+<p>注文：<a class="reference external" href="https://edgemodellab.gumroad.com/l/jtzgdg?utm_source=docsite&amp;utm_medium=referral&amp;utm_campaign=services">モデル代変換サービス</a></p>
+</section>
+<section id="id2">
+<h2>ボード診断<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Diag Report — $149</strong>：固定チェックリストで監査（ドライバとNPUランタイムのバージョン、ツールチェーン互換性、モデルロードと推論経路、演算子ごとのCPUフォールバック分析）。報告書（根本原因・その根拠・推奨する直し方）を納品。</p></li>
+<li><p><strong>Diag + Fix — $399</strong>：報告書＋当方で直せる範囲（変換パラメータ、ランタイム設定、パイプラインコード）の修正1回＋修正後の再実測レポート。</p></li>
+</ul>
+<p>注文：<a class="reference external" href="https://edgemodellab.gumroad.com/l/jpggfy?utm_source=docsite&amp;utm_medium=referral&amp;utm_campaign=services">ボード診断</a></p>
+</section>
+<section id="id3">
+<h2>部署集成<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Integrate-1 — $499</strong>：1パイプライン×1対象ボード（当方の既存パックがカバーする場面：検出、計数、OCR、モザイク処理、姿勢）。実行可能パッケージ＋導入手順＋実機の実測データ。</p></li>
+<li><p><strong>Integrate-Full — $1,199</strong>：両ボード＋ルール層（計数ライン、アラート条件、クールダウン）をあなたのパラメータで設定＋24時間安定性の自己テストレポート。</p></li>
+</ul>
+<p>注文：<a class="reference external" href="https://edgemodellab.gumroad.com/l/eyvab?utm_source=docsite&amp;utm_medium=referral&amp;utm_campaign=services">部署集成サービス</a></p>
+</section>
+<section id="id4">
+<h2>共通の進み方<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>購入後、メールで入力リストをお送りします。</p></li>
+<li><p>まず実現可否を事前確認：与えられた入力でできない場合は全額返金。</p></li>
+<li><p>メールで納品：変換と診断は入力確定から5営業日、集成は10営業日。</p></li>
+</ol>
+<p><strong>連絡はメールのみ。</strong> 質問・入力・納品・サポートの全てがメールです。電話・会議・チャットアプリは使いません。返信は2営業日以内。責任上限はお支払い額まで。各コースに範囲内のパラメータ調整1回分を含みます。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="faq.html" class="btn btn-neutral float-left" title="FAQ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

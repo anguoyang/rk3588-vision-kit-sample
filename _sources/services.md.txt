@@ -1,0 +1,54 @@
+# Fixed-Price Services
+
+The kits are for teams who want to do the board work themselves, with our
+measurements and failure records as the map. If you would rather hand the
+work over, we do it for a fixed price — fixed scope, fixed deliverables,
+everything by email.
+
+## Model conversion — RKNN / QNN
+
+- **Convert-1 — $199.** One model → one target (RK3588 RKNN or Qualcomm
+  QNN). FP and INT8 builds, plus a measured report: latency on the real
+  board and accuracy comparison against your original model.
+- **Convert-2 — $349.** The same model on both targets, same report for
+  each.
+- **Convert-Pro — $499.** Both targets, plus one round of INT8
+  troubleshooting (zero-detection and accuracy-collapse cases) and a
+  version-locked delivery.
+
+Order: [Model Conversion Service](https://edgemodellab.gumroad.com/l/jtzgdg?utm_source=docsite&utm_medium=referral&utm_campaign=services)
+
+## Board diagnostics
+
+- **Diag Report — $149.** A fixed checklist audit: driver and NPU runtime
+  versions, toolchain compatibility, model load and inference path,
+  per-operator CPU-fallback analysis. Written report: root cause, the
+  evidence, and the recommended fix.
+- **Diag + Fix — $399.** The report, plus one round of the fix itself
+  wherever it is in our hands (conversion parameters, runtime
+  configuration, pipeline code), and a re-measurement report.
+
+Order: [Board Diagnostics](https://edgemodellab.gumroad.com/l/jpggfy?utm_source=docsite&utm_medium=referral&utm_campaign=services)
+
+## Deployment integration
+
+- **Integrate-1 — $499.** One vision pipeline on one target board, in a
+  scenario covered by our packs (detection, counting, OCR, redaction,
+  pose). Runnable package, deployment notes, measured data.
+- **Integrate-Full — $1,199.** Both boards, plus the rules layer
+  configured to your parameters and a 24-hour stability self-test report.
+
+Order: [Deployment Integration](https://edgemodellab.gumroad.com/l/eyvab?utm_source=docsite&utm_medium=referral&utm_campaign=services)
+
+## How every service works
+
+1. After purchase, we email you a short intake list.
+2. Feasibility pre-check first: if the job cannot be done with the inputs
+   given, we refund in full.
+3. Delivery by email: 5 business days for conversion and diagnostics,
+   10 business days for integration, counted from confirmed inputs.
+
+**Email only.** Questions, intake, delivery and support are all by email —
+no calls, no meetings, no chat apps. We reply within 2 business days.
+Liability is limited to the fee paid; one revision round for in-scope,
+parameter-level adjustments is included in every tier.
