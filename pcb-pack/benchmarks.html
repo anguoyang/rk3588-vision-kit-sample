@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Known issues" href="known-issues.html" />
+    <link rel="next" title="Specifications" href="specs.html" />
     <link rel="prev" title="Injector reference" href="api.html" /> 
 </head>
 
@@ -44,7 +44,11 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="demo.html">Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">Workflow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="demo.html#run-the-shipped-demo-first-2-minutes">0. Run the shipped demo first (2 minutes)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="demo.html#then-build-the-detector-for-your-boards">Then: build the detector for your boards</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">Injector reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#cli">CLI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#classes-coco-ids">Classes (COCO ids)</a></li>
@@ -52,7 +56,12 @@
 <li class="toctree-l2"><a class="reference internal" href="api.html#python-api">Python API</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Validation record</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Validation record</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#demo-detector-v1-1-synthetic-data-only">Demo detector (v1.1, synthetic data only)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#injector-correctness">Injector correctness</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">Known issues</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">Licensing</a></li>
 </ul>
@@ -83,10 +92,22 @@
              
   <section id="validation-record">
 <h1>Validation record<a class="headerlink" href="#validation-record" title="Link to this heading"></a></h1>
-<p>This pack ships no trained model, so there are no detector benchmarks
-to quote — anyone selling you PCB defect AP numbers measured on a
-public academic dataset is quoting a different problem than yours.
-What we measured and ship is the <strong>injector’s</strong> correctness
+<section id="demo-detector-v1-1-synthetic-data-only">
+<h2>Demo detector (v1.1, synthetic data only)<a class="headerlink" href="#demo-detector-v1-1-synthetic-data-only" title="Link to this heading"></a></h2>
+<p>The shipped demo model was trained and validated ONLY on synthetic
+boards produced by this pack’s own tools (120 procedural boards,
+board-level split; train 1,898 images / val 380 images). Held-out
+synthetic val: <strong>AP 0.486, AP50 0.846</strong>. Per-class AP50: missing_hole
+0.890, spurious_copper 0.680, mouse_bite 0.520, short 0.292,
+open_circuit 0.282, spur 0.255. These numbers prove the pipeline runs
+end to end; they are not production accuracy for real boards, and
+anyone selling you PCB defect AP numbers measured on a public academic
+dataset is quoting a different problem than yours. Full record:
+<code class="docutils literal notranslate"><span class="pre">data/reports/demo_validation.md</span></code> in the pack.</p>
+</section>
+<section id="injector-correctness">
+<h2>Injector correctness<a class="headerlink" href="#injector-correctness" title="Link to this heading"></a></h2>
+<p>What we measured and ship is the <strong>injector’s</strong> correctness
 (full record: <code class="docutils literal notranslate"><span class="pre">data/reports/tool_validation.md</span></code> in the pack).</p>
 <p>Setup: per-class = 3 requested, seed 42, on two synthetic boards and
 one real board photograph (3034×1586, internal validation only).</p>
@@ -136,13 +157,14 @@ box (±2 px), boxes in bounds, same-seed determinism. The two zeros
 are the point of the exercise — a class with no legal site stays
 silent instead of fabricating training data.</p>
 </section>
+</section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="api.html" class="btn btn-neutral float-left" title="Injector reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="known-issues.html" class="btn btn-neutral float-right" title="Known issues" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="specs.html" class="btn btn-neutral float-right" title="Specifications" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

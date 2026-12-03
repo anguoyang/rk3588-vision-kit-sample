@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="既知の制限" href="known-issues.html" />
+    <link rel="next" title="仕様・実測データ" href="specs.html" />
     <link rel="prev" title="注入ツール リファレンス" href="api.html" /> 
 </head>
 
@@ -44,7 +44,11 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
-<li class="toctree-l1"><a class="reference internal" href="demo.html">ワークフロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">ワークフロー</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="demo.html#id2">0. まず同梱デモを動かす（2 分）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="demo.html#id3">次に：自社基板向け検出器を作る</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">注入ツール リファレンス</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#cli">CLI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#coco-id">クラス（COCO id）</a></li>
@@ -52,7 +56,12 @@
 <li class="toctree-l2"><a class="reference internal" href="api.html#python-api">Python API</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">検証記録</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">検証記録</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#v1-1">デモ検出器（v1.1、合成データのみ）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">注入ツールの正しさ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">仕様・実測データ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の制限</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンス</a></li>
 </ul>
@@ -83,7 +92,13 @@
              
   <section id="id1">
 <h1>検証記録<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<p>本パックには学習済みモデルが入っていないため、検出器のベンチマーク数字はありません。公開学術データセットで測った AP を売るのは、あなたの課題とは別の課題の数字です。私たちが計測して同梱するのは<strong>注入ツールの正しさ</strong>です（全文はパック内 <code class="docutils literal notranslate"><span class="pre">data/reports/tool_validation.md</span></code>）。</p>
+<section id="v1-1">
+<h2>デモ検出器（v1.1、合成データのみ）<a class="headerlink" href="#v1-1" title="Link to this heading"></a></h2>
+<p>同梱デモモデルは、本パックのツールが生成した合成基板だけで学習・検証しています（基板 120 枚、基板単位で分割；学習 1,898 枚／検証 380 枚）。未使用合成検証：<strong>AP 0.486、AP50 0.846</strong>。クラス別 AP50：missing_hole 0.890、spurious_copper 0.680、mouse_bite 0.520、short 0.292、open_circuit 0.282、spur 0.255。これらはパイプラインが端から端まで動くことの証明であり、実基板での量産精度ではありません。公開学術データセットで測った AP を売るのは、あなたの課題とは別の課題の数字です。全文はパック内 <code class="docutils literal notranslate"><span class="pre">data/reports/demo_validation.md</span></code>。</p>
+</section>
+<section id="id2">
+<h2>注入ツールの正しさ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>私たちが計測して同梱するのは<strong>注入ツールの正しさ</strong>です（全文はパック内 <code class="docutils literal notranslate"><span class="pre">data/reports/tool_validation.md</span></code>）。</p>
 <p>条件：クラス毎 3 枚要求、シード 42、合成基板 2 枚と実基板写真 1 枚（3034×1586、内部検証のみ）。</p>
 <table class="docutils align-default">
 <thead>
@@ -128,13 +143,14 @@
 </table>
 <p>生成サンプルは全件合格：変化画素はアノテーションボックス内（±2 px）、ボックスは画像内、同シード決定性あり。2 つのゼロこそが本検証の要点です — 合法的な配置場所がないクラスは、訓練データを捏造せず沈黙します。</p>
 </section>
+</section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="api.html" class="btn btn-neutral float-left" title="注入ツール リファレンス" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="known-issues.html" class="btn btn-neutral float-right" title="既知の制限" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="specs.html" class="btn btn-neutral float-right" title="仕様・実測データ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

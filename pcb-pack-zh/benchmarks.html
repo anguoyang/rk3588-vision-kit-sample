@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="已知限制" href="known-issues.html" />
+    <link rel="next" title="规格与实测数据" href="specs.html" />
     <link rel="prev" title="注入工具参考" href="api.html" /> 
 </head>
 
@@ -44,7 +44,11 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速开始</a></li>
-<li class="toctree-l1"><a class="reference internal" href="demo.html">工作流</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">工作流</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="demo.html#id2">0. 先跑一遍随包演示（2 分钟）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="demo.html#id3">然后：给自家板做检测器</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">注入工具参考</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#cli">CLI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#coco-id">类别（COCO id）</a></li>
@@ -52,7 +56,12 @@
 <li class="toctree-l2"><a class="reference internal" href="api.html#python-api">Python API</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">验证记录</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">验证记录</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#v1-1">演示检测器（v1.1，仅合成数据）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">注入工具的正确性</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">规格与实测数据</a></li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知限制</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
 </ul>
@@ -83,7 +92,13 @@
              
   <section id="id1">
 <h1>验证记录<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<p>本包不含训练好的模型，因此没有检测器跑分可报——谁拿公开学术数据集上测的 AP 卖给你，报的是与你无关的另一个问题。我们实测并随包交付的是<strong>注入工具本身的正确性</strong>（全文见包内 <code class="docutils literal notranslate"><span class="pre">data/reports/tool_validation.md</span></code>）。</p>
+<section id="v1-1">
+<h2>演示检测器（v1.1，仅合成数据）<a class="headerlink" href="#v1-1" title="Link to this heading"></a></h2>
+<p>随包演示模型只用本包工具生成的合成板训练与验证（120 块板、按板切分；训练 1,898 张／验证 380 张）。未见过的合成验证集：<strong>AP 0.486、AP50 0.846</strong>。逐类 AP50：missing_hole 0.890、spurious_copper 0.680、mouse_bite 0.520、short 0.292、open_circuit 0.282、spur 0.255。这些数字证明管线端到端跑得通，不是真实板上的量产精度；谁拿公开学术数据集上测的 AP 卖给你，报的是与你无关的另一个问题。全文见包内 <code class="docutils literal notranslate"><span class="pre">data/reports/demo_validation.md</span></code>。</p>
+</section>
+<section id="id2">
+<h2>注入工具的正确性<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>我们实测并随包交付的是<strong>注入工具本身的正确性</strong>（全文见包内 <code class="docutils literal notranslate"><span class="pre">data/reports/tool_validation.md</span></code>）。</p>
 <p>条件：每类请求 3 张、种子 42、两块合成板＋一张真实板照片（3034×1586，仅内部验证）。</p>
 <table class="docutils align-default">
 <thead>
@@ -128,13 +143,14 @@
 </table>
 <p>全部生成样本通过：变化像素落在标注框内（±2 px）、框不出界、同种子确定性。两个 0 正是本验证的要点——没有合法落点的类保持沉默，而不是伪造训练数据。</p>
 </section>
+</section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="api.html" class="btn btn-neutral float-left" title="注入工具参考" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="known-issues.html" class="btn btn-neutral float-right" title="已知限制" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="specs.html" class="btn btn-neutral float-right" title="规格与实测数据" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

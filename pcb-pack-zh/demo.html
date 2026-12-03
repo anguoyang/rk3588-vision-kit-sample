@@ -44,7 +44,11 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速开始</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">工作流</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">工作流</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">0. 先跑一遍随包演示（2 分钟）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">然后：给自家板做检测器</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">注入工具参考</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#cli">CLI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#coco-id">类别（COCO id）</a></li>
@@ -52,7 +56,12 @@
 <li class="toctree-l2"><a class="reference internal" href="api.html#python-api">Python API</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">验证记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">验证记录</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#v1-1">演示检测器（v1.1，仅合成数据）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id2">注入工具的正确性</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">规格与实测数据</a></li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">已知限制</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
 </ul>
@@ -83,6 +92,17 @@
              
   <section id="id1">
 <h1>工作流<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>0. 先跑一遍随包演示（2 分钟）<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>v1.1 随包带一个演示检测器，先看整条管线跑通，再动自己的板：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>example/run_pcb_demo.py
+</pre></div>
+</div>
+<p>不带参数时它会合成两块板、每类各注入一个缺陷、用演示模型（<code class="docutils literal notranslate"><span class="pre">models/pcb_demo_yolox_s.onnx</span></code>，ONNX Runtime，CPU）检测，并把标注图写到 <code class="docutils literal notranslate"><span class="pre">example/demo_out/</span></code>。把自己的图片作为参数（或 <code class="docutils literal notranslate"><span class="pre">--dir</span></code>）传入则改跑那些图。</p>
+<p><strong>演示模型只用本包工具生成的合成板训练。</strong> 在未见过的合成板上 AP50 0.846（全文见包内 <code class="docutils literal notranslate"><span class="pre">data/reports/demo_validation.md</span></code>）。这个数字证明管线跑得通，不是真实板上的量产精度宣称。量产模型按下文用自家板微调。</p>
+</section>
+<section id="id3">
+<h2>然后：给自家板做检测器<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <ol class="arabic simple">
 <li><p><strong>拍良品板</strong>：用产线同款相机与照明。顶视图，铜比基板亮。尽量 ≥ 30 块板（或区域）。</p></li>
 <li><p><strong>查掩膜</strong>：先按包内 <code class="docutils literal notranslate"><span class="pre">calibration/CALIBRATION.md</span></code> 对一块板目视检查铜掩膜。掩膜错了，后面全无意义。</p></li>
@@ -93,6 +113,7 @@
 <li><p><strong>逐类验证</strong>：合成 val 与你收集的真实缺陷照片<strong>分开</strong>报，两个数字不许并成一个结论。</p></li>
 <li><p><strong>转换</strong>：ONNX → RKNN/QNN，按配方要点：输入原始 0–255，量化标定用真实图。</p></li>
 </ol>
+</section>
 </section>
 
 

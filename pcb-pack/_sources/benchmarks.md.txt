@@ -1,8 +1,20 @@
 # Validation record
 
-This pack ships no trained model, so there are no detector benchmarks
-to quote — anyone selling you PCB defect AP numbers measured on a
-public academic dataset is quoting a different problem than yours.
+## Demo detector (v1.1, synthetic data only)
+
+The shipped demo model was trained and validated ONLY on synthetic
+boards produced by this pack's own tools (120 procedural boards,
+board-level split; train 1,898 images / val 380 images). Held-out
+synthetic val: **AP 0.486, AP50 0.846**. Per-class AP50: missing_hole
+0.890, spurious_copper 0.680, mouse_bite 0.520, short 0.292,
+open_circuit 0.282, spur 0.255. These numbers prove the pipeline runs
+end to end; they are not production accuracy for real boards, and
+anyone selling you PCB defect AP numbers measured on a public academic
+dataset is quoting a different problem than yours. Full record:
+`data/reports/demo_validation.md` in the pack.
+
+## Injector correctness
+
 What we measured and ship is the **injector's** correctness
 (full record: `data/reports/tool_validation.md` in the pack).
 

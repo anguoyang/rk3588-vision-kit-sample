@@ -44,7 +44,11 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">ワークフロー</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ワークフロー</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">0. まず同梱デモを動かす（2 分）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">次に：自社基板向け検出器を作る</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">注入ツール リファレンス</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#cli">CLI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#coco-id">クラス（COCO id）</a></li>
@@ -52,7 +56,12 @@
 <li class="toctree-l2"><a class="reference internal" href="api.html#python-api">Python API</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">検証記録</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">検証記録</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#v1-1">デモ検出器（v1.1、合成データのみ）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id2">注入ツールの正しさ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">仕様・実測データ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の制限</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンス</a></li>
 </ul>
@@ -83,6 +92,17 @@
              
   <section id="id1">
 <h1>ワークフロー<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>0. まず同梱デモを動かす（2 分）<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>v1.1 にはデモ検出器が入っています。自社基板に触る前に、パイプライン全体が動くところを見てください。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>example/run_pcb_demo.py
+</pre></div>
+</div>
+<p>引数なしでは基板 2 枚を合成し、各クラスの欠陥を 1 件ずつ注入して、デモモデル（<code class="docutils literal notranslate"><span class="pre">models/pcb_demo_yolox_s.onnx</span></code>、ONNX Runtime、CPU）で検出し、注釈付き画像を <code class="docutils literal notranslate"><span class="pre">example/demo_out/</span></code> に書きます。自分の画像を引数（または <code class="docutils literal notranslate"><span class="pre">--dir</span></code>）で渡せば、そちらで実行します。</p>
+<p><strong>デモモデルは本パックのツールが生成した合成基板だけで学習しています。</strong> 未使用の合成基板では AP50 0.846（全文はパック内 <code class="docutils literal notranslate"><span class="pre">data/reports/demo_validation.md</span></code>）。この数字はパイプラインが動くことの証明であり、実基板での量産精度の主張ではありません。量産モデルは下記の通り自社基板で微調整します。</p>
+</section>
+<section id="id3">
+<h2>次に：自社基板向け検出器を作る<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <ol class="arabic simple">
 <li><p><strong>良品基板を撮影</strong>：量産と同じカメラと照明で。真上から、銅が基材より明るく。可能なら 30 枚（領域）以上。</p></li>
 <li><p><strong>マスクを確認</strong>：1 枚について標定方法（パック内 <code class="docutils literal notranslate"><span class="pre">calibration/CALIBRATION.md</span></code>）に従って銅マスクを目視確認。マスクが間違っていれば後段は全て無意味です。</p></li>
@@ -93,6 +113,7 @@
 <li><p><strong>クラス別に検証</strong>：合成 val と、集めた実不良写真は<strong>別々に</strong>。2 つの数字を 1 つに混ぜて主張しない。</p></li>
 <li><p><strong>変換</strong>：ONNX → RKNN/QNN。レシピの要点通り、入力は生 0–255、量子化の標定には実画像を使う。</p></li>
 </ol>
+</section>
 </section>
 
 
