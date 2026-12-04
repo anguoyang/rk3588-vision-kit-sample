@@ -1,0 +1,27 @@
+# Quickstart
+
+1. Run the workflow self-test (no board, no video needed):
+
+```bash
+cd example && python3 test_vehicle_workflow.py   # expect PASS
+```
+
+2. Run the shipped detector over your images (CPU ONNX):
+
+```bash
+cd example && python3 run_detector.py --dir ./frames > detections.jsonl
+```
+
+Preprocessing contract: raw 0-255 pixels, letterbox 640, pad 114,
+BGR. Do not divide by 255. The ONNX is the raw head — the runner
+decodes (sigmoid + grid) in numpy. The RKNN builds use the same
+raw head and the same runner-side decode.
+
+3. Run the counting demo on a video:
+
+```bash
+cd example && python3 run_vehicle_demo.py --video in.mp4 --out counted.mp4
+```
+
+Counting lines, classes and thresholds live in the demo's config
+section — edit them there, no code changes needed.

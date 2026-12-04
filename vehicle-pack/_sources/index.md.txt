@@ -1,0 +1,36 @@
+# Vehicle Counting Detection Pack
+
+**The problem.** A vehicle detector demo draws boxes. A traffic
+product must decide: is that the same car as last frame, which
+direction did it cross the line, and what count does the rest of
+the system consume? This pack is that chain — detector, tracker,
+directional line counter — with a detector we trained and
+measured ourselves on licence-clean data.
+
+**What you get.**
+
+| Layer | Contents |
+|---|---|
+| Trained detector | YOLOX-s fine-tune (car / bus / truck / van / motorcycle): ONNX (raw head), RK3588 FP/INT8 RKNN, Qualcomm QNN W8A16 — detection-level verified, not just latency |
+| Workflow | IoU tracker + directional line counter, JSONL count events, passing self-test |
+| Measurement record | Validation AP per class (trainer + independent E2E re-check), RKNN parity record, QCS6490 profile — in `data/reports/` |
+
+**Who it is for.** Teams building traffic counting, gate flow or
+parking-movement products on RK3588 or QCS6490.
+
+**Honest limits.** Daylight footage, Indian traffic mix (see
+benchmarks). An engineering base, not a certified traffic
+product; validate counts on your own cameras.
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+demo
+api
+benchmarks
+specs
+known-issues
+licensing
+```

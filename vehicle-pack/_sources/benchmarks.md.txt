@@ -1,0 +1,34 @@
+# Benchmarks
+
+Every number is from `data/reports/` in the pack.
+
+## Accuracy (our hold-out — read the split note)
+
+BMD-45 (CC BY 4.0), 20,000-image subset; validation is a folder
+hold-out (`images_003`, 5,000 images), NOT the dataset's official
+split. Trainer AP 0.723 / AP50 0.868; the shipped ONNX re-scores
+**AP 0.721 / AP50 0.866** in an independent end-to-end run.
+
+| class | AP | AP50 (E2E) |
+|---|---|---|
+| car | 0.811 | 0.922 |
+| bus | 0.733 | 0.897 |
+| van | 0.698 | 0.857 |
+| motorcycle | 0.694 | 0.821 |
+| truck | 0.678 | 0.834 |
+
+## Latency
+
+| target | result |
+|---|---|
+| QCS6490 (RB3 Gen 2, QNN W8A16) | **16.9 ms median**, 289/289 layers on NPU; device-side detections match the ONNX reference on the checked frame |
+| RK3588 | FP p50 76.3 ms / INT8 p50 29.3 ms (board load ≈ 4.8); FP detections identical to ONNX reference, INT8 boundary noise only — `data/reports/rk3588_bench.md` |
+
+## The INT8 note
+
+RKNN builds ship from the RAW head only. A decoded-head INT8
+build was tested and rejected: its probability columns quantize
+to zero (zero detections at tensor cosine 0.9996). Detection-
+level verification — same-image counts and class mix vs the ONNX
+reference — is the acceptance gate for every INT8 artefact in
+this pack; cosine alone is not accepted as evidence.

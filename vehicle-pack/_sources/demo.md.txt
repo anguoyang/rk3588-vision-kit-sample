@@ -1,0 +1,17 @@
+# Demo walkthrough
+
+`run_vehicle_demo.py` chains the three layers:
+
+1. **Detect** — the shipped detector (ONNX on CPU, or the RKNN
+   builds on RK3588) emits per-frame boxes for the 5 classes.
+2. **Track** — an IoU tracker assigns stable IDs across frames
+   (the detector itself emits no IDs).
+3. **Count** — a virtual line counts crossings per class and per
+   direction (`forward` / `backward`), writing JSONL events and
+   drawing the annotated output video.
+
+What to check on your own footage: two-wheelers at long range
+(smallest class in training), vehicles that stop ON the line
+(the tracker holds them; they count once, when they leave), and
+occlusion at gates. All three behaviours are configuration and
+validation matters, not model changes.

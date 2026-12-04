@@ -1,0 +1,24 @@
+# API — 統合する部品
+
+## 検出ランナー（`example/run_detector.py`）
+
+入力：フレームのディレクトリ。出力：フレームごとに JSON 1 件を
+標準出力へ——`{frame, detections: [{class, box, score}]}`、
+ボックスは元画像の画素座標です。既定は ONNX（CPU）。RK3588 では
+`.rknn` ファイルを指定すれば同じデコードがボード出力に対して
+動きます。
+
+## カウントワークフロー（`example/detection_workflow.py`）
+
+- `IoUTracker(iou_thresh=0.3, max_age=10)` — `update(detections)`
+  が安定した `track_id` 付きの検出を返します。
+- `LineCounter(a, b)` — 両端点でカウントラインを登録。
+  `update(tracked)` が横断イベント `{track_id, class, direction,
+  frame}` を返します。
+- 方向はラインの向きで定義します：a→b の左側から右側への
+  横断が `forward` です。
+
+## イベント契約
+
+カウントイベントは追記専用 JSONL です。後段システムがファイルを
+消費します。本パックは外部送信もサーバも要求しません。

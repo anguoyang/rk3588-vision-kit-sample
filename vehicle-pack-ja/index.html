@@ -1,0 +1,153 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Vehicle counting pack: a trained 5-class vehicle detector for RK3588 and QCS6490 with tracking and directional line counting, measured end to end." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>車両カウント検出パック &mdash; 車両カウント検出パック</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2709fde1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="クイックスタート" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            車両カウント検出パック
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">デモ解説</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API — 統合する部品</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#example-run-detector-py">検出ランナー（<code class="docutils literal notranslate"><span class="pre">example/run_detector.py</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#example-detection-workflow-py">カウントワークフロー（<code class="docutils literal notranslate"><span class="pre">example/detection_workflow.py</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#id1">イベント契約</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマーク</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id2">精度（自社ホールドアウト——分割の注記を読むこと）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id3">遅延</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#int8">INT8 の注記</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">仕様</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンス</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">車両カウント検出パック</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">車両カウント検出パック</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>車両カウント検出パック<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p><strong>課題。</strong> 車両検出デモは枠を描くだけです。交通製品に必要なのは、
+それが前フレームと同じ車か、ラインをどちら向きに越えたか、
+そして後段が消費するカウント値です。本パックはその連鎖——
+検出器、トラッカー、方向別ラインカウンタ——を、ライセンスの
+クリーンなデータで自ら学習・測定した検出器とともに提供します。</p>
+<p><strong>内容。</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>層</p></th>
+<th class="head"><p>中身</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>学習済み検出器</p></td>
+<td><p>YOLOX-s ファインチューン（car / bus / truck / van / motorcycle）：ONNX（raw ヘッド）、RK3588 FP/INT8 RKNN、Qualcomm QNN W8A16——遅延だけでなく検出レベルで検証済み</p></td>
+</tr>
+<tr class="row-odd"><td><p>ワークフロー</p></td>
+<td><p>IoU トラッカー＋方向別ラインカウンタ、JSONL カウントイベント、合格済みセルフテスト</p></td>
+</tr>
+<tr class="row-even"><td><p>測定記録</p></td>
+<td><p>クラス別検証 AP（学習側＋独立 E2E 再測定）、RKNN パリティ記録、QCS6490 プロファイル——<code class="docutils literal notranslate"><span class="pre">data/reports/</span></code> 内</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>対象。</strong> RK3588 / QCS6490 で交通カウント、ゲート流量、
+駐車動線の製品を作るチーム。</p>
+<p><strong>正直な限界。</strong> 昼間の映像、インドの交通構成です（benchmarks
+参照）。工学ベースであり、認証済み交通製品ではありません。
+自社カメラでカウントを検証してから依存してください。</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="クイックスタート" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+# API — the pieces you integrate
+
+## Detector runner (`example/run_detector.py`)
+
+Input: a directory of frames. Output: one JSON object per frame
+on stdout — `{frame, detections: [{class, box, score}]}` with
+boxes in original-image pixels. Backends: ONNX (CPU) by default;
+point it at a `.rknn` file on RK3588 and the same decode runs
+against the board output.
+
+## Counting workflow (`example/detection_workflow.py`)
+
+- `IoUTracker(iou_thresh=0.3, max_age=10)` — `update(detections)`
+  returns tracked detections with stable `track_id`s.
+- `LineCounter(a, b)` — register a counting line by its two
+  endpoints; `update(tracked)` returns crossing events
+  `{track_id, class, direction, frame}`.
+- Direction is defined by the line's orientation: crossing from
+  the left side of a→b to the right side is `forward`.
+
+## Event contract
+
+Count events are append-only JSONL. Downstream systems consume
+the file; nothing in the pack phones home or requires a server.

@@ -1,0 +1,7 @@
+# 许可
+
+- 包条款（许可范围、红线、支持）：包根目录 `TERMS.md`。
+- 模型与数据出处：包根目录 `LICENSES.md`——YOLOX
+  （Apache-2.0）在 BMD-45（CC BY 4.0，IISc AIM，仅从
+  官方 Hugging Face 仓库获取）上微调。
+- 不出货任何 AGPL 制品。不出货数据集图片。

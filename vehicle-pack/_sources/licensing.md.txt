@@ -1,0 +1,8 @@
+# Licensing
+
+- Pack terms (licence scope, red lines, support): `TERMS.md`
+  in the pack root.
+- Model and data provenance: `LICENSES.md` in the pack root —
+  YOLOX (Apache-2.0) fine-tuned on BMD-45 (CC BY 4.0, IISc AIM,
+  from the official Hugging Face repository only).
+- No AGPL artefacts are shipped. No dataset images are shipped.

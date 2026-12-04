@@ -1,0 +1,22 @@
+# API——你要集成的部件
+
+## 检测运行器（`example/run_detector.py`）
+
+输入：帧目录。输出：每帧一个 JSON 对象到标准输出——
+`{frame, detections: [{class, box, score}]}`，框为原图像素坐标。
+默认后端是 ONNX（CPU）；在 RK3588 上指向 `.rknn` 文件，
+同样的解码会作用在板端输出上。
+
+## 计数工作流（`example/detection_workflow.py`）
+
+- `IoUTracker(iou_thresh=0.3, max_age=10)`——`update(detections)`
+  返回带稳定 `track_id` 的检测。
+- `LineCounter(a, b)`——用两个端点登记计数线；
+  `update(tracked)` 返回越线事件
+  `{track_id, class, direction, frame}`。
+- 方向由线的朝向定义：从 a→b 的左侧穿到右侧为 `forward`。
+
+## 事件约定
+
+计数事件是只追加的 JSONL。后段系统消费文件；本包不回连
+任何服务器，也不需要服务器。

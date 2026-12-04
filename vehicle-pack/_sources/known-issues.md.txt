@@ -1,0 +1,16 @@
+# Known issues
+
+- **Daylight only.** Source footage was recorded 06:00–18:00.
+  Night and IR performance is unmeasured and unclaimed.
+- **Regional domain gap.** Training traffic is Indian
+  (two-wheeler heavy). Expect different per-class behaviour
+  elsewhere; fine-tune with the shipped recipe.
+- **Validation split.** Our hold-out is a folder split of
+  BMD-45, not the official validation set; figures are labelled
+  as such everywhere they appear.
+- **RK3588 latency measured on a shared board.** p50 figures
+  were taken at board load ≈ 4.8; expect better on an idle
+  board. See `data/reports/rk3588_bench.md`.
+- **Stopped-on-line vehicles** count when they leave the line,
+  not when they arrive. This is deliberate (avoids double
+  counts) and is configurable in the workflow.

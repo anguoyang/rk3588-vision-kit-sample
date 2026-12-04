@@ -1,0 +1,34 @@
+# 车辆计数检测包
+
+**问题所在。** 车辆检测 demo 只会画框。交通产品必须回答：
+这是不是上一帧那辆车、它往哪个方向越线、后段系统消费的
+计数是多少。本包就是这条链——检测器、跟踪器、方向线计数器
+——配上我们用许可干净的数据亲自训练并实测的检测器。
+
+**内容。**
+
+| 层 | 内容 |
+|---|---|
+| 训练好的检测器 | YOLOX-s 微调（car / bus / truck / van / motorcycle）：ONNX（raw 头）、RK3588 FP/INT8 RKNN、Qualcomm QNN W8A16——不只测延迟，检测级验过 |
+| 工作流 | IoU 跟踪器＋方向线计数器，JSONL 计数事件，自测通过 |
+| 测量记录 | 逐类验证 AP（训练侧＋独立 E2E 复测）、RKNN 一致性记录、QCS6490 profile——在 `data/reports/` |
+
+**适合谁。** 在 RK3588 或 QCS6490 上做交通计数、闸口流量或
+停车动线产品的团队。
+
+**诚实的边界。** 白天素材、印度交通构成（见 benchmarks）。
+这是工程底座，不是认证过的交通产品；依赖计数前先在自家
+相机上验证。
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+demo
+api
+benchmarks
+specs
+known-issues
+licensing
+```

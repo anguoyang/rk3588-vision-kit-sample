@@ -1,0 +1,136 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>已知限制 &mdash; 车辆计数检测包</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2709fde1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="许可" href="licensing.html" />
+    <link rel="prev" title="规格" href="specs.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            车辆计数检测包
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demo.html">Demo 说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API——你要集成的部件</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#example-run-detector-py">检测运行器（<code class="docutils literal notranslate"><span class="pre">example/run_detector.py</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#example-detection-workflow-py">计数工作流（<code class="docutils literal notranslate"><span class="pre">example/detection_workflow.py</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#id1">事件约定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">基准</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id2">精度（我们的留出集——先读分割说明）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id3">延迟</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#int8">INT8 说明</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">规格</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">已知限制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">许可</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">车辆计数检测包</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">已知限制</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/known-issues.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>已知限制<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p><strong>仅白天。</strong> 源素材录制于 06:00–18:00。夜间与红外
+性能未测、不宣称。</p></li>
+<li><p><strong>区域域差。</strong> 训练交通是印度构成（二轮车占比高）。
+其他地区逐类表现会不同；用包内配方微调。</p></li>
+<li><p><strong>验证集分割。</strong> 留出集是 BMD-45 的文件夹分割，不是
+官方验证集；数字出现处均已标注。</p></li>
+<li><p><strong>RK3588 延迟为共享板实测。</strong> p50 在板负载 ≈ 4.8 时
+取得；空闲板上应更好。见 <code class="docutils literal notranslate"><span class="pre">data/reports/rk3588_bench.md</span></code>。</p></li>
+<li><p><strong>停在线上的车</strong>在离开时计数、不在到达时计数。
+这是有意设计（避免重复计数），工作流里可配置。</p></li>
+</ul>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="specs.html" class="btn btn-neutral float-left" title="规格" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="licensing.html" class="btn btn-neutral float-right" title="许可" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

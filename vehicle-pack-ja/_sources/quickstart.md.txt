@@ -1,0 +1,27 @@
+# クイックスタート
+
+1. ワークフローのセルフテスト（ボードも動画も不要）：
+
+```bash
+cd example && python3 test_vehicle_workflow.py   # PASS を期待
+```
+
+2. 出荷検出器で自社画像を実行（CPU ONNX）：
+
+```bash
+cd example && python3 run_detector.py --dir ./frames > detections.jsonl
+```
+
+前処理契約：生の 0–255 画素、letterbox 640、pad 114、BGR。
+255 で割らないこと。ONNX は raw ヘッドで、ランナーが numpy で
+デコード（sigmoid＋グリッド）します。RKNN 版も同じ raw ヘッドと
+同じランナー側デコードを使います。
+
+3. 動画でカウントデモ：
+
+```bash
+cd example && python3 run_vehicle_demo.py --video in.mp4 --out counted.mp4
+```
+
+カウントライン、クラス、しきい値はデモの設定節にあります。
+コード変更なしで編集できます。

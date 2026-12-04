@@ -1,0 +1,25 @@
+# 快速开始
+
+1. 跑工作流自测（不需要板子，也不需要视频）：
+
+```bash
+cd example && python3 test_vehicle_workflow.py   # 期望 PASS
+```
+
+2. 用出货检测器跑你的图片（CPU ONNX）：
+
+```bash
+cd example && python3 run_detector.py --dir ./frames > detections.jsonl
+```
+
+预处理约定：原始 0–255 像素、letterbox 640、pad 114、BGR。
+不要除以 255。ONNX 是 raw 头——运行器在 numpy 里做解码
+（sigmoid＋网格）。RKNN 版用同一个 raw 头、同样的运行器侧解码。
+
+3. 在视频上跑计数 demo：
+
+```bash
+cd example && python3 run_vehicle_demo.py --video in.mp4 --out counted.mp4
+```
+
+计数线、类别与阈值在 demo 的配置段里，改配置不用改代码。

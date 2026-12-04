@@ -1,0 +1,25 @@
+# Specifications
+
+Structured data for this pack. Every number comes from the
+pack's own measurement reports (`data/reports/`); fields without
+a measurement say so instead of estimating.
+
+| Field | Value |
+|---|---|
+| Supported hardware | Rockchip RK3588 (measured), Qualcomm QCS6490 / RB3 Gen 2 (measured), PC (training and conversion) |
+| Measured latency — QCS6490 | QNN W8A16: 16.9 ms median inference; 289/289 layers on the NPU |
+| Measured latency — RK3588 | FP p50 76.3 ms / INT8 p50 29.3 ms (board load ≈ 4.8); FP detections identical to the ONNX reference on the bench frame, INT8 boundary noise only |
+| Memory usage | Not measured |
+| Model | YOLOX-s fine-tuned on BMD-45 (CC BY 4.0), 15,000 training images; hold-out AP 0.723 (car 0.811 / bus 0.733 / van 0.698 / motorcycle 0.694 / truck 0.678) |
+| Classes | car, bus, truck, van, motorcycle |
+| Input contract | raw 0–255 pixels, letterbox 640×640, pad 114, BGR |
+| Counting | IoU tracker + directional line counter; JSONL events |
+
+**Engineering cost vs. the raw open-source route.** Starting
+from the public YOLOX repo and a dataset download, the work this
+pack already carries is: licence review of five candidate
+datasets (four rejected), subset assembly and class mapping,
+training, an independent E2E re-evaluation of the shipped
+artefact, two board conversions with detection-level parity
+checks (including one rejected INT8 build and the raw-head
+rebuild), and the counting workflow with its self-test.
