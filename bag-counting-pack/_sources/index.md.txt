@@ -10,6 +10,10 @@
 > - Zero external dataset files or real-scene images/videos are bundled.
 > - Production deployment requires fine-tuning and re-evaluating on your own site footage per [Buyer Fine-Tuning & Adaptation](adaptation.md).
 
+## Get the Pack
+
+**Buy on Gumroad ($59):** https://edgemodellab.gumroad.com/l/pofdbw
+
 ## Package Highlights
 
 | Component | Contents |
