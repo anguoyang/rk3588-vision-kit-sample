@@ -1,0 +1,51 @@
+# Buyer Fine-Tuning & Adaptation Recipe
+
+The bundled weights (`models/bag_yolox_s.*`) are **DEMO weights trained solely on procedural synthetic data**. Before production deployment, replace them using your own site footage:
+
+## Step 1: Collect & Annotate Site Data (COCO Format)
+
+1. Record representative frames covering your conveyor/dock/pallet lighting, camera angle, and bag textures/colors.
+2. Label `bag` instances in standard COCO JSON (`instances_train2017.json`, `instances_val2017.json`).
+3. Optionally pre-seed or augment early experiments with procedural synthetic data using `tools/synth_bags.py`:
+   ```bash
+   PYTHONPATH=. python3 tools/synth_bags.py --out-dir /tmp/bag_synth_coco --train-count 200 --val-count 40 --scene mixed
+   ```
+
+## Step 2: Fine-Tune YOLOX-s & Export Raw-Head ONNX
+
+1. Use `tools/yolox_bag_demo_exp.py` as your experiment template (`num_classes = 1`, `depth = 0.33`, `width = 0.50`, `input_size = (640, 640)`).
+2. Set `BAG_DATA_DIR` and `BAG_OUT_DIR`, train with YOLOX, and export ONNX with `decode_in_inference = False` (raw head `[1, 8400, 6]` where `obj` and `cls` already apply in-graph sigmoid).
+
+## Step 3: Convert to RKNN / QNN & Verify Detection-Level Parity
+
+- **RK3588 RKNN**:
+  - Preprocessing in `rknn.config`: `mean_values=[[0, 0, 0]]`, `std_values=[[1, 1, 1]]` (raw BGR `0–255` uint8).
+  - For INT8 quantization, provide 100 representative `640x640` BGR `0–255` letterbox frames.
+  - Run 10-frame parity against ONNX before deployment to confirm INT8 has not collapsed.
+- **Qualcomm QNN (RB3 Gen 2 / QCS6490)**:
+  - Quantize and compile (`w8a16`) the raw-head ONNX, verify layer offload and output cosine/detection parity against ONNX.
+
+## Step 4: Replace Weights & Calibrate Lines / Stack ROIs
+
+1. Copy your trained `.onnx` / `.rknn` into `models/` and update `detector.model` in `config/preset_*.json`.
+2. Measure line endpoints or polygon ROI vertices on a reference camera frame and validate with `tools/bag_calibrate.py`:
+   ```bash
+   PYTHONPATH=. python3 tools/bag_calibrate.py <ref_frame.jpg> --config config/preset_pallet_stack.json --out preview.jpg
+   ```
+   - Supports arbitrary `N >= 3` vertex polygons and large-area ROIs (e.g., 6-vertex pallet ROI >50% frame area).
+   - Directed line forward normal matches `LineCounter._signed_dist` sign convention.
+   - **2D Visibility Note**: `StackZoneCounter` counts visible surface bags only; occluded inner layers of a stack are not estimated.
+
+## Step 5: Re-Evaluate at the Event / Count Level
+
+Never rely on detection AP alone. `bagcount.eval_bag_count` raises `ValueError` on AP-only input and computes crossing P/R/F1, direction confusion rate/matrix, total count MAE/MAPE/signed bias, and stack ROI hit rates + step convergence latency:
+
+```bash
+PYTHONPATH=. python3 -m bagcount.eval_bag_count \
+  --gt gt_eval.json \
+  --pred pred_eval.json \
+  --window 3.0 \
+  --fps 10.0 \
+  --out-json eval_report.json \
+  --out-md eval_report.md
+```

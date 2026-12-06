@@ -1,0 +1,211 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>購入者向けファインチューニングと現場適合レシピ &mdash; 倉庫袋装カウントパック v1.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=6bbe880f"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="API・契約仕様と raw-head デコード解説" href="api.html" />
+    <link rel="prev" title="クイックスタート" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            倉庫袋装カウントパック
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">1. 依存ライブラリの導入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">2. 整合性チェックと単体テスト（21/21）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id4">3. 校正プリセットの事前確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#onnx">4. 合成デモのエンドツーエンド実行（ONNX -&gt; 計数 -&gt; 正解照合）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="quickstart.html#id5">コンベア通過デモ（90 フレーム）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quickstart.html#roi">パレット積載デモ（80 フレーム・6 頂点 ROI）</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">購入者向けファインチューニングと現場適合レシピ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#coco">ステップ 1：現場素材の収集と COCO 形式アノテーション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#yolox-s-raw-head-onnx">ステップ 2：YOLOX-s の再学習と raw-head ONNX 書き出し</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">ステップ 3：エッジ変換とフレーム単位の整合確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#roi">ステップ 4：重み差し替えとライン／ROI 校正</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ap">ステップ 5：イベント単位での再評価（AP 単体評価の禁止）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API・契約仕様と raw-head デコード解説</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#bagcount">コアモジュール（<code class="docutils literal notranslate"><span class="pre">bagcount/</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#yolox-raw-head-nmsboxes">YOLOX raw-head デコードと <code class="docutils literal notranslate"><span class="pre">NMSBoxes</span></code> 座標規約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#jsonl">出力 JSONL 契約</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマークと照合結果（合成基準のみ）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id2">1. 合成デモおよび評価指標</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id3">2. デュアルボード実測レイテンシおよび一致照合（基準分離）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">技術仕様</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="specs.html#id2">対象環境とランタイム</a></li>
+<li class="toctree-l2"><a class="reference internal" href="specs.html#models">同梱デモモデル一覧（<code class="docutils literal notranslate"><span class="pre">models/</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="specs.html#config">出荷時プリセット（<code class="docutils literal notranslate"><span class="pre">config/</span></code>）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の制約と注意事項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンスと素材来歴</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">倉庫袋装カウントパック</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">購入者向けファインチューニングと現場適合レシピ</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/adaptation.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>購入者向けファインチューニングと現場適合レシピ<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>同梱モデル（<code class="docutils literal notranslate"><span class="pre">models/bag_yolox_s.*</span></code>）は <strong>合成素材のみで学習したデモ重み</strong> です。実現場への導入時は以下の手順で自社モデルへ差し替えてください。</p>
+<section id="coco">
+<h2>ステップ 1：現場素材の収集と COCO 形式アノテーション<a class="headerlink" href="#coco" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>実稼働コンベア／ドック／パレットのカメラ画角・照明・袋素材を網羅するフレームを収集します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bag</span></code> クラスを標準 COCO JSON 形式（<code class="docutils literal notranslate"><span class="pre">instances_train2017.json</span></code>、<code class="docutils literal notranslate"><span class="pre">instances_val2017.json</span></code>）でアノテーションします。</p></li>
+<li><p>初期試作の補助として <code class="docutils literal notranslate"><span class="pre">tools/synth_bags.py</span></code> による手続き合成を活用することも可能です：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>tools/synth_bags.py<span class="w"> </span>--out-dir<span class="w"> </span>/tmp/bag_synth_coco<span class="w"> </span>--train-count<span class="w"> </span><span class="m">200</span><span class="w"> </span>--val-count<span class="w"> </span><span class="m">40</span><span class="w"> </span>--scene<span class="w"> </span>mixed
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="yolox-s-raw-head-onnx">
+<h2>ステップ 2：YOLOX-s の再学習と raw-head ONNX 書き出し<a class="headerlink" href="#yolox-s-raw-head-onnx" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tools/yolox_bag_demo_exp.py</span></code> をベースに学習設定を準備します（<code class="docutils literal notranslate"><span class="pre">num_classes</span> <span class="pre">=</span> <span class="pre">1</span></code>、<code class="docutils literal notranslate"><span class="pre">depth</span> <span class="pre">=</span> <span class="pre">0.33</span></code>、<code class="docutils literal notranslate"><span class="pre">width</span> <span class="pre">=</span> <span class="pre">0.50</span></code>、<code class="docutils literal notranslate"><span class="pre">input_size</span> <span class="pre">=</span> <span class="pre">(640,</span> <span class="pre">640)</span></code>）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BAG_DATA_DIR</span></code> と <code class="docutils literal notranslate"><span class="pre">BAG_OUT_DIR</span></code> を指定して学習し、<code class="docutils literal notranslate"><span class="pre">decode_in_inference</span> <span class="pre">=</span> <span class="pre">False</span></code>（<code class="docutils literal notranslate"><span class="pre">obj</span></code> と <code class="docutils literal notranslate"><span class="pre">cls</span></code> にグラフ内 sigmoid を含む raw-head <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">8400,</span> <span class="pre">6]</span></code>）で ONNX を出力します。</p></li>
+</ol>
+</section>
+<section id="id2">
+<h2>ステップ 3：エッジ変換とフレーム単位の整合確認<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>RK3588 RKNN</strong>：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">rknn.config</span></code> は <code class="docutils literal notranslate"><span class="pre">mean_values=[[0,</span> <span class="pre">0,</span> <span class="pre">0]]</span></code>、<code class="docutils literal notranslate"><span class="pre">std_values=[[1,</span> <span class="pre">1,</span> <span class="pre">1]]</span></code>（BGR <code class="docutils literal notranslate"><span class="pre">0–255</span></code> 生 uint8 入力）を指定します。</p></li>
+<li><p>INT8 量子化では代表的な <code class="docutils literal notranslate"><span class="pre">640x640</span></code> BGR <code class="docutils literal notranslate"><span class="pre">0–255</span></code> レターボックス画像 100 枚をキャリブレーションに用い、ONNX とのフレーム別一致率を確認してください。</p></li>
+</ul>
+</li>
+<li><p><strong>Qualcomm QNN（RB3 Gen 2 / QCS6490）</strong>：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">w8a16</span></code> で量子化・コンパイルし、NPU オフロード率と ONNX に対するコサイン類似度・出力一致を確認します。</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="roi">
+<h2>ステップ 4：重み差し替えとライン／ROI 校正<a class="headerlink" href="#roi" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>学習済み <code class="docutils literal notranslate"><span class="pre">.onnx</span></code>／<code class="docutils literal notranslate"><span class="pre">.rknn</span></code> を <code class="docutils literal notranslate"><span class="pre">models/</span></code> へ配置し、対象プリセット JSON（<code class="docutils literal notranslate"><span class="pre">config/preset_*.json</span></code>）の <code class="docutils literal notranslate"><span class="pre">detector.model</span></code> を更新します。</p></li>
+<li><p>現場カメラの基準画像上でライン座標やポリゴン ROI 頂点を計測し、<code class="docutils literal notranslate"><span class="pre">tools/bag_calibrate.py</span></code> で事前チェックを行います：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>tools/bag_calibrate.py<span class="w"> </span>&lt;ref_frame.jpg&gt;<span class="w"> </span>--config<span class="w"> </span>config/preset_pallet_stack.json<span class="w"> </span>--out<span class="w"> </span>preview.jpg
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>任意の <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">&gt;=</span> <span class="pre">3</span></code> 頂点ポリゴンおよび大面積 ROI（例：画角 50% 超の 6 頂点パレット ROI）に対応しています。</p></li>
+<li><p>有向ラインの順方向法線は <code class="docutils literal notranslate"><span class="pre">LineCounter._signed_dist</span></code> の符号規約と一致します。</p></li>
+<li><p><strong>2D 可視範囲の制約</strong>：<code class="docutils literal notranslate"><span class="pre">StackZoneCounter</span></code> はカメラから見える表面の袋のみを計数し、奥に隠れた内層は推定しません。</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="ap">
+<h2>ステップ 5：イベント単位での再評価（AP 単体評価の禁止）<a class="headerlink" href="#ap" title="Link to this heading"></a></h2>
+<p>物体認識の AP だけでは通過方向誤りやカウント誤差を把握できません。<code class="docutils literal notranslate"><span class="pre">bagcount.eval_bag_count</span></code> は AP のみの入力を <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> で拒否し、時間窓 P/R/F1、方向混同率・混同行列、総カウント MAE/MAPE/偏り、ROI 的中率・収束遅延を算出します：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>bagcount.eval_bag_count<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--gt<span class="w"> </span>gt_eval.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--pred<span class="w"> </span>pred_eval.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--window<span class="w"> </span><span class="m">3</span>.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--fps<span class="w"> </span><span class="m">10</span>.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out-json<span class="w"> </span>eval_report.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out-md<span class="w"> </span>eval_report.md
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-left" title="クイックスタート" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="api.html" class="btn btn-neutral float-right" title="API・契約仕様と raw-head デコード解説" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

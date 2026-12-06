@@ -1,0 +1,67 @@
+# Quickstart
+
+All commands below run from the unpacked pack root (`bag-counting-pack-v1.0/`).
+
+## 1. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+Required runtime libraries: `numpy`, `opencv-python` (`cv2`), `onnxruntime`.
+Optional: `rknnlite` (on RK3588 Linux `aarch64`), `yolox` + `torch` (for buyer fine-tuning).
+
+## 2. Verify Integrity & Run Unit Tests (21/21)
+
+```bash
+sha256sum -c MANIFEST.sha256
+PYTHONPATH=. python3 -m unittest discover -s tests -v
+```
+
+The test suite runs 20 Round-A unit tests (calibration, event evaluation, raw-head decoding & `xywh` `NMSBoxesBatched`, synthetic COCO generator, zone/line workflow) plus 1 Round-B synthetic demo sequence test (`21/21 PASS`).
+
+## 3. Validate Calibration Presets
+
+```bash
+PYTHONPATH=. python3 tools/bag_calibrate.py \
+  demo/conveyor_line_demo/frames/frame_0000.jpg \
+  --config demo/conveyor_line_demo/preset.json \
+  --check-only
+
+PYTHONPATH=. python3 tools/bag_calibrate.py \
+  demo/pallet_stack_demo/frames/frame_0000.jpg \
+  --config demo/pallet_stack_demo/preset.json \
+  --check-only
+```
+
+## 4. Run End-to-End Synthetic DEMO (ONNX -> Workflow -> Ground Truth)
+
+### Conveyor Line Demo (90 frames)
+
+```bash
+PYTHONPATH=. python3 example/run_detector.py \
+  --dir demo/conveyor_line_demo/frames \
+  --model models/bag_yolox_s.onnx \
+  --min-box-px 20.0 > /tmp/conveyor_dets.jsonl
+
+PYTHONPATH=. python3 example/run_bag_demo.py \
+  /tmp/conveyor_dets.jsonl \
+  --config demo/conveyor_line_demo/preset.json
+```
+
+Expected summary: `5` forward (`loaded`), `1` backward (`unloaded`), net `4` across `90` frames (`F1 = 1.0` vs `demo/conveyor_line_demo/gt_eval.json`, synthetic caliber only).
+
+### Pallet Stack Demo (80 frames, 6-vertex ROI)
+
+```bash
+PYTHONPATH=. python3 example/run_detector.py \
+  --dir demo/pallet_stack_demo/frames \
+  --model models/bag_yolox_s.onnx \
+  --min-box-px 20.0 > /tmp/pallet_dets.jsonl
+
+PYTHONPATH=. python3 example/run_bag_demo.py \
+  /tmp/pallet_dets.jsonl \
+  --config demo/pallet_stack_demo/preset.json
+```
+
+Expected summary: plateau transitions `3 -> 5 -> 6 -> 4` (`num_changes = 4`, `stable_count = 4`, `3/3` step transitions converged).

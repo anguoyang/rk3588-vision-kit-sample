@@ -1,0 +1,10 @@
+# ライセンスと素材来歴
+
+- **商用利用条件**：`TERMS.md` に準拠します（半製品エンジニアリング資材、現状有姿 AS-IS 提供、賠償責任上限は支払済み対価額、Standard プランは最終顧客プロジェクト 1 件まで、本番利用前の 14 日間返金対応、有償サポート契約期間中のバージョンアップグレード無償提供）。
+- **合成デモ素材の来歴**：全 170 枚のデモフレーム（`demo/conveyor_line_demo/frames/` および `demo/pallet_stack_demo/frames/`）は、`tools/synth_demo_seq.py` と `tools/synth_bags.py` によって 100% 手続き的に生成されたものです。外部画像集や実現場撮影素材は一切含まれていません。
+- **サードパーティ製依存ライブラリ（非同梱）**：
+  - `numpy`（BSD-3-Clause）
+  - `opencv-python`（`cv2`、Apache-2.0）
+  - `onnxruntime`（MIT）
+  - `rknnlite`（任意：RK3588 NPU 実行環境）
+  - `yolox`（任意：購入者側での再学習用、Apache-2.0）

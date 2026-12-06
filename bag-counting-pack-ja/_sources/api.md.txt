@@ -1,0 +1,30 @@
+# API・契約仕様と raw-head デコード解説
+
+## コアモジュール（`bagcount/`）
+
+- `bagcount/detection_workflow.py`：基本 `IoUTracker`、`LineCounter`、`ZoneMonitor`、`CountingWorkflow`、`centroid`、`_in_polygon`（改変なしのまま継承利用）。
+- `bagcount/workflow.py`：
+  - `BagTracker(IoUTracker)`：高速コンベア向けに線形速度予測＋重心距離フォールバック（`enable_velocity_fallback`、`max_centroid_dist`）を追加。
+  - `BoundedLineCounter(LineCounter)`：有限線分射影範囲制限（`finite_segment`、`segment_margin`）、方向ラベル別名（`loaded`/`unloaded`、`in`/`out`）、`net_count()` を追加。
+  - `BagCountingWorkflow(CountingWorkflow)`：`BagCountingWorkflow.from_config(cfg)` でプリセット JSON を読み込み、`crossing` および `stack_count_change` イベントを出力。
+- `bagcount/zone_counter.py`：`StackZoneCounter`。スライディング中央値フィルタ（`window_size`）、連続フレーム確定（`sustain_frames`）、`centroid`/`bottom_center` アンカー、期待数・不足数出力を実装。
+- `bagcount/eval_bag_count.py`：`match_crossing_events`、`compute_total_count_metrics`、`evaluate_stack_zones`、`evaluate_bag_counting`、`render_markdown`。AP 単体入力は `ValueError` により拒否。
+
+## YOLOX raw-head デコードと `NMSBoxes` 座標規約
+
+`example/run_detector.py`（`letterbox`、`build_grids`、`decode_yolox_raw`、`OnnxYoloxDetector`、`RknnYoloxDetector`）が以下の厳密契約を実装しています。
+
+1. **左上揃えレターボックス（BGR `0–255`、`/255` 禁止）**：
+   - `r = min(640 / h, 640 / w)` でリサイズし、BGR `114` で埋めた `640x640` キャンバスの左上 `[0:nh, 0:nw]` に配置します。
+   - ONNXRuntime には `float32` NCHW（`0–255`）、RKNNLite には `uint8` NHWC（`0–255`）を渡します。
+2. **raw-head デコード（`apply_sigmoid = false`、二重 sigmoid 禁止）**：
+   - ストライド `(8, 16, 32)` に対し、`xy = (raw[:, :2] + grid) * stride`、`wh = exp(clip(raw[:, 2:4], -20, 20)) * stride` を計算します。
+   - `obj = raw[:, 4]` と `cls = raw[:, 5:5+C]` には **グラフ内 sigmoid が既に適用済み** です。**二度目の `sigmoid()` を掛けてはいけません**。
+3. **`cv2.dnn.NMSBoxesBatched` 座標フォーマット（`xywh` 必須、`xyxy` 禁止）**：
+   - `cv2.dnn.NMSBoxesBatched` に渡す矩形は `[x0, y0, x1, y1]` ではなく **`[x0, y0, x1 - x0, y1 - y0]`（`xywh`）** である必要があります。`xyxy` を渡すと右端・下端座標が幅・高さとして解釈され、隣接する非重複の袋が誤って抑制されます。
+
+## 出力 JSONL 契約
+
+```json
+{"frame": 0, "width": 640, "height": 480, "detections": [{"class": "bag", "box": [231.4, 174.3, 330.2, 245.0], "score": 0.969}]}
+```

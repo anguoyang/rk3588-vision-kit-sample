@@ -1,0 +1,36 @@
+# 倉庫袋装カウントパック (`bag-counting-pack`, v1.0)
+
+**コンベア・ドックの方向別通過カウント、多頂点パレット積載表面カウント、ROI／ライン校正チェック、およびイベント単位評価を提供する倉庫向け袋装カウント基盤（YOLOX-s raw-head ONNX／RKNN／QNN デモ重み同梱）。**
+
+> **DEMO-ONLY 重要宣言 — 合成学習済みデモ重み（実環境精度ではありません）**
+>
+> 同梱のモデル重み（`models/bag_yolox_s.onnx`、`bag_yolox_s_rk3588_fp.rknn`、`bag_yolox_s_rk3588_int8.rknn`、`bag_yolox_s_qnn_w8a16.onnx.zip`）は、すべて **100% 手続き的に生成した合成画像**（`tools/synth_bags.py`）のみで学習した **デモ重み** です。
+>
+> - 合成検証 **AP `97.076`** および合成デモ **イベント単位 `F1 = 1.0`**（`demo/eval_conveyor.json`）は **合成ベンチ基準のみ** であり、**実環境での精度を一切保証・表現しません**。
+> - 外部学習セットや実現場の撮影画像は同梱していません。すべてのデモフレームは `tools/synth_demo_seq.py` によりローカル生成されています。
+> - 本番運用にあたっては、[購入者向けファインチューニング手順](adaptation.md) に従い、実現場の素材で再学習および再評価を行ってください。
+
+## パッケージ構成
+
+| コンポーネント | 内容 |
+|---|---|
+| `bagcount/` | コア計数・評価モジュール（`detection_workflow.py` 基盤、`workflow.py`、`zone_counter.py`、`eval_bag_count.py`） |
+| `config/` | 出荷時プリセット：`preset_conveyor_line.json`、`preset_dock_loading.json`、`preset_pallet_stack.json` |
+| `example/` | `run_detector.py`（ONNX／RKNN raw-head 推論）、`run_bag_demo.py`（ライン／スタック集計 CLI） |
+| `tools/` | `bag_calibrate.py`、`synth_bags.py`、`synth_demo_seq.py`、`yolox_bag_demo_exp.py` |
+| `models/` | 合成学習済みデモ成果物：ONNX、RK3588 FP RKNN、RK3588 INT8 RKNN、Qualcomm QNN W8A16 |
+| `demo/` | 手続き生成コンベア／パレットデモ列、正解ラベル、`eval_conveyor.{json,md}`、`eval_pallet.{json,md}`、実機計測 JSON |
+| `tests/` | 決定論的単体テスト 21 件（`python3 -m unittest discover -s tests -v`） |
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+quickstart
+adaptation
+api
+benchmarks
+specs
+known-issues
+licensing
+```

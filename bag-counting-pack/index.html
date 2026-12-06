@@ -1,0 +1,188 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warehouse Bag Counting Pack (bag-counting-pack, v1.0) &mdash; Warehouse Bag Counting Pack v1.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Quickstart" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Warehouse Bag Counting Pack
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#install-dependencies">1. Install Dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#verify-integrity-run-unit-tests-21-21">2. Verify Integrity &amp; Run Unit Tests (21/21)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#validate-calibration-presets">3. Validate Calibration Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#run-end-to-end-synthetic-demo-onnx-workflow-ground-truth">4. Run End-to-End Synthetic DEMO (ONNX -&gt; Workflow -&gt; Ground Truth)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="quickstart.html#conveyor-line-demo-90-frames">Conveyor Line Demo (90 frames)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quickstart.html#pallet-stack-demo-80-frames-6-vertex-roi">Pallet Stack Demo (80 frames, 6-vertex ROI)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="adaptation.html">Buyer Fine-Tuning &amp; Adaptation Recipe</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="adaptation.html#step-1-collect-annotate-site-data-coco-format">Step 1: Collect &amp; Annotate Site Data (COCO Format)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adaptation.html#step-2-fine-tune-yolox-s-export-raw-head-onnx">Step 2: Fine-Tune YOLOX-s &amp; Export Raw-Head ONNX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adaptation.html#step-3-convert-to-rknn-qnn-verify-detection-level-parity">Step 3: Convert to RKNN / QNN &amp; Verify Detection-Level Parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adaptation.html#step-4-replace-weights-calibrate-lines-stack-rois">Step 4: Replace Weights &amp; Calibrate Lines / Stack ROIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adaptation.html#step-5-re-evaluate-at-the-event-count-level">Step 5: Re-Evaluate at the Event / Count Level</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API, Contracts &amp; Raw-Head Decoding</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#core-modules-bagcount">Core Modules (<code class="docutils literal notranslate"><span class="pre">bagcount/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#yolox-raw-head-decoding-nmsboxes-coordinate-caliber">YOLOX Raw-Head Decoding &amp; <code class="docutils literal notranslate"><span class="pre">NMSBoxes</span></code> Coordinate Caliber</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#detection-jsonl-contract">Detection JSONL Contract</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Benchmarks &amp; Verification (Synthetic Caliber Only)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#synthetic-demo-validation-metrics">1. Synthetic Demo &amp; Validation Metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#dual-board-latency-detection-parity-calibers-separated">2. Dual-Board Latency &amp; Detection Parity (Calibers Separated)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">Specifications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="specs.html#supported-targets-runtimes">Supported Targets &amp; Runtimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="specs.html#bundled-demo-model-artifacts-models">Bundled DEMO Model Artifacts (<code class="docutils literal notranslate"><span class="pre">models/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="specs.html#shipped-presets-config">Shipped Presets (<code class="docutils literal notranslate"><span class="pre">config/</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">Known Issues &amp; Scope Limits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">Licensing &amp; Provenance</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Warehouse Bag Counting Pack</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Warehouse Bag Counting Pack (<code class="docutils literal notranslate"><span class="pre">bag-counting-pack</span></code>, v1.0)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="warehouse-bag-counting-pack-bag-counting-pack-v1-0">
+<h1>Warehouse Bag Counting Pack (<code class="docutils literal notranslate"><span class="pre">bag-counting-pack</span></code>, v1.0)<a class="headerlink" href="#warehouse-bag-counting-pack-bag-counting-pack-v1-0" title="Link to this heading"></a></h1>
+<p><strong>Directional conveyor/dock bag counting, multi-vertex pallet stack surface counting, ROI/line calibration validation, and event-level evaluation — with YOLOX-s raw-head ONNX/RKNN/QNN demo weights.</strong></p>
+<blockquote>
+<div><p><strong>PROMINENT DEMO-ONLY DECLARATION — SYNTHETIC-TRAINED WEIGHTS (NEVER REAL-SCENE ACCURACY)</strong></p>
+<p>All bundled weights (<code class="docutils literal notranslate"><span class="pre">models/bag_yolox_s.onnx</span></code>, <code class="docutils literal notranslate"><span class="pre">bag_yolox_s_rk3588_fp.rknn</span></code>, <code class="docutils literal notranslate"><span class="pre">bag_yolox_s_rk3588_int8.rknn</span></code>, <code class="docutils literal notranslate"><span class="pre">bag_yolox_s_qnn_w8a16.onnx.zip</span></code>) are <strong>DEMO weights trained exclusively on procedurally generated synthetic data</strong> (<code class="docutils literal notranslate"><span class="pre">tools/synth_bags.py</span></code>).</p>
+<ul class="simple">
+<li><p>Synthetic validation <strong>AP <code class="docutils literal notranslate"><span class="pre">97.076</span></code></strong> and synthetic demo <strong>event-level <code class="docutils literal notranslate"><span class="pre">F1</span> <span class="pre">=</span> <span class="pre">1.0</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">demo/eval_conveyor.json</span></code>) are <strong>synthetic caliber only</strong> and <strong>NEVER represent real-scene accuracy</strong>.</p></li>
+<li><p>Zero external dataset files or real-scene images/videos are bundled.</p></li>
+<li><p>Production deployment requires fine-tuning and re-evaluating on your own site footage per <a class="reference internal" href="adaptation.html"><span class="std std-doc">Buyer Fine-Tuning &amp; Adaptation</span></a>.</p></li>
+</ul>
+</div></blockquote>
+<section id="package-highlights">
+<h2>Package Highlights<a class="headerlink" href="#package-highlights" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bagcount/</span></code></p></td>
+<td><p>Core Round-A counting &amp; evaluation package (<code class="docutils literal notranslate"><span class="pre">detection_workflow.py</span></code> unmodified base, <code class="docutils literal notranslate"><span class="pre">workflow.py</span></code>, <code class="docutils literal notranslate"><span class="pre">zone_counter.py</span></code>, <code class="docutils literal notranslate"><span class="pre">eval_bag_count.py</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">config/</span></code></p></td>
+<td><p>Shipped scene presets: <code class="docutils literal notranslate"><span class="pre">preset_conveyor_line.json</span></code>, <code class="docutils literal notranslate"><span class="pre">preset_dock_loading.json</span></code>, <code class="docutils literal notranslate"><span class="pre">preset_pallet_stack.json</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">example/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">run_detector.py</span></code> (ONNX/RKNN raw-head detector), <code class="docutils literal notranslate"><span class="pre">run_bag_demo.py</span></code> (line/stack workflow CLI)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tools/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bag_calibrate.py</span></code>, <code class="docutils literal notranslate"><span class="pre">synth_bags.py</span></code>, <code class="docutils literal notranslate"><span class="pre">synth_demo_seq.py</span></code>, <code class="docutils literal notranslate"><span class="pre">yolox_bag_demo_exp.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">models/</span></code></p></td>
+<td><p>Synthetic-trained DEMO artifacts: ONNX, RK3588 FP RKNN, RK3588 INT8 RKNN, Qualcomm QNN W8A16</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">demo/</span></code></p></td>
+<td><p>Procedural conveyor &amp; pallet sequences with GT, <code class="docutils literal notranslate"><span class="pre">eval_conveyor.{json,md}</span></code>, <code class="docutils literal notranslate"><span class="pre">eval_pallet.{json,md}</span></code>, dual-board bench &amp; parity JSONs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/</span></code></p></td>
+<td><p>21 deterministic unit tests (<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">unittest</span> <span class="pre">discover</span> <span class="pre">-s</span> <span class="pre">tests</span> <span class="pre">-v</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="Quickstart" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

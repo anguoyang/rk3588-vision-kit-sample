@@ -1,0 +1,22 @@
+# Specifications
+
+## Supported Targets & Runtimes
+
+- **CPU / x86_64 & aarch64**: Python 3.10+, `numpy`, `opencv-python` (`cv2`), `onnxruntime` (`CPUExecutionProvider`).
+- **Rockchip RK3588 (`aarch64` Linux)**: `rknnlite` (`NPU_CORE_0_1_2`), supporting both `bag_yolox_s_rk3588_int8.rknn` and `bag_yolox_s_rk3588_fp.rknn`.
+- **Qualcomm QCS6490 / RB3 Gen 2 Vision Kit**: QNN W8A16 compiled ONNX + `.bin` (`models/bag_yolox_s_qnn_w8a16.onnx.zip`, `280/280` layers mapped to NPU).
+
+## Bundled DEMO Model Artifacts (`models/`)
+
+| Artifact | Format / Precision | SHA256 (prefix) |
+|---|---|---|
+| `models/bag_yolox_s.onnx` | YOLOX-s raw-head ONNX (`[1, 8400, 6]`, `0–255` BGR) | `571e9180966a373c...` |
+| `models/bag_yolox_s_rk3588_fp.rknn` | RK3588 FP RKNN (`mean=0, std=1`) | `02394fb439c1397c...` |
+| `models/bag_yolox_s_rk3588_int8.rknn` | RK3588 INT8 RKNN (100-frame `0–255` calib) | `bc5f7da40c2c1d76...` |
+| `models/bag_yolox_s_qnn_w8a16.onnx.zip` | Qualcomm QNN W8A16 compiled package (`model.onnx` + `model.bin`) | `162b028d1634c331...` |
+
+## Shipped Presets (`config/`)
+
+- `config/preset_conveyor_line.json`: Directional finite counting line (`loaded`/`unloaded`), `deadband_px=15`, `detect_step=1`, velocity fallback enabled.
+- `config/preset_dock_loading.json`: Bidirectional dock bay line (`in`/`out`), `deadband_px=25`, `max_age=15`, `detect_step=2`.
+- `config/preset_pallet_stack.json`: 6-vertex pallet stack ROI (`window_size=5`, `sustain_frames=10`, `expected_count=12`), 2D surface-visible bags only.

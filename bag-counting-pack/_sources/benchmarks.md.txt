@@ -1,0 +1,29 @@
+# Benchmarks & Verification (Synthetic Caliber Only)
+
+> **Caliber Warning**: All accuracy, AP, F1, parity, and latency numbers below were measured using **synthetic-trained DEMO weights** on **procedural synthetic data** (`tools/synth_bags.py` / `tools/synth_demo_seq.py`). **They NEVER represent real-scene accuracy.**
+
+## 1. Synthetic Demo & Validation Metrics
+
+- **Synthetic validation (`tools/synth_bags.py`, epoch 19)**: per-class `bag` **AP `97.076`**, AP50 `0.990`, AP@[.5:.95] `0.976` (synthetic validation split only).
+- **Conveyor line demo (`demo/eval_conveyor.json`, 90 frames)**: `TP=6`, `FP=0`, `FN=0`, **F1 = 1.0**, `5` forward (`loaded`) + `1` backward (`unloaded`), direction confusion `0.0`, total count MAE `0`.
+- **Pallet stack demo (`demo/eval_pallet.json`, 80 frames, 6-vertex ROI)**: `3/3` step transitions converged (`0` unconverged), exact hits `59/80` (`0.7375`), ±1 hits `62/80` (`0.7750`), median convergence latency `3` frames (`0.3s`).
+
+## 2. Dual-Board Latency & Detection Parity (Calibers Separated)
+
+Measured 2026-12-06 on real RK3588 hardware (load ≈ `1.9`, 10 warmup + 100 timed iterations) and Qualcomm AI Hub (`Dragonwing RB3 Gen 2 Vision Kit` / QCS6490). **Model-only** and **Full-pipeline** calibers are reported separately.
+
+| Board & Runtime | Variant | Caliber | p50 (ms) | p95 (ms) | Mean (ms) | NPU Layers | 10-Frame Parity vs ONNX |
+|---|---|---|---:|---:|---:|---|---|
+| **RK3588** (`rknnlite`) | **INT8 RKNN** | **Model-only** (NPU inference) | **30.85** | 32.94 | 31.00 | NPU (`NPU_CORE_0_1_2`) | **35/35** identical, `0/0` empty frame |
+| **RK3588** (`rknnlite`) | **INT8 RKNN** | **Full-pipeline** (letterbox + NPU + raw-head decode/NMS) | **34.12** | 36.90 | 34.02 | NPU + CPU pre/post | **35/35** identical, `0/0` empty frame |
+| **RK3588** (`rknnlite`) | **FP RKNN** | **Model-only** (NPU inference) | **99.91** * | 106.49 | 91.88 | NPU (`NPU_CORE_0_1_2`) | **35/35** identical, `0/0` empty frame |
+| **RK3588** (`rknnlite`) | **FP RKNN** | **Full-pipeline** (letterbox + NPU + raw-head decode/NMS) | **79.45** | 104.19 | 85.85 | NPU + CPU pre/post | **35/35** identical, `0/0` empty frame |
+| **RB3 Gen 2** (QCS6490 QNN) | **W8A16** | **Model-only** (NPU inference) | **~17.0** (`16.77` est. / `17.93` 100-run med.) | — | — | **280/280 (100% NPU)** | **35/35** identical, `0/0` empty frame (cosine `0.982–0.986`) |
+
+> **\* FP Model-Only Frequency-Ramp Note (Verbatim from `IMPL_B_REPORT.md`)**:
+>
+> 注：FP 的 NPU 单体 p50 高于其全程 p50——单体循环紧接模型加载后先跑（10 次预热），疑似频率爬升期影响；两数均为实测原值、不做修饰，INT8 段（后跑）无此现象。
+>
+> *(FP model-only ran first immediately after model load with 10 warmup iterations during likely NPU clock ramp-up; both numbers are raw unedited measurements, and the subsequent INT8 pass showed no such behavior.)*
+
+Evidence files: `demo/rk3588_bench_result.json`, `demo/rknn_parity.json`, `demo/qnn_parity.json`, and `IMPL_B_REPORT.md`.

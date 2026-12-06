@@ -1,0 +1,190 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API・契約仕様と raw-head デコード解説 &mdash; 倉庫袋装カウントパック v1.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=6bbe880f"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="ベンチマークと照合結果（合成基準のみ）" href="benchmarks.html" />
+    <link rel="prev" title="購入者向けファインチューニングと現場適合レシピ" href="adaptation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            倉庫袋装カウントパック
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">1. 依存ライブラリの導入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">2. 整合性チェックと単体テスト（21/21）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id4">3. 校正プリセットの事前確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#onnx">4. 合成デモのエンドツーエンド実行（ONNX -&gt; 計数 -&gt; 正解照合）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="quickstart.html#id5">コンベア通過デモ（90 フレーム）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quickstart.html#roi">パレット積載デモ（80 フレーム・6 頂点 ROI）</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="adaptation.html">購入者向けファインチューニングと現場適合レシピ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="adaptation.html#coco">ステップ 1：現場素材の収集と COCO 形式アノテーション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adaptation.html#yolox-s-raw-head-onnx">ステップ 2：YOLOX-s の再学習と raw-head ONNX 書き出し</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adaptation.html#id2">ステップ 3：エッジ変換とフレーム単位の整合確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adaptation.html#roi">ステップ 4：重み差し替えとライン／ROI 校正</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adaptation.html#ap">ステップ 5：イベント単位での再評価（AP 単体評価の禁止）</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API・契約仕様と raw-head デコード解説</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#bagcount">コアモジュール（<code class="docutils literal notranslate"><span class="pre">bagcount/</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#yolox-raw-head-nmsboxes">YOLOX raw-head デコードと <code class="docutils literal notranslate"><span class="pre">NMSBoxes</span></code> 座標規約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#jsonl">出力 JSONL 契約</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">ベンチマークと照合結果（合成基準のみ）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id2">1. 合成デモおよび評価指標</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html#id3">2. デュアルボード実測レイテンシおよび一致照合（基準分離）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="specs.html">技術仕様</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="specs.html#id2">対象環境とランタイム</a></li>
+<li class="toctree-l2"><a class="reference internal" href="specs.html#models">同梱デモモデル一覧（<code class="docutils literal notranslate"><span class="pre">models/</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="specs.html#config">出荷時プリセット（<code class="docutils literal notranslate"><span class="pre">config/</span></code>）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">既知の制約と注意事項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licensing.html">ライセンスと素材来歴</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">倉庫袋装カウントパック</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">API・契約仕様と raw-head デコード解説</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/api.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="api-raw-head">
+<h1>API・契約仕様と raw-head デコード解説<a class="headerlink" href="#api-raw-head" title="Link to this heading"></a></h1>
+<section id="bagcount">
+<h2>コアモジュール（<code class="docutils literal notranslate"><span class="pre">bagcount/</span></code>）<a class="headerlink" href="#bagcount" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bagcount/detection_workflow.py</span></code>：基本 <code class="docutils literal notranslate"><span class="pre">IoUTracker</span></code>、<code class="docutils literal notranslate"><span class="pre">LineCounter</span></code>、<code class="docutils literal notranslate"><span class="pre">ZoneMonitor</span></code>、<code class="docutils literal notranslate"><span class="pre">CountingWorkflow</span></code>、<code class="docutils literal notranslate"><span class="pre">centroid</span></code>、<code class="docutils literal notranslate"><span class="pre">_in_polygon</span></code>（改変なしのまま継承利用）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bagcount/workflow.py</span></code>：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">BagTracker(IoUTracker)</span></code>：高速コンベア向けに線形速度予測＋重心距離フォールバック（<code class="docutils literal notranslate"><span class="pre">enable_velocity_fallback</span></code>、<code class="docutils literal notranslate"><span class="pre">max_centroid_dist</span></code>）を追加。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BoundedLineCounter(LineCounter)</span></code>：有限線分射影範囲制限（<code class="docutils literal notranslate"><span class="pre">finite_segment</span></code>、<code class="docutils literal notranslate"><span class="pre">segment_margin</span></code>）、方向ラベル別名（<code class="docutils literal notranslate"><span class="pre">loaded</span></code>/<code class="docutils literal notranslate"><span class="pre">unloaded</span></code>、<code class="docutils literal notranslate"><span class="pre">in</span></code>/<code class="docutils literal notranslate"><span class="pre">out</span></code>）、<code class="docutils literal notranslate"><span class="pre">net_count()</span></code> を追加。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BagCountingWorkflow(CountingWorkflow)</span></code>：<code class="docutils literal notranslate"><span class="pre">BagCountingWorkflow.from_config(cfg)</span></code> でプリセット JSON を読み込み、<code class="docutils literal notranslate"><span class="pre">crossing</span></code> および <code class="docutils literal notranslate"><span class="pre">stack_count_change</span></code> イベントを出力。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bagcount/zone_counter.py</span></code>：<code class="docutils literal notranslate"><span class="pre">StackZoneCounter</span></code>。スライディング中央値フィルタ（<code class="docutils literal notranslate"><span class="pre">window_size</span></code>）、連続フレーム確定（<code class="docutils literal notranslate"><span class="pre">sustain_frames</span></code>）、<code class="docutils literal notranslate"><span class="pre">centroid</span></code>/<code class="docutils literal notranslate"><span class="pre">bottom_center</span></code> アンカー、期待数・不足数出力を実装。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bagcount/eval_bag_count.py</span></code>：<code class="docutils literal notranslate"><span class="pre">match_crossing_events</span></code>、<code class="docutils literal notranslate"><span class="pre">compute_total_count_metrics</span></code>、<code class="docutils literal notranslate"><span class="pre">evaluate_stack_zones</span></code>、<code class="docutils literal notranslate"><span class="pre">evaluate_bag_counting</span></code>、<code class="docutils literal notranslate"><span class="pre">render_markdown</span></code>。AP 単体入力は <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> により拒否。</p></li>
+</ul>
+</section>
+<section id="yolox-raw-head-nmsboxes">
+<h2>YOLOX raw-head デコードと <code class="docutils literal notranslate"><span class="pre">NMSBoxes</span></code> 座標規約<a class="headerlink" href="#yolox-raw-head-nmsboxes" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">example/run_detector.py</span></code>（<code class="docutils literal notranslate"><span class="pre">letterbox</span></code>、<code class="docutils literal notranslate"><span class="pre">build_grids</span></code>、<code class="docutils literal notranslate"><span class="pre">decode_yolox_raw</span></code>、<code class="docutils literal notranslate"><span class="pre">OnnxYoloxDetector</span></code>、<code class="docutils literal notranslate"><span class="pre">RknnYoloxDetector</span></code>）が以下の厳密契約を実装しています。</p>
+<ol class="arabic simple">
+<li><p><strong>左上揃えレターボックス（BGR <code class="docutils literal notranslate"><span class="pre">0–255</span></code>、<code class="docutils literal notranslate"><span class="pre">/255</span></code> 禁止）</strong>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">=</span> <span class="pre">min(640</span> <span class="pre">/</span> <span class="pre">h,</span> <span class="pre">640</span> <span class="pre">/</span> <span class="pre">w)</span></code> でリサイズし、BGR <code class="docutils literal notranslate"><span class="pre">114</span></code> で埋めた <code class="docutils literal notranslate"><span class="pre">640x640</span></code> キャンバスの左上 <code class="docutils literal notranslate"><span class="pre">[0:nh,</span> <span class="pre">0:nw]</span></code> に配置します。</p></li>
+<li><p>ONNXRuntime には <code class="docutils literal notranslate"><span class="pre">float32</span></code> NCHW（<code class="docutils literal notranslate"><span class="pre">0–255</span></code>）、RKNNLite には <code class="docutils literal notranslate"><span class="pre">uint8</span></code> NHWC（<code class="docutils literal notranslate"><span class="pre">0–255</span></code>）を渡します。</p></li>
+</ul>
+</li>
+<li><p><strong>raw-head デコード（<code class="docutils literal notranslate"><span class="pre">apply_sigmoid</span> <span class="pre">=</span> <span class="pre">false</span></code>、二重 sigmoid 禁止）</strong>：</p>
+<ul class="simple">
+<li><p>ストライド <code class="docutils literal notranslate"><span class="pre">(8,</span> <span class="pre">16,</span> <span class="pre">32)</span></code> に対し、<code class="docutils literal notranslate"><span class="pre">xy</span> <span class="pre">=</span> <span class="pre">(raw[:,</span> <span class="pre">:2]</span> <span class="pre">+</span> <span class="pre">grid)</span> <span class="pre">*</span> <span class="pre">stride</span></code>、<code class="docutils literal notranslate"><span class="pre">wh</span> <span class="pre">=</span> <span class="pre">exp(clip(raw[:,</span> <span class="pre">2:4],</span> <span class="pre">-20,</span> <span class="pre">20))</span> <span class="pre">*</span> <span class="pre">stride</span></code> を計算します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">obj</span> <span class="pre">=</span> <span class="pre">raw[:,</span> <span class="pre">4]</span></code> と <code class="docutils literal notranslate"><span class="pre">cls</span> <span class="pre">=</span> <span class="pre">raw[:,</span> <span class="pre">5:5+C]</span></code> には <strong>グラフ内 sigmoid が既に適用済み</strong> です。<strong>二度目の <code class="docutils literal notranslate"><span class="pre">sigmoid()</span></code> を掛けてはいけません</strong>。</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">cv2.dnn.NMSBoxesBatched</span></code> 座標フォーマット（<code class="docutils literal notranslate"><span class="pre">xywh</span></code> 必須、<code class="docutils literal notranslate"><span class="pre">xyxy</span></code> 禁止）</strong>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cv2.dnn.NMSBoxesBatched</span></code> に渡す矩形は <code class="docutils literal notranslate"><span class="pre">[x0,</span> <span class="pre">y0,</span> <span class="pre">x1,</span> <span class="pre">y1]</span></code> ではなく <strong><code class="docutils literal notranslate"><span class="pre">[x0,</span> <span class="pre">y0,</span> <span class="pre">x1</span> <span class="pre">-</span> <span class="pre">x0,</span> <span class="pre">y1</span> <span class="pre">-</span> <span class="pre">y0]</span></code>（<code class="docutils literal notranslate"><span class="pre">xywh</span></code>）</strong> である必要があります。<code class="docutils literal notranslate"><span class="pre">xyxy</span></code> を渡すと右端・下端座標が幅・高さとして解釈され、隣接する非重複の袋が誤って抑制されます。</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="jsonl">
+<h2>出力 JSONL 契約<a class="headerlink" href="#jsonl" title="Link to this heading"></a></h2>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"frame"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w"> </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w"> </span><span class="nt">"detections"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bag"</span><span class="p">,</span><span class="w"> </span><span class="nt">"box"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">231.4</span><span class="p">,</span><span class="w"> </span><span class="mf">174.3</span><span class="p">,</span><span class="w"> </span><span class="mf">330.2</span><span class="p">,</span><span class="w"> </span><span class="mf">245.0</span><span class="p">],</span><span class="w"> </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.969</span><span class="p">}]}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="adaptation.html" class="btn btn-neutral float-left" title="購入者向けファインチューニングと現場適合レシピ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="benchmarks.html" class="btn btn-neutral float-right" title="ベンチマークと照合結果（合成基準のみ）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

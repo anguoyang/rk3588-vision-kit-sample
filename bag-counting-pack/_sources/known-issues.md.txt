@@ -1,0 +1,13 @@
+# Known Issues & Scope Limits
+
+1. **DEMO-ONLY Synthetic Weights**:
+   Bundled weights were trained solely on procedural synthetic data (`tools/synth_bags.py`). They are provided for pipeline verification and hardware benchmarking only and **must not** be deployed in real warehouses without fine-tuning on site footage.
+2. **2D Visible-Surface Stack Counting Only**:
+   `StackZoneCounter` counts bags visible on the top/front surface within the configured polygon ROI. Occluded inner layers of multi-tier stacks are not estimated by 2D monocular vision.
+3. **RK3588 FP Model-Only Frequency Ramp**:
+   In `demo/rk3588_bench_result.json`, FP NPU model-only p50 (`99.91 ms`) is higher than FP full-pipeline p50 (`79.45 ms`) because the model-only loop executed immediately after model load (10 warmups) during NPU frequency ramp-up; INT8 (run afterward) showed no ramp anomaly (`30.85 ms` model-only vs `34.12 ms` full-pipeline).
+4. **Raw-Head & `NMSBoxes` Pitfalls**:
+   - Applying a second `sigmoid()` to `raw[:, 4:]` compresses scores and breaks thresholds (`apply_sigmoid` must remain `false`).
+   - Passing `[x0, y0, x1, y1]` instead of `[x0, y0, w, h]` to `cv2.dnn.NMSBoxesBatched` silently drops adjacent bags.
+5. **QNN Cloud Compilation Non-Bit-Determinism**:
+   Re-compiling the same ONNX on AI Hub can produce a different zip SHA256 due to cloud compiler metadata; verify detection parity rather than byte identity across rebuilds.

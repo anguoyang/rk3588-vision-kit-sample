@@ -1,0 +1,22 @@
+# 技術仕様
+
+## 対象環境とランタイム
+
+- **CPU / x86_64・aarch64**：Python 3.10 以上、`numpy`、`opencv-python`（`cv2`）、`onnxruntime`（`CPUExecutionProvider`）。
+- **Rockchip RK3588（`aarch64` Linux）**：`rknnlite`（`NPU_CORE_0_1_2`）。`bag_yolox_s_rk3588_int8.rknn` および `bag_yolox_s_rk3588_fp.rknn` に対応。
+- **Qualcomm QCS6490 / RB3 Gen 2 Vision Kit**：QNN W8A16 コンパイル済みパッケージ（`models/bag_yolox_s_qnn_w8a16.onnx.zip`、全 `280/280` 層を NPU 実行）。
+
+## 同梱デモモデル一覧（`models/`）
+
+| ファイル | 形式・精度種別 | SHA256（先頭） |
+|---|---|---|
+| `models/bag_yolox_s.onnx` | YOLOX-s raw-head ONNX（`[1, 8400, 6]`、`0–255` BGR） | `571e9180966a373c...` |
+| `models/bag_yolox_s_rk3588_fp.rknn` | RK3588 FP RKNN（`mean=0, std=1`） | `02394fb439c1397c...` |
+| `models/bag_yolox_s_rk3588_int8.rknn` | RK3588 INT8 RKNN（`0–255` 100 フレーム量子化） | `bc5f7da40c2c1d76...` |
+| `models/bag_yolox_s_qnn_w8a16.onnx.zip` | Qualcomm QNN W8A16 コンパイル済み（`model.onnx` + `model.bin`） | `162b028d1634c331...` |
+
+## 出荷時プリセット（`config/`）
+
+- `config/preset_conveyor_line.json`：有向有限通過ライン（`loaded`/`unloaded`）、`deadband_px=15`、`detect_step=1`、速度予測フォールバック有効。
+- `config/preset_dock_loading.json`：双方向ドック搬出入ライン（`in`/`out`）、`deadband_px=25`、`max_age=15`、`detect_step=2`。
+- `config/preset_pallet_stack.json`：6 頂点パレット積載 ROI（`window_size=5`、`sustain_frames=10`、`expected_count=12`）、2D 可視表面のみ計数。

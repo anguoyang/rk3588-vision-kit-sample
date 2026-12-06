@@ -1,0 +1,50 @@
+# 購入者向けファインチューニングと現場適合レシピ
+
+同梱モデル（`models/bag_yolox_s.*`）は **合成素材のみで学習したデモ重み** です。実現場への導入時は以下の手順で自社モデルへ差し替えてください。
+
+## ステップ 1：現場素材の収集と COCO 形式アノテーション
+
+1. 実稼働コンベア／ドック／パレットのカメラ画角・照明・袋素材を網羅するフレームを収集します。
+2. `bag` クラスを標準 COCO JSON 形式（`instances_train2017.json`、`instances_val2017.json`）でアノテーションします。
+3. 初期試作の補助として `tools/synth_bags.py` による手続き合成を活用することも可能です：
+   ```bash
+   PYTHONPATH=. python3 tools/synth_bags.py --out-dir /tmp/bag_synth_coco --train-count 200 --val-count 40 --scene mixed
+   ```
+
+## ステップ 2：YOLOX-s の再学習と raw-head ONNX 書き出し
+
+1. `tools/yolox_bag_demo_exp.py` をベースに学習設定を準備します（`num_classes = 1`、`depth = 0.33`、`width = 0.50`、`input_size = (640, 640)`）。
+2. `BAG_DATA_DIR` と `BAG_OUT_DIR` を指定して学習し、`decode_in_inference = False`（`obj` と `cls` にグラフ内 sigmoid を含む raw-head `[1, 8400, 6]`）で ONNX を出力します。
+
+## ステップ 3：エッジ変換とフレーム単位の整合確認
+
+- **RK3588 RKNN**：
+  - `rknn.config` は `mean_values=[[0, 0, 0]]`、`std_values=[[1, 1, 1]]`（BGR `0–255` 生 uint8 入力）を指定します。
+  - INT8 量子化では代表的な `640x640` BGR `0–255` レターボックス画像 100 枚をキャリブレーションに用い、ONNX とのフレーム別一致率を確認してください。
+- **Qualcomm QNN（RB3 Gen 2 / QCS6490）**：
+  - `w8a16` で量子化・コンパイルし、NPU オフロード率と ONNX に対するコサイン類似度・出力一致を確認します。
+
+## ステップ 4：重み差し替えとライン／ROI 校正
+
+1. 学習済み `.onnx`／`.rknn` を `models/` へ配置し、対象プリセット JSON（`config/preset_*.json`）の `detector.model` を更新します。
+2. 現場カメラの基準画像上でライン座標やポリゴン ROI 頂点を計測し、`tools/bag_calibrate.py` で事前チェックを行います：
+   ```bash
+   PYTHONPATH=. python3 tools/bag_calibrate.py <ref_frame.jpg> --config config/preset_pallet_stack.json --out preview.jpg
+   ```
+   - 任意の `N >= 3` 頂点ポリゴンおよび大面積 ROI（例：画角 50% 超の 6 頂点パレット ROI）に対応しています。
+   - 有向ラインの順方向法線は `LineCounter._signed_dist` の符号規約と一致します。
+   - **2D 可視範囲の制約**：`StackZoneCounter` はカメラから見える表面の袋のみを計数し、奥に隠れた内層は推定しません。
+
+## ステップ 5：イベント単位での再評価（AP 単体評価の禁止）
+
+物体認識の AP だけでは通過方向誤りやカウント誤差を把握できません。`bagcount.eval_bag_count` は AP のみの入力を `ValueError` で拒否し、時間窓 P/R/F1、方向混同率・混同行列、総カウント MAE/MAPE/偏り、ROI 的中率・収束遅延を算出します：
+
+```bash
+PYTHONPATH=. python3 -m bagcount.eval_bag_count \
+  --gt gt_eval.json \
+  --pred pred_eval.json \
+  --window 3.0 \
+  --fps 10.0 \
+  --out-json eval_report.json \
+  --out-md eval_report.md
+```

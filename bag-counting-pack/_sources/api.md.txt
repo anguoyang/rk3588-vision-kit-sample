@@ -1,0 +1,30 @@
+# API, Contracts & Raw-Head Decoding
+
+## Core Modules (`bagcount/`)
+
+- `bagcount/detection_workflow.py`: Base `IoUTracker`, `LineCounter`, `ZoneMonitor`, `CountingWorkflow`, `centroid`, `_in_polygon` (preserved verbatim).
+- `bagcount/workflow.py`:
+  - `BagTracker(IoUTracker)`: Adds optional linear-velocity + centroid-distance fallback (`enable_velocity_fallback`, `max_centroid_dist`) for fast conveyor motion.
+  - `BoundedLineCounter(LineCounter)`: Adds finite segment projection bounds (`finite_segment`, `segment_margin`), direction aliases (`loaded`/`unloaded`, `in`/`out`), and `net_count()`.
+  - `BagCountingWorkflow(CountingWorkflow)`: Loads from preset JSON via `BagCountingWorkflow.from_config(cfg)` and emits `crossing` and `stack_count_change` events.
+- `bagcount/zone_counter.py`: `StackZoneCounter` with sliding-median filtering (`window_size`), sustain hysteresis (`sustain_frames`), `centroid`/`bottom_center` anchor selection, and `expected_count`/`shortage` reporting.
+- `bagcount/eval_bag_count.py`: `match_crossing_events`, `compute_total_count_metrics`, `evaluate_stack_zones`, `evaluate_bag_counting`, `render_markdown`. Rejects AP-only inputs with `ValueError`.
+
+## YOLOX Raw-Head Decoding & `NMSBoxes` Coordinate Caliber
+
+Implemented in `example/run_detector.py` (`letterbox`, `build_grids`, `decode_yolox_raw`, `OnnxYoloxDetector`, `RknnYoloxDetector`):
+
+1. **Top-Left Letterbox (`0–255` BGR, NEVER `/255`)**:
+   - `r = min(640 / h, 640 / w)`, resize `(nw, nh) = (int(w * r), int(h * r))`, place at `[0:nh, 0:nw]` on `(640, 640, 3)` filled with `114`.
+   - ONNXRuntime receives `float32` NCHW (`0–255`); RKNNLite receives `uint8` NHWC (`0–255`).
+2. **Raw-Head Decoding (`apply_sigmoid = false`)**:
+   - Strides `(8, 16, 32)`: `xy = (raw[:, :2] + grid) * stride`, `wh = exp(clip(raw[:, 2:4], -20, 20)) * stride`.
+   - `obj = raw[:, 4]` and `cls = raw[:, 5:5+C]` **already contain in-graph sigmoid**. **NEVER apply a second sigmoid.**
+3. **`cv2.dnn.NMSBoxesBatched` Input Format (`xywh`, NOT `xyxy`)**:
+   - Boxes MUST be converted from `[x0, y0, x1, y1]` to **`[x0, y0, x1 - x0, y1 - y0]` (`xywh`)** before calling `cv2.dnn.NMSBoxesBatched`. Passing `xyxy` causes false overlap suppression of adjacent bags.
+
+## Detection JSONL Contract
+
+```json
+{"frame": 0, "width": 640, "height": 480, "detections": [{"class": "bag", "box": [231.4, 174.3, 330.2, 245.0], "score": 0.969}]}
+```

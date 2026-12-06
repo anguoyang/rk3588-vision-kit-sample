@@ -1,0 +1,67 @@
+# クイックスタート
+
+以下のコマンドは展開後のルートフォルダ（`bag-counting-pack-v1.0/`）から実行します。
+
+## 1. 依存ライブラリの導入
+
+```bash
+pip install -r requirements.txt
+```
+
+基本ランタイム：`numpy`、`opencv-python`（`cv2`）、`onnxruntime`。
+任意：`rknnlite`（RK3588 Linux `aarch64` 環境向け）、`yolox` + `torch`（購入者側での再学習向け）。
+
+## 2. 整合性チェックと単体テスト（21/21）
+
+```bash
+sha256sum -c MANIFEST.sha256
+PYTHONPATH=. python3 -m unittest discover -s tests -v
+```
+
+Round-A 単体テスト 20 件（校正、イベント評価、raw-head デコードと `xywh` `NMSBoxesBatched`、合成 COCO 生成、ROI／ラインワークフロー）および Round-B 合成デモ列テスト 1 件の計 **21/21** がパスします。
+
+## 3. 校正プリセットの事前確認
+
+```bash
+PYTHONPATH=. python3 tools/bag_calibrate.py \
+  demo/conveyor_line_demo/frames/frame_0000.jpg \
+  --config demo/conveyor_line_demo/preset.json \
+  --check-only
+
+PYTHONPATH=. python3 tools/bag_calibrate.py \
+  demo/pallet_stack_demo/frames/frame_0000.jpg \
+  --config demo/pallet_stack_demo/preset.json \
+  --check-only
+```
+
+## 4. 合成デモのエンドツーエンド実行（ONNX -> 計数 -> 正解照合）
+
+### コンベア通過デモ（90 フレーム）
+
+```bash
+PYTHONPATH=. python3 example/run_detector.py \
+  --dir demo/conveyor_line_demo/frames \
+  --model models/bag_yolox_s.onnx \
+  --min-box-px 20.0 > /tmp/conveyor_dets.jsonl
+
+PYTHONPATH=. python3 example/run_bag_demo.py \
+  /tmp/conveyor_dets.jsonl \
+  --config demo/conveyor_line_demo/preset.json
+```
+
+期待サマリ：順方向（`loaded`）`5` 回、逆方向（`unloaded`）`1` 回、正味 `4` 件（全 `90` フレーム、`demo/conveyor_line_demo/gt_eval.json` に対し `F1 = 1.0`、合成基準のみ）。
+
+### パレット積載デモ（80 フレーム・6 頂点 ROI）
+
+```bash
+PYTHONPATH=. python3 example/run_detector.py \
+  --dir demo/pallet_stack_demo/frames \
+  --model models/bag_yolox_s.onnx \
+  --min-box-px 20.0 > /tmp/pallet_dets.jsonl
+
+PYTHONPATH=. python3 example/run_bag_demo.py \
+  /tmp/pallet_dets.jsonl \
+  --config demo/pallet_stack_demo/preset.json
+```
+
+期待サマリ：プラトー遷移 `3 -> 5 -> 6 -> 4`（`num_changes = 4`、`stable_count = 4`、ステップ遷移 `3/3` 収束）。
