@@ -32,5 +32,5 @@ licensing
 ```
 
 ```{raw} html
-<p><strong>パックの入手：</strong> <a href="https://edgemodellab.gumroad.com/l/gwjaqk?utm_source=docsite&utm_medium=referral&utm_campaign=redaction-pack">オフライン動画マスキング・パイプライン パック — Gumroad で $99</a> — 本サイトのドキュメントは無料です。実行可能なパックはそちらで販売しています。</p>
+<p><strong>パックの入手：</strong> <a href="https://edgemodellab.gumroad.com/l/lxtecd?utm_source=docsite&utm_medium=referral&utm_campaign=redaction-pack">オフライン動画マスキング・パイプライン パック — Gumroad で $99</a> — 本サイトのドキュメントは無料です。実行可能なパックはそちらで販売しています。</p>
 ```
