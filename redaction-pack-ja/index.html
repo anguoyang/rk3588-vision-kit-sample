@@ -51,11 +51,9 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="measurements.html">実測</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id2">フィクスチャ精度（合成データ、その旨を明記）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id3">連続性</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id4">機能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#arm64">ARM64 フィクスチャスイート（開発時に実行、記録は未保持）</a></li>
 <li class="toctree-l2"><a class="reference internal" href="measurements.html#x86-64-2026-11-28">x86_64 機能検証（2026-11-28）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id5">測定していないもの</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#id2">測定していないもの</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="specs.html">仕様・実測データ</a></li>
@@ -89,7 +87,10 @@
              
   <section id="rk3588">
 <h1>RK3588 オフライン動画マスキング・パイプライン パック<a class="headerlink" href="#rk3588" title="Link to this heading"></a></h1>
-<p>外部に一切送信しないマスキング。本パックには、実際に動作するオフライン・パイプライン（顔＋人物の検出、トラッキング、不可逆マスキング、ファイルごとの監査ログ、オフライン試用ライセンス）を組み込み可能な Python wheel として収録し、できること・できないことの実測記録を添えています。</p>
+<blockquote>
+<div><p><strong>ライセンスファイル名について（最初にお読みください）。</strong> 同梱ライセンスは <code class="docutils literal notranslate"><span class="pre">trial.license</span></code> という名前のファイル（<code class="docutils literal notranslate"><span class="pre">verify-x86/fixtures/trial.license</span></code>）で提供されます。この名前は旧版からの名残であり、このファイルは試用ライセンスでは<strong>ありません</strong>。本パックの bundled ライセンスそのもので、発行から10年、<strong>2036-12-19（UTC）まで有効</strong>、アクティベーション不要、<strong>別途購入も不要</strong>です。ドキュメント中の <code class="docutils literal notranslate"><span class="pre">--license</span> <span class="pre">trial.license</span></code> はすべてこの bundled ライセンスファイルを指します。</p>
+</div></blockquote>
+<p>外部に一切送信しないマスキング。本パックには、実際に動作するオフライン・パイプライン（顔＋人物の検出、トラッキング、不可逆マスキング、ファイルごとの監査ログ、オフラインライセンス（本パック同梱の bundled ライセンス、発行から10年・2036-12-19 まで有効））を組み込み可能な Python wheel として収録し、できること・できないことの実測記録を添えています。</p>
 <section id="id1">
 <h2>内容<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <table class="docutils align-default">

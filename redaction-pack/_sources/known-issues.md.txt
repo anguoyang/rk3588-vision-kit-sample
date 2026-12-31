@@ -13,4 +13,4 @@ The shipped `KNOWN_LIMITS.md` is the full text. Headlines:
   rotated video, damaged files and very long VFR clips are not fully
   verified; the CLI fails loudly rather than emitting a bad file.
 - amd64 native hardware is unverified (ARM64 is the reference).
-- Trial licensing trusts the local clock; anti-tamper is out of scope.
+- Licensing trusts the local clock (the bundled license in this pack is valid for 10 years from issue, until 2036-12-19, and is a bearer credential — see KNOWN_LIMITS); anti-tamper is out of scope.

@@ -50,9 +50,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="measurements.html">Measurements</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#fixture-accuracy-synthetic-labelled-as-such">Fixture accuracy (synthetic, labelled as such)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#continuity">Continuity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#functional">Functional</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#arm64-fixture-suite-run-during-development-records-not-retained">ARM64 fixture suite (run during development; records not retained)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="measurements.html#x86-64-functional-verification-2026-11-28">x86_64 functional verification (2026-11-28)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="measurements.html#not-measured">Not measured</a></li>
 </ul>
@@ -102,13 +100,13 @@ fields without a measurement say so instead of estimating.</p>
 <td><p>PC — Linux on ARM64 (reference machine) and x86_64 (functionally verified). This is not a board/NPU product; RK3588 / QCS6490 fields are not applicable</p></td>
 </tr>
 <tr class="row-odd"><td><p>Measured throughput</p></td>
-<td><p>No rated figure is claimed. Functional verification only: a 48-frame 720p clip processed at ~10.4 fps on the x86_64 check machine; the accuracy suite processed 216 frames of ~1.3 MP in 29.0 s wall clock on the ARM64 reference machine</p></td>
+<td><p>No rated figure is claimed. Functional verification only: a 48-frame 720p clip processed at ~10.4 fps on the x86_64 check machine</p></td>
 </tr>
 <tr class="row-even"><td><p>Memory usage</p></td>
 <td><p>Not measured</p></td>
 </tr>
-<tr class="row-odd"><td><p>Verification record (synthetic fixtures, labeled as such)</p></td>
-<td><p>Face recall 288/288, person recall 288/288, false-positive area share 6.97%; continuity: 0 leaked (unmasked) frames and 0 tracking breaks across 3 videos × 72 sampled frames; 16/16 functional checks (containers, audio retention, metadata stripping, VFR timestamp fidelity, license rejection)</p></td>
+<tr class="row-odd"><td><p>Verification record</p></td>
+<td><p>An ARM64 fixture suite (synthetic fixtures) was run during development and the build accepted against internal gates, but its raw records were not retained, so no figures from it are quoted. The verifiable record shipped in this pack is the x86_64 functional verification (<code class="docutils literal notranslate"><span class="pre">verify-x86/REPORT.md</span></code>)</p></td>
 </tr>
 </tbody>
 </table>

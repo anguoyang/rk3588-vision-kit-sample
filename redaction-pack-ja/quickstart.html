@@ -52,11 +52,9 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="measurements.html">実測</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id2">フィクスチャ精度（合成データ、その旨を明記）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id3">連続性</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id4">機能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#arm64">ARM64 フィクスチャスイート（開発時に実行、記録は未保持）</a></li>
 <li class="toctree-l2"><a class="reference internal" href="measurements.html#x86-64-2026-11-28">x86_64 機能検証（2026-11-28）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id5">測定していないもの</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#id2">測定していないもの</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="specs.html">仕様・実測データ</a></li>
@@ -90,9 +88,12 @@
              
   <section id="id1">
 <h1>クイックスタート<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<blockquote>
+<div><p><strong>ライセンスファイル名について：</strong> 以下で <code class="docutils literal notranslate"><span class="pre">--license</span> <span class="pre">trial.license</span></code> と書かれているのは、本パック同梱の bundled ライセンスファイル（<code class="docutils literal notranslate"><span class="pre">verify-x86/fixtures/trial.license</span></code>）のことです。名前は旧版の名残ですが、試用ライセンスでは<strong>ありません</strong>。<strong>2036-12-19（UTC）まで有効</strong>で、別途購入は不要です。詳細は README 冒頭の注記を参照してください。</p>
+</div></blockquote>
 <section id="id2">
 <h2>1. ランタイムを用意する<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>Python ≥ 3.10、OpenCV 4.11 バインディング（DNN + FaceDetectorYN）、PATH 上の FFmpeg/ffprobe ≥ 6.1。本パックはどちらも再配布しません。理由は<a class="reference internal" href="licensing.html"><span class="std std-doc">ライセンス</span></a>を、検証済みの組み合わせは README を参照してください。</p>
+<p>Python ≥ 3.10、OpenCV 4.11 バインディング（DNN + FaceDetectorYN）、PATH 上の FFmpeg/ffprobe 6.1–7.x（8.0 以降は未対応：-filter_script:v が削除されたため）。本パックはどちらも再配布しません。理由は<a class="reference internal" href="licensing.html"><span class="std std-doc">ライセンス</span></a>を、検証済みの組み合わせは README を参照してください。</p>
 </section>
 <section id="wheel">
 <h2>2. wheel をインストールする<a class="headerlink" href="#wheel" title="Link to this heading"></a></h2>

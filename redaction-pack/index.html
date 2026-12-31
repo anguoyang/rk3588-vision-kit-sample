@@ -49,9 +49,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="measurements.html">Measurements</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#fixture-accuracy-synthetic-labelled-as-such">Fixture accuracy (synthetic, labelled as such)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#continuity">Continuity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#functional">Functional</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#arm64-fixture-suite-run-during-development-records-not-retained">ARM64 fixture suite (run during development; records not retained)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="measurements.html#x86-64-functional-verification-2026-11-28">x86_64 functional verification (2026-11-28)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="measurements.html#not-measured">Not measured</a></li>
 </ul>
@@ -87,9 +85,18 @@
              
   <section id="offline-video-redaction-pipeline-pack-for-rk3588">
 <h1>Offline Video Redaction Pipeline Pack for RK3588<a class="headerlink" href="#offline-video-redaction-pipeline-pack-for-rk3588" title="Link to this heading"></a></h1>
+<blockquote>
+<div><p><strong>About the license file name — read first.</strong> The bundled license ships
+in a file named <code class="docutils literal notranslate"><span class="pre">trial.license</span></code> (at <code class="docutils literal notranslate"><span class="pre">verify-x86/fixtures/trial.license</span></code>).
+The name is a leftover from an earlier edition: the file is <strong>not</strong> a
+trial license. It is this pack’s bundled license — valid for 10 years
+from issue, until <strong>2036-12-19 (UTC)</strong>, no activation, and <strong>no separate
+purchase is needed</strong>. Every <code class="docutils literal notranslate"><span class="pre">--license</span> <span class="pre">trial.license</span></code> in these docs
+means this bundled license file.</p>
+</div></blockquote>
 <p>Redaction that never phones home. This pack contains a working offline
 pipeline — face + person detection, tracking, irreversible masking,
-per-file audit logs, offline trial licensing — as an embeddable Python
+per-file audit logs, offline licensing (bundled license in this pack, valid 10 years from issue, until 2036-12-19) — as an embeddable Python
 wheel, plus the measured record of what it does and does not do.</p>
 <section id="contents">
 <h2>Contents<a class="headerlink" href="#contents" title="Link to this heading"></a></h2>

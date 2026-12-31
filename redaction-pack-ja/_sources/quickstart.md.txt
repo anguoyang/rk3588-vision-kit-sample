@@ -1,8 +1,10 @@
 # クイックスタート
 
+> **ライセンスファイル名について：** 以下で `--license trial.license` と書かれているのは、本パック同梱の bundled ライセンスファイル（`verify-x86/fixtures/trial.license`）のことです。名前は旧版の名残ですが、試用ライセンスでは**ありません**。**2036-12-19（UTC）まで有効**で、別途購入は不要です。詳細は README 冒頭の注記を参照してください。
+
 ## 1. ランタイムを用意する
 
-Python ≥ 3.10、OpenCV 4.11 バインディング（DNN + FaceDetectorYN）、PATH 上の FFmpeg/ffprobe ≥ 6.1。本パックはどちらも再配布しません。理由は[ライセンス](licensing.md)を、検証済みの組み合わせは README を参照してください。
+Python ≥ 3.10、OpenCV 4.11 バインディング（DNN + FaceDetectorYN）、PATH 上の FFmpeg/ffprobe 6.1–7.x（8.0 以降は未対応：-filter_script:v が削除されたため）。本パックはどちらも再配布しません。理由は[ライセンス](licensing.md)を、検証済みの組み合わせは README を参照してください。
 
 ## 2. wheel をインストールする
 

@@ -1,8 +1,10 @@
 # 快速上手
 
+> **关于授权文件名：** 下文的 `--license trial.license` 指的是随包 bundled 授权文件（`verify-x86/fixtures/trial.license`）。名字虽是遗留名，但它**不是**试用授权，**2036-12-19（UTC）前有效**，无需另行购买。详见 README 开头注记。
+
 ## 1. 备好运行时
 
-Python ≥ 3.10、OpenCV 4.11 绑定（DNN + FaceDetectorYN），以及 PATH 上的 FFmpeg/ffprobe ≥ 6.1。本包两者都不再分发——原因见[许可](licensing.md)，已验证的组合见 README。
+Python ≥ 3.10、OpenCV 4.11 绑定（DNN + FaceDetectorYN），以及 PATH 上的 FFmpeg/ffprobe 6.1–7.x（8.0+ 不支持：-filter_script:v 已被移除）。本包两者都不再分发——原因见[许可](licensing.md)，已验证的组合见 README。
 
 ## 2. 安装 wheel
 

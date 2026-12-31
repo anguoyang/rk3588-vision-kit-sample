@@ -50,9 +50,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="measurements.html">Measurements</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#fixture-accuracy-synthetic-labelled-as-such">Fixture accuracy (synthetic, labelled as such)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#continuity">Continuity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#functional">Functional</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#arm64-fixture-suite-run-during-development-records-not-retained">ARM64 fixture suite (run during development; records not retained)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="measurements.html#x86-64-functional-verification-2026-11-28">x86_64 functional verification (2026-11-28)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="measurements.html#not-measured">Not measured</a></li>
 </ul>
@@ -88,10 +86,17 @@
              
   <section id="quickstart">
 <h1>Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading"></a></h1>
+<blockquote>
+<div><p><strong>License file name:</strong> <code class="docutils literal notranslate"><span class="pre">--license</span> <span class="pre">trial.license</span></code> below refers to the
+pack’s bundled license file (at <code class="docutils literal notranslate"><span class="pre">verify-x86/fixtures/trial.license</span></code>).
+Despite the leftover name it is <strong>not</strong> a trial license — it is valid
+until <strong>2036-12-19 (UTC)</strong> and needs no separate purchase. See the
+README’s opening note.</p>
+</div></blockquote>
 <section id="provide-the-runtime">
 <h2>1. Provide the runtime<a class="headerlink" href="#provide-the-runtime" title="Link to this heading"></a></h2>
 <p>Python ≥ 3.10, OpenCV 4.11 bindings (DNN + FaceDetectorYN), and
-FFmpeg/ffprobe ≥ 6.1 on PATH. The pack redistributes neither — see
+FFmpeg/ffprobe 6.1–7.x on PATH (8.0+ unsupported: -filter_script:v was removed). The pack redistributes neither — see
 <a class="reference internal" href="licensing.html"><span class="std std-doc">Licensing</span></a> for why, and the README for the verified
 combination.</p>
 </section>

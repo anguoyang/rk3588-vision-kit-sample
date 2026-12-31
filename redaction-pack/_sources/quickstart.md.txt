@@ -1,9 +1,15 @@
 # Quickstart
 
+> **License file name:** `--license trial.license` below refers to the
+> pack's bundled license file (at `verify-x86/fixtures/trial.license`).
+> Despite the leftover name it is **not** a trial license — it is valid
+> until **2036-12-19 (UTC)** and needs no separate purchase. See the
+> README's opening note.
+
 ## 1. Provide the runtime
 
 Python ≥ 3.10, OpenCV 4.11 bindings (DNN + FaceDetectorYN), and
-FFmpeg/ffprobe ≥ 6.1 on PATH. The pack redistributes neither — see
+FFmpeg/ffprobe 6.1–7.x on PATH (8.0+ unsupported: -filter_script:v was removed). The pack redistributes neither — see
 [Licensing](licensing.md) for why, and the README for the verified
 combination.
 

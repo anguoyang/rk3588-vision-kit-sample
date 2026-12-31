@@ -52,11 +52,9 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="measurements.html">实测</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id2">夹具精度（合成数据，已如实标注）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id3">连续性</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id4">功能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#arm64">ARM64 夹具套件（开发期间运行，原始记录未保留）</a></li>
 <li class="toctree-l2"><a class="reference internal" href="measurements.html#x86-64-2026-11-28">x86_64 功能验证（2026-11-28）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id5">未实测</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#id2">未实测</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="specs.html">规格与实测数据</a></li>
@@ -96,7 +94,7 @@
 <li><p>音频会被保留，包括可辨识的人声；本版只遮蔽画面。无车牌类别：现有的车牌权重没有可核验的商用再分发授权，因此该类别直接报不可用，而不是赌一把硬上。</p></li>
 <li><p>输出会被重新编码（大小/码率/编码器标签会变）；HDR、alpha、旋转视频、损坏文件与超长 VFR 片段未完全验证；CLI 会大声报错，而不是吐出一个坏文件。</p></li>
 <li><p>amd64 原生硬件未验证（参考平台是 ARM64）。</p></li>
-<li><p>试用授权信任本地时钟；防篡改不在范围内。</p></li>
+<li><p>授权信任本地时钟（本包内 bundled 授权证自签发起 10 年有效，至 2036-12-19，为持有型凭证，详见 KNOWN_LIMITS）；防篡改不在范围内。</p></li>
 </ul>
 </section>
 

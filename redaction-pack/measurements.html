@@ -50,9 +50,7 @@
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Measurements</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#fixture-accuracy-synthetic-labelled-as-such">Fixture accuracy (synthetic, labelled as such)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#continuity">Continuity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#functional">Functional</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#arm64-fixture-suite-run-during-development-records-not-retained">ARM64 fixture suite (run during development; records not retained)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#x86-64-functional-verification-2026-11-28">x86_64 functional verification (2026-11-28)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#not-measured">Not measured</a></li>
 </ul>
@@ -88,47 +86,30 @@
              
   <section id="measurements">
 <h1>Measurements<a class="headerlink" href="#measurements" title="Link to this heading"></a></h1>
-<p>All figures are the seller’s own verification runs on the shipped
-v0.1.0 build (reference machine, aarch64, Ubuntu, Python 3.12, OpenCV 4.11.0,
-FFmpeg 6.1.1), re-run after packaging, not copied from the build logs.</p>
-<section id="fixture-accuracy-synthetic-labelled-as-such">
-<h2>Fixture accuracy (synthetic, labelled as such)<a class="headerlink" href="#fixture-accuracy-synthetic-labelled-as-such" title="Link to this heading"></a></h2>
-<p>Fixtures: three public-domain source photos composited into moving
-face/person subjects; 216 annotated frames, boxes every 10th frame.</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Metric</p></th>
-<th class="head"><p>Result</p></th>
-<th class="head"><p>Gate</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Face recall</p></td>
-<td><p>288/288 = 100%</p></td>
-<td><p>≥ 95%</p></td>
-</tr>
-<tr class="row-odd"><td><p>Person recall</p></td>
-<td><p>288/288 = 100%</p></td>
-<td><p>≥ 90%</p></td>
-</tr>
-<tr class="row-even"><td><p>False-positive area share</p></td>
-<td><p>6.97%</p></td>
-<td><p>≤ 10%</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="continuity">
-<h2>Continuity<a class="headerlink" href="#continuity" title="Link to this heading"></a></h2>
-<p>3 videos × 72 sampled frames: leaked (unmasked) frames 0, tracking
-breaks 0 (gate: ≤ 2% leaked).</p>
-</section>
-<section id="functional">
-<h2>Functional<a class="headerlink" href="#functional" title="Link to this heading"></a></h2>
-<p>16/16 checks: four input containers (MP4/MOV/AVI/MKV), audio retention,
+<blockquote>
+<div><p><strong>Archived record.</strong> The ARM64 suite section below is a development-era
+record whose raw data was not retained; it is kept as written at the
+time. Current license terms, the support contact and system
+requirements are defined by the pack’s root <code class="docutils literal notranslate"><span class="pre">README.md</span></code>,
+<code class="docutils literal notranslate"><span class="pre">KNOWN_LIMITS.md</span></code> and <code class="docutils literal notranslate"><span class="pre">TERMS.md</span></code>.</p>
+</div></blockquote>
+<section id="arm64-fixture-suite-run-during-development-records-not-retained">
+<h2>ARM64 fixture suite (run during development; records not retained)<a class="headerlink" href="#arm64-fixture-suite-run-during-development-records-not-retained" title="Link to this heading"></a></h2>
+<p>During development the seller ran a fixture accuracy suite on the
+ARM64 reference machine (aarch64, Ubuntu, Python 3.12, OpenCV
+4.11.0, FFmpeg 6.1.1): synthetic fixtures built from public-domain
+source photos composited into moving face/person subjects, with
+annotated frames; continuity videos checked for leaked (unmasked)
+frames and tracking breaks; and functional checks across four
+input containers (MP4/MOV/AVI/MKV), audio retention,
 duration/resolution preservation, container and EXIF/GPS metadata
-stripping, variable-frame-rate timestamp fidelity, expired and tampered
-trial licenses rejected.</p>
+stripping, variable-frame-rate timestamp fidelity, and rejection
+of expired and tampered trial licenses. The build was accepted
+against the seller’s internal gates at the time.</p>
+<p><strong>The raw records of that suite were not retained, so this pack
+quotes no figures from it.</strong> The verifiable verification record
+shipped in this pack is the x86_64 run below, whose report is
+included in full.</p>
 </section>
 <section id="x86-64-functional-verification-2026-11-28">
 <h2>x86_64 functional verification (2026-11-28)<a class="headerlink" href="#x86-64-functional-verification-2026-11-28" title="Link to this heading"></a></h2>
@@ -136,8 +117,8 @@ trial licenses rejected.</p>
 machine (Python 3.12.3, OpenCV 5.1.0, NumPy 2.5.5, FFmpeg 7.0.2) and
 run on the two public-domain fixture stills plus a 48-frame 720p clip:
 all completed, face and person detected on every sampled frame, the
-clip processed at ~10.4 fps. This verifies the package runs on amd64;
-the accuracy figures above remain from the ARM64 reference machine.</p>
+clip processed at ~10.4 fps. This verifies the package runs on amd64.
+Full report: <code class="docutils literal notranslate"><span class="pre">verify-x86/REPORT.md</span></code>, included in this pack.</p>
 </section>
 <section id="not-measured">
 <h2>Not measured<a class="headerlink" href="#not-measured" title="Link to this heading"></a></h2>
@@ -145,9 +126,8 @@ the accuracy figures above remain from the ARM64 reference machine.</p>
 <li><p>Detection rates on real surveillance or street footage (no lawfully
 usable corpus in hand). Fixture recall proves the pipeline, not the
 field rate.</p></li>
-<li><p>1080p throughput: the accuracy suite processed 216 frames of
-~1.3 MP in 29.0 s wall clock on the reference machine; a rated 1080p
-speed figure is not claimed.</p></li>
+<li><p>1080p throughput: not measured; a rated 1080p speed figure is
+not claimed.</p></li>
 </ul>
 </section>
 </section>

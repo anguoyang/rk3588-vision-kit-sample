@@ -1,8 +1,16 @@
 # Offline Video Redaction Pipeline Pack for RK3588
 
+> **About the license file name — read first.** The bundled license ships
+> in a file named `trial.license` (at `verify-x86/fixtures/trial.license`).
+> The name is a leftover from an earlier edition: the file is **not** a
+> trial license. It is this pack's bundled license — valid for 10 years
+> from issue, until **2036-12-19 (UTC)**, no activation, and **no separate
+> purchase is needed**. Every `--license trial.license` in these docs
+> means this bundled license file.
+
 Redaction that never phones home. This pack contains a working offline
 pipeline — face + person detection, tracking, irreversible masking,
-per-file audit logs, offline trial licensing — as an embeddable Python
+per-file audit logs, offline licensing (bundled license in this pack, valid 10 years from issue, until 2036-12-19) — as an embeddable Python
 wheel, plus the measured record of what it does and does not do.
 
 ## Contents

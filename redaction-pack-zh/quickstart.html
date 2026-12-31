@@ -52,11 +52,9 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="measurements.html">实测</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id2">夹具精度（合成数据，已如实标注）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id3">连续性</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id4">功能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#arm64">ARM64 夹具套件（开发期间运行，原始记录未保留）</a></li>
 <li class="toctree-l2"><a class="reference internal" href="measurements.html#x86-64-2026-11-28">x86_64 功能验证（2026-11-28）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id5">未实测</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#id2">未实测</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="specs.html">规格与实测数据</a></li>
@@ -90,9 +88,12 @@
              
   <section id="id1">
 <h1>快速上手<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<blockquote>
+<div><p><strong>关于授权文件名：</strong> 下文的 <code class="docutils literal notranslate"><span class="pre">--license</span> <span class="pre">trial.license</span></code> 指的是随包 bundled 授权文件（<code class="docutils literal notranslate"><span class="pre">verify-x86/fixtures/trial.license</span></code>）。名字虽是遗留名，但它<strong>不是</strong>试用授权，<strong>2036-12-19（UTC）前有效</strong>，无需另行购买。详见 README 开头注记。</p>
+</div></blockquote>
 <section id="id2">
 <h2>1. 备好运行时<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
-<p>Python ≥ 3.10、OpenCV 4.11 绑定（DNN + FaceDetectorYN），以及 PATH 上的 FFmpeg/ffprobe ≥ 6.1。本包两者都不再分发——原因见<a class="reference internal" href="licensing.html"><span class="std std-doc">许可</span></a>，已验证的组合见 README。</p>
+<p>Python ≥ 3.10、OpenCV 4.11 绑定（DNN + FaceDetectorYN），以及 PATH 上的 FFmpeg/ffprobe 6.1–7.x（8.0+ 不支持：-filter_script:v 已被移除）。本包两者都不再分发——原因见<a class="reference internal" href="licensing.html"><span class="std std-doc">许可</span></a>，已验证的组合见 README。</p>
 </section>
 <section id="wheel">
 <h2>2. 安装 wheel<a class="headerlink" href="#wheel" title="链接到此标题。"></a></h2>

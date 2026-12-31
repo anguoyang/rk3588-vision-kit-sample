@@ -52,11 +52,9 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="measurements.html">实测</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id2">夹具精度（合成数据，已如实标注）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id3">连续性</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id4">功能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#arm64">ARM64 夹具套件（开发期间运行，原始记录未保留）</a></li>
 <li class="toctree-l2"><a class="reference internal" href="measurements.html#x86-64-2026-11-28">x86_64 功能验证（2026-11-28）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measurements.html#id5">未实测</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measurements.html#id2">未实测</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">规格与实测数据</a></li>
@@ -103,13 +101,13 @@
 <td><p>PC——Linux，ARM64（参考机）与 x86_64（已功能验证）。本包不是板卡/NPU 产品；RK3588 / QCS6490 字段不适用</p></td>
 </tr>
 <tr class="row-odd"><td><p>实测吞吐</p></td>
-<td><p>不宣称额定数值。仅功能验证：x86_64 验证机上 48 帧 720p 片段以约 10.4 fps 处理；ARM64 参考机上精度套件以 29.0 秒墙钟处理了 216 帧约 1.3 MP 图像</p></td>
+<td><p>不宣称额定数值。仅功能验证：x86_64 验证机上 48 帧 720p 片段以约 10.4 fps 处理</p></td>
 </tr>
 <tr class="row-even"><td><p>内存占用</p></td>
 <td><p>未测</p></td>
 </tr>
-<tr class="row-odd"><td><p>验证记录（合成样本，并如实标注）</p></td>
-<td><p>人脸召回 288/288、人体召回 288/288、误检面积占比 6.97%；连续性：3 段视频 × 72 采样帧，漏打码帧 0、跟踪中断 0；功能检查 16/16（容器、音频保留、元数据剥离、VFR 时间戳保真、许可证拒绝）</p></td>
+<tr class="row-odd"><td><p>验证记录</p></td>
+<td><p>ARM64 夹具套件（合成样本）在开发期间运行过、构建当时通过内部验收门槛，但原始记录未保留，故不引用其数字。本包随附的可核查记录是 x86_64 功能验证（<code class="docutils literal notranslate"><span class="pre">verify-x86/REPORT.md</span></code>）</p></td>
 </tr>
 </tbody>
 </table>
